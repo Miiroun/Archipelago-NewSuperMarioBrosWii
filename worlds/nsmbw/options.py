@@ -94,8 +94,8 @@ class LevelElementsIncluded(ItemSet):
     valid_keys = set(LEVEL_ELEMENTS) - {
         #ITEM.LEVELELEMENTS.Spring.value,
         #ITEM.LEVELELEMENTS.POWBlock.value,
-        #ITEM.LEVELELEMENTS.SeeSaw.value,
-        # ITEM.LEVELELEMENTS.BasicMovingPlatform.value,
+        #ITEM.LEVELELEMENTS.TiltLift.value,
+        # ITEM.LEVELELEMENTS.Lift.value,
         "a",
     }
     __doc__ = f"""
@@ -574,6 +574,7 @@ class LevelShuffleEnemyAmbushes(Toggle):
     """
     Shuffles the enemy ambush stages
     """
+    default = True
 
 class LevelShuffleCoinWorld(Toggle):
     """
@@ -940,8 +941,11 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
     if ((loc := world.options.level_completion.value * 77 +
                 world.options.hint_movie_sanity.value * 65 + world.options.include_inventory_powerups.value) #world comp, madatory  + 17
          <= 10 +
-        (itm :=  world.options.randomize_time.value+(world.options.randomize_powerups.value >=1) *len(POWERUP_UNLOCK))
-            + len(world.options.abilites_included.value) * world.options.randomize_abilites.value + len(world.options.level_elements_included.value) * world.options.randomize_level_elements.value +
+        (itm :=  world.options.randomize_time.value+
+            world.options.randomize_powerups.value >=1) * len(POWERUP_UNLOCK) +
+            world.options.randomize_boss_health.value * 10 +
+            len(world.options.abilites_included.value) * world.options.randomize_abilites.value +
+            len(world.options.level_elements_included.value) * world.options.randomize_level_elements.value +
             len(world.options.enemies_included.value) * (world.options.randomize_enemies.value >= 1)
         ):
         raise OptionError(f"""(NSMBW generation error) You need to turn on more locations for NSBMW for it to be able to generate

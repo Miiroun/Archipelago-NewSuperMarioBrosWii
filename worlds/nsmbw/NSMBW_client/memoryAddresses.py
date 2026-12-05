@@ -58,39 +58,45 @@ class SymbolReader(object):
 
 class PROFILEID(object):
     def __init__(self, this_version):
-        self.SPRING     = 497
         self.PSwitch    = 73
         self.HNSwitch   = 72
         self.QSwitch    = 74
         self.Coin       = 401
-        self.POW        = 417
         self.YoshiEgg   = 330
-        self.GlowBLock  = 412
         self.VolcanoRock    = 345
-        self.Barrel         = 418
         self.SandPillar     = 320
         self.FireLamp       = 558
+        self.underwater_lamp = 618
+        self.roating_lamp    = 552#419
+
+        self.POW        = 417
+        self.GlowBLock  = 412
+        self.Barrel         = 418
+        self.SPRING     = 497
+        self.PropellerBlock = 413
+        self.GrabbableIce   = 416
 
 
         self.BouncyCloud    = 466
-        self.SeeSaw_Remocon = 460
-        self.SeeSaw_Balance = 464
-        self.SeeSaw_xline   = 465
+        self.titltlift_Remocon = 460
+        self.tiltlift_Balance = 464
+        self.tiltlift_xline   = 465
         self.SnakeBlock     = 500
         self.BoneRide       = 589
         self.MovingPinkMushroom = 477
         self.NiceBoat       = 476
         self.enemy_raft      = 588
-        self.moving_platform_basic_rail = 457
-        self.moving_platform_basic_norail = 140
-        self.moving_platform_basic_scale = 506
-        self.moving_platform_basic_start_player = 473
-        self.moving_platform_basic_fall = 459
-        self.moving_platform_basic_screw = 474
-        self.moving_platform_basic_arrow_up_down = 587
-        self.moving_platform_basic_left_right = 432
-        self.moving_platform_basic_large = 484
-        self.moving_iceblock = 456
+        self.lift_rail = 457
+        self.lift_norail = 140
+        self.lift_scale = 506
+        self.lift_start_player = 473
+        self.lift_fall = 459
+        self.lift_screw = 474
+        self.lift_arrow_up_down = 587
+        self.lift_left_right = 432
+        self.lift_large = 484
+        self.lift_controllable = 590
+        self.ice_floe = 456
 
 
 
@@ -139,6 +145,9 @@ class PROFILEID(object):
         self.Fuzzy                          = 144
         self.SpikeTop                       = 87
         self.FireSnake                      = 194
+        self.Swoop                          = 131
+        self.monty_mole                     = 348
+        self.rocky_wrench                   = 349
 
 class MemoryAddresses(object):
     #spriteID : SPRITEID

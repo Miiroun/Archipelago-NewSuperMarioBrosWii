@@ -593,44 +593,49 @@ class NSMBWInterface(object):
         replace_element_with(ITEM.LEVELELEMENTS.QuestSwitch, self.memory_addresses.profileID.HNSwitch)
 
         replace_element_with(ITEM.LEVELELEMENTS.Spring, self.memory_addresses.profileID.SPRING)
-
         replace_element_with(ITEM.LEVELELEMENTS.POWBlock, self.memory_addresses.profileID.POW)
-
         replace_element_with(ITEM.LEVELELEMENTS.GlowBlock, self.memory_addresses.profileID.GlowBLock)
+        replace_element_with(ITEM.LEVELELEMENTS.Barrel, self.memory_addresses.profileID.Barrel)
+        replace_element_with(ITEM.LEVELELEMENTS.PropellerBLock, self.memory_addresses.profileID.PropellerBlock)
+        replace_element_with(ITEM.LEVELELEMENTS.IceBlock, self.memory_addresses.profileID.GrabbableIce)
 
-        replace_element_with(ITEM.LEVELELEMENTS.FireLamp, self.memory_addresses.profileID.FireLamp)
+
+
+        replace_element_with(ITEM.LEVELELEMENTS.Lamp, self.memory_addresses.profileID.FireLamp)
+        replace_element_with(ITEM.LEVELELEMENTS.Lamp, self.memory_addresses.profileID.underwater_lamp)
+        replace_element_with(ITEM.LEVELELEMENTS.Lamp, self.memory_addresses.profileID.roating_lamp)
 
 
         replace_element_with(ITEM.LEVELELEMENTS.BouncyCloud, self.memory_addresses.profileID.BouncyCloud)
 
-        replace_element_with(ITEM.LEVELELEMENTS.SeeSaw, self.memory_addresses.profileID.SeeSaw_Balance)
-        replace_element_with(ITEM.LEVELELEMENTS.SeeSaw, self.memory_addresses.profileID.SeeSaw_Remocon)
-        replace_element_with(ITEM.LEVELELEMENTS.SeeSaw, self.memory_addresses.profileID.SeeSaw_xline)
+        replace_element_with(ITEM.LEVELELEMENTS.TiltLift, self.memory_addresses.profileID.tiltlift_Balance)
+        replace_element_with(ITEM.LEVELELEMENTS.TiltLift, self.memory_addresses.profileID.titltlift_Remocon)
+        replace_element_with(ITEM.LEVELELEMENTS.TiltLift, self.memory_addresses.profileID.tiltlift_xline)
 
 
         replace_element_with(ITEM.LEVELELEMENTS.Raft, self.memory_addresses.profileID.NiceBoat)
         replace_element_with(ITEM.LEVELELEMENTS.Raft, self.memory_addresses.profileID.enemy_raft)
-        replace_element_with(ITEM.LEVELELEMENTS.MovingIceblock, self.memory_addresses.profileID.moving_iceblock)
-        replace_element_with(ITEM.LEVELELEMENTS.MovingPinkMushroom, self.memory_addresses.profileID.MovingPinkMushroom)
+        replace_element_with(ITEM.LEVELELEMENTS.IceFloe, self.memory_addresses.profileID.ice_floe)
+        replace_element_with(ITEM.LEVELELEMENTS.RotatingPinkMushroom, self.memory_addresses.profileID.MovingPinkMushroom)
         replace_element_with(ITEM.LEVELELEMENTS.SnakeBlock, self.memory_addresses.profileID.SnakeBlock)
         replace_element_with(ITEM.LEVELELEMENTS.SpineCoaster, self.memory_addresses.profileID.BoneRide)
 
-        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_rail)
-        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_norail)
-        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_scale)
-        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_start_player)
-        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_fall)
-        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_screw)
-        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_arrow_up_down)
-        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_left_right)
-        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_large)
+        replace_element_with(ITEM.LEVELELEMENTS.Lift, self.memory_addresses.profileID.lift_rail)
+        replace_element_with(ITEM.LEVELELEMENTS.Lift, self.memory_addresses.profileID.lift_norail)
+        replace_element_with(ITEM.LEVELELEMENTS.Lift, self.memory_addresses.profileID.lift_scale)
+        replace_element_with(ITEM.LEVELELEMENTS.Lift, self.memory_addresses.profileID.lift_start_player)
+        replace_element_with(ITEM.LEVELELEMENTS.Lift, self.memory_addresses.profileID.lift_fall)
+        replace_element_with(ITEM.LEVELELEMENTS.Lift, self.memory_addresses.profileID.lift_screw)
+        replace_element_with(ITEM.LEVELELEMENTS.Lift, self.memory_addresses.profileID.lift_arrow_up_down)
+        replace_element_with(ITEM.LEVELELEMENTS.Lift, self.memory_addresses.profileID.lift_left_right)
+        replace_element_with(ITEM.LEVELELEMENTS.Lift, self.memory_addresses.profileID.lift_large)
+        replace_element_with(ITEM.LEVELELEMENTS.Lift, self.memory_addresses.profileID.lift_controllable)
 
 
-        replace_element_with(ITEM.LEVELELEMENTS.Barrel, self.memory_addresses.profileID.Barrel)
 
         replace_element_with(ITEM.LEVELELEMENTS.SandPillar, self.memory_addresses.profileID.SandPillar)
 
-        replace_element_with(ITEM.LEVELELEMENTS.VolcanoRock, self.memory_addresses.profileID.VolcanoRock)
+        replace_element_with(ITEM.LEVELELEMENTS.LavaRock, self.memory_addresses.profileID.VolcanoRock)
 
 
 
@@ -716,6 +721,10 @@ class NSMBWInterface(object):
         replace_enemy_with(ITEM.ENEMIES.Broozer, self.memory_addresses.profileID.Broozer)
         replace_enemy_with(ITEM.ENEMIES.Fuzzy, self.memory_addresses.profileID.Fuzzy)
         replace_enemy_with(ITEM.ENEMIES.FireSnake, self.memory_addresses.profileID.FireSnake)
+        replace_enemy_with(ITEM.ENEMIES.Swoop, self.memory_addresses.profileID.Swoop)
+        replace_enemy_with(ITEM.ENEMIES.MontyMole, self.memory_addresses.profileID.monty_mole)
+        replace_enemy_with(ITEM.ENEMIES.RockyWrench, self.memory_addresses.profileID.rocky_wrench)
+
 
         replace_enemy_with(ITEM.ENEMIES.CheepCheep, self.memory_addresses.profileID.CheepCheep_small)
         replace_enemy_with(ITEM.ENEMIES.CheepCheep, self.memory_addresses.profileID.CheepCheep_large)

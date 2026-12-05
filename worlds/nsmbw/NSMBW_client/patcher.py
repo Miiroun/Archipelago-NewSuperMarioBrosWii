@@ -744,7 +744,7 @@ if __name__ == "__main__":
                    }
     _patcher = Patcher(_name, _seed,0, _slot_data)
 
-    subprocess.run([Path(__file__).parent/"riivolution_patch" / "Kamek-Ninja-Template" / "config_and_build.bat"], cwd = Path(__file__).parent/"riivolution_patch" / "Kamek-Ninja-Template")
+    subprocess.run([Path(__file__).parent/"riivolution_patch" / "Kamek-Ninja-Template" / "config_and_build.swoop"], cwd = Path(__file__).parent/"riivolution_patch" / "Kamek-Ninja-Template")
 
     if _patcher.output_path.exists():
         shutil.rmtree(_patcher.output_path)

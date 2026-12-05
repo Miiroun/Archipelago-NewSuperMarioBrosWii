@@ -32,7 +32,10 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
 
 important_enemies = {
     ITEM.ENEMIES.Koopa.value,
+    ITEM.ENEMIES.BuzzyBeatle.value,
     ITEM.ENEMIES.BulletBill.value,
+    ITEM.ENEMIES.Broozer.value,
+    ITEM.ENEMIES.Swoop.value,
 }
 
 important_items = {ITEM.ABILITIES.Jump, ITEM.ABILITIES.Run, ITEM.LEVELELEMENTS.Pipe,
@@ -84,7 +87,7 @@ useless_unlocks = [
     ITEM.LEVELELEMENTS.CheckPoint,
     ITEM.LEVELELEMENTS.GlowBlock,
     ITEM.LEVELELEMENTS.Barrel,
-    ITEM.LEVELELEMENTS.VolcanoRock,
+    ITEM.LEVELELEMENTS.LavaRock,
 
 ]
 
@@ -157,8 +160,8 @@ def create_item_with_correct_classification(world: NSMBWworld, name: str) -> NSM
 
 pip_essen = {ITEM.LEVELELEMENTS.Pipe.value, ITEM.ABILITIES.ButtonDown.value, ITEM.ABILITIES.ButtonUp.value}
 extra_start_items : Dict[int,set]= {
-    1: {ITEM.LEVELELEMENTS.SeeSaw.value} | pip_essen,
-    2: {ITEM.ABILITIES.Jump.value} | pip_essen,
+    1: {ITEM.LEVELELEMENTS.TiltLift.value} | pip_essen,
+    2: {ITEM.ABILITIES.Jump.value, ITEM.LEVELELEMENTS.SandPillar.value, ITEM.LEVELELEMENTS.Lift.value} | pip_essen,
     3: {ITEM.LEVELELEMENTS.Pipe.value},
     4 : {ITEM.ABILITIES.Swim.value}  | pip_essen,
     5 : {ITEM.ABILITIES.Climb.value, ITEM.ABILITIES.Swim.value} | pip_essen,
