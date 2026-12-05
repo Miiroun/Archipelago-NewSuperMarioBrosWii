@@ -145,7 +145,8 @@ def set_all_location_rules(world: "NSMBWworld") -> None:
                 case _:
                     raise ValueError(f"option {world.options.hint_movie_shop_price_logic} is not acounted for")
 
-            hard_logic : Rule = rules.Has(ITEM.StarCoin, count=math.ceil(hm_req[hm_num-1][0] / world.options.starcoin_shop_multiplier.value) ) & hm_req[hm_num-1][2] & rules.Has(name_base(hm_req[hm_num-1][1][0],hm_req[hm_num-1][1][1]))
+            req_level = rules.Has(name_base(*level_randoed(world.shuffled_level_order,hm_req[hm_num-1][1][0],hm_req[hm_num-1][1][1])))
+            hard_logic : Rule = rules.Has(ITEM.StarCoin, count=math.ceil(hm_req[hm_num-1][0] / world.options.starcoin_shop_multiplier.value) ) & hm_req[hm_num-1][2] & req_level
             hm_rule : Rule = (soft_logic | GlitchedRule()) & hard_logic
 
             location = world.get_location(name_hintmovie(hm_num))

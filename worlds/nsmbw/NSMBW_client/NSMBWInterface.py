@@ -21,8 +21,8 @@ if True: # using settings here doesn't work on #  not Ubuntu (Utils.is_linux and
         from .lib import keyboard
     except ImportError as e:
         print(e)
-        logger.info("for now you will need to give the client root access on linux or use the host.yaml settting for xdotool. "
-                    "You can safely ignore this if you are using riivolution instead.")
+        logger.info("for now you will need to give the client root access on linux or use the host.yaml setting for xdotool. "
+                    "You can safely ignore this if you are not using auto save state.")
 else:
     logger.info(f"is not importing keyboard, instead tries to use xdotool.")
 
@@ -279,7 +279,7 @@ class NSMBWInterface(object):
             address += self.memory_addresses.savefile3_offset - self.memory_addresses.savefile2_offset
         return address
     #my code-------------------------------------------------
-    def memory_offset_level_stats(self, world_num,level_num):
+    def memory_offset_level_stats(self, world_num : int,level_num : int):
         """" This function callculates the memory adress for the level stats of the given level"""
         #address = self.memory_addresses.savefile1_1_1
 
@@ -556,34 +556,92 @@ class NSMBWInterface(object):
         def patch_element(name : str, patch : CodePatch | Iterable, double_check : bool = True):
             if name in slot_data_element_included:
                 self.apply_patch(patch, name in unlocks, double_check = double_check)
+        def replace_element_with(name : str, patchID : int, replace_with : int  = 0):
+            if name in slot_data_element_included:
+                if name not in unlocks:
+                    self.replace_profile(patchID, self.memory_addresses.profileID.Coin if (replace_with == 0) else replace_with)
+                else:
+                    self.replace_profile(patchID, patchID)
+
+
 
         patch_element(ITEM.LEVELELEMENTS.CheckPoint, self.memory_addresses.patch_check_point)
 
         patch_element(ITEM.LEVELELEMENTS.Door, self.memory_addresses.patch_door)
         patch_element(ITEM.LEVELELEMENTS.Pipe, self.memory_addresses.patch_pipe)
 
-        patch_element(ITEM.LEVELELEMENTS.Yoshi, self.memory_addresses.patch_yoshi, double_check=False)
+        #patch_element(ITEM.LEVELELEMENTS.Yoshi, self.memory_addresses.patch_yoshi, double_check=False)
+        replace_element_with(ITEM.LEVELELEMENTS.Yoshi, self.memory_addresses.profileID.YoshiEgg)
+
 
 
         patch_element(ITEM.LEVELELEMENTS.PSwitch, self.memory_addresses.patch_p_switch)
-        patch_element(ITEM.LEVELELEMENTS.QuestSwitch, self.memory_addresses.patch_q_switch)
-
-        #if ITEM.LEVELELEMENTS.RedCoinRing in slot_data_element_included:
-        #    if not ITEM.LEVELELEMENTS.RedCoinRing in unlocks:
-        #        timer = self.get_red_coin_timer()
-        #        if (timer is not None) and timer not in [b'\x00\x00\x00\x00',b'\x00\x00\x00\x01']:
-        #            self.set_red_coin_timer(1)
+        #patch_element(ITEM.LEVELELEMENTS.QuestSwitch, self.memory_addresses.patch_q_switch)
 
 
-        #self.replace_sprite(self.memory_addresses.spriteID.KOOPA, self.memory_addresses.spriteID.GOOMBA)
-        #self.replace_profile(self.memory_addresses.profileID.KOOPA, self.memory_addresses.profileID.GOOMBA)
-        #self.replace_profile( 	412, self.memory_addresses.profileID.GOOMBA)
-        #self.replace_profile( 	self.memory_addresses.profileID.GOOMBA, 412)
+        if ITEM.LEVELELEMENTS.RedCoinRing in slot_data_element_included:
+            if not ITEM.LEVELELEMENTS.RedCoinRing in unlocks:
+                if self.is_in_level():
+                    try:
+                        timer = self.get_red_coin_timer()
+                        if (timer is not None) and timer not in [b'\x00\x00\x00\x00', b'\x00\x00\x00\x01']:
+                            self.set_red_coin_timer(1)
+                    except InvalidPointerError:
+                        pass
+
+        replace_element_with(ITEM.LEVELELEMENTS.QuestSwitch, self.memory_addresses.profileID.QSwitch)
+        replace_element_with(ITEM.LEVELELEMENTS.QuestSwitch, self.memory_addresses.profileID.HNSwitch)
+
+        replace_element_with(ITEM.LEVELELEMENTS.Spring, self.memory_addresses.profileID.SPRING)
+
+        replace_element_with(ITEM.LEVELELEMENTS.POWBlock, self.memory_addresses.profileID.POW)
+
+        replace_element_with(ITEM.LEVELELEMENTS.GlowBlock, self.memory_addresses.profileID.GlowBLock)
+
+        replace_element_with(ITEM.LEVELELEMENTS.FireLamp, self.memory_addresses.profileID.FireLamp)
 
 
-        #self.replace_sprite(self.memory_addresses.spriteID.GOOMBA, self.memory_addresses.spriteID.KOOPA)
-        #self.replace_profile(self.memory_addresses.profileID.GOOMBA, self.memory_addresses.profileID.KOOPA)
-        # for some reason they are in reverse order from expected
+        replace_element_with(ITEM.LEVELELEMENTS.BouncyCloud, self.memory_addresses.profileID.BouncyCloud)
+
+        replace_element_with(ITEM.LEVELELEMENTS.SeeSaw, self.memory_addresses.profileID.SeeSaw_Balance)
+        replace_element_with(ITEM.LEVELELEMENTS.SeeSaw, self.memory_addresses.profileID.SeeSaw_Remocon)
+        replace_element_with(ITEM.LEVELELEMENTS.SeeSaw, self.memory_addresses.profileID.SeeSaw_xline)
+
+
+        replace_element_with(ITEM.LEVELELEMENTS.Raft, self.memory_addresses.profileID.NiceBoat)
+        replace_element_with(ITEM.LEVELELEMENTS.Raft, self.memory_addresses.profileID.enemy_raft)
+        replace_element_with(ITEM.LEVELELEMENTS.MovingIceblock, self.memory_addresses.profileID.moving_iceblock)
+        replace_element_with(ITEM.LEVELELEMENTS.MovingPinkMushroom, self.memory_addresses.profileID.MovingPinkMushroom)
+        replace_element_with(ITEM.LEVELELEMENTS.SnakeBlock, self.memory_addresses.profileID.SnakeBlock)
+        replace_element_with(ITEM.LEVELELEMENTS.SpineCoaster, self.memory_addresses.profileID.BoneRide)
+
+        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_rail)
+        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_norail)
+        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_scale)
+        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_start_player)
+        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_screw)
+
+
+
+
+        replace_element_with(ITEM.LEVELELEMENTS.Barrel, self.memory_addresses.profileID.Barrel)
+
+        replace_element_with(ITEM.LEVELELEMENTS.SandPillar, self.memory_addresses.profileID.SandPillar)
+
+        replace_element_with(ITEM.LEVELELEMENTS.VolcanoRock, self.memory_addresses.profileID.VolcanoRock)
+
+
+
+        replace_element_with(ITEM.LEVELELEMENTS.FireLamp, self.memory_addresses.profileID.FireLamp)
+        replace_element_with(ITEM.LEVELELEMENTS.FireLamp, self.memory_addresses.profileID.FireLamp)
+        replace_element_with(ITEM.LEVELELEMENTS.FireLamp, self.memory_addresses.profileID.FireLamp)
+        replace_element_with(ITEM.LEVELELEMENTS.FireLamp, self.memory_addresses.profileID.FireLamp)
+
+
+
+
+        #self.replace_profile(self.memory_addresses.profileID.SPRING, self.memory_addresses.profileID.GOOMBA)
+
 
         if ITEM.LEVELELEMENTS.RedSwitch in slot_data_element_included:
             if ITEM.LEVELELEMENTS.RedSwitch in unlocks:
@@ -603,9 +661,55 @@ class NSMBWInterface(object):
         def patch_enemy(name : str, patch : CodePatch | Iterable):
             if name in slot_data_enemy_included:
                 self.apply_patch(patch, (name in unlocks) ^ (self.slot_data["randomize_enemies"] == RandomizeEnemies.option_remove))
+        def replace_enemy_with(name : str, patchID : int, replace_with : int  = 0):
+            if (name in unlocks) ^ (self.slot_data["randomize_enemies"] == RandomizeEnemies.option_remove):
+                if name not in unlocks:
+                    self.replace_profile(patchID, self.memory_addresses.profileID.Coin if (replace_with == 0) else replace_with)
+                else:
+                    self.replace_profile(patchID, patchID)
 
 
         patch_enemy(ITEM.ENEMIES.Goomba, self.memory_addresses.patch_goomba)
+
+        replace_enemy_with(ITEM.ENEMIES.Koopa, self.memory_addresses.profileID.Koopa)
+        replace_enemy_with(ITEM.ENEMIES.Koopa, self.memory_addresses.profileID.KoopaParatroopa)
+        replace_enemy_with(ITEM.ENEMIES.DryBone, self.memory_addresses.profileID.DryBone)
+        replace_enemy_with(ITEM.ENEMIES.Mechakoopa, self.memory_addresses.profileID.meach_koopa)
+
+        replace_enemy_with(ITEM.ENEMIES.Spiny, self.memory_addresses.profileID.Spiny)
+        replace_enemy_with(ITEM.ENEMIES.Spiny, self.memory_addresses.profileID.Spiny_upside_down)
+        replace_enemy_with(ITEM.ENEMIES.Spike, self.memory_addresses.profileID.Spike)
+
+        replace_enemy_with(ITEM.ENEMIES.BulletBill, self.memory_addresses.profileID.BulletBill_launcher)
+        replace_enemy_with(ITEM.ENEMIES.BulletBill, self.memory_addresses.profileID.BulletBill_launcher_rotating)
+        replace_enemy_with(ITEM.ENEMIES.BulletBill, self.memory_addresses.profileID.BulletBill_spawn_area)
+        replace_enemy_with(ITEM.ENEMIES.BulletBill, self.memory_addresses.profileID.BulletBill_launcher_rising)
+
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_up)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_down)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_right)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_left)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_fire_up)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_fire_down)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_fire_right)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_fire_left)
+
+        replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.HammerBro)
+        replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.FireBro)
+        replace_enemy_with(ITEM.ENEMIES.Wiggler, self.memory_addresses.profileID.Wiggler)
+        replace_enemy_with(ITEM.ENEMIES.Bramball, self.memory_addresses.profileID.BramBall)
+        replace_enemy_with(ITEM.ENEMIES.Urchin, self.memory_addresses.profileID.Urchin)
+
+        replace_enemy_with(ITEM.ENEMIES.CheepCheep, self.memory_addresses.profileID.CheepCheep_small)
+        replace_enemy_with(ITEM.ENEMIES.CheepCheep, self.memory_addresses.profileID.CheepCheep_large)
+        replace_enemy_with(ITEM.ENEMIES.CheepCheep, self.memory_addresses.profileID.CheepCheep_blue)
+
+        replace_enemy_with(ITEM.ENEMIES.LavaBubble, self.memory_addresses.profileID.LavaBubble)
+        replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.HammerBro)
+        replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.HammerBro)
+        replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.HammerBro)
+
+
 
 
     async def handle_unlocks(self, unlocks : List[str], current_mod):
@@ -618,8 +722,9 @@ class NSMBWInterface(object):
     async def shuffle_profiles(self):
         # Replace all Goombas with Koopas, at the profile level
         profiles_to_shuffle : list[int]= [
-            self.memory_addresses.profileID.KOOPA,
+            self.memory_addresses.profileID.Koopa,
             self.memory_addresses.profileID.GOOMBA,
+            #self.memory_addresses.profileID.SPIKE,
         ]
 
         profiles_to_shuffle_copy = profiles_to_shuffle.copy()
@@ -852,6 +957,7 @@ class NSMBWInterface(object):
         if not num in self.local_profile_table.keys():
             address = self.memory_addresses.profile_init_table_start + 4 * num
             value =  self.dolphin_client.read_address(address, 4)
+            assert bytes_to_int(value) != 0, "bad profile read"
             self.local_profile_table[num] = value
         return self.local_profile_table[num]
 
@@ -1018,7 +1124,7 @@ class NSMBWInterface(object):
 
     def set_red_coin_timer(self, amount : int):
         address = self.memory_addresses.red_coin_timer_pointer
-        self.dolphin_client.write_pointer(address, 0x50c, bytes_to_int(amount, 4))
+        self.dolphin_client.write_pointer(address, 0x50c, int_to_bytes(amount, 4))
 
     def set_roulette(self, num : int):
         address = self.memory_addresses.custom_roulette

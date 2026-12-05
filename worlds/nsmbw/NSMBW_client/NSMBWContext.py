@@ -352,7 +352,7 @@ class NSMBWContext(SuperContext):
     async def dolphin_sync_task_func(self):
         #self.get_version()
         #self.log_color(f"Using nsmbw.apworld version: {self.manifest_version}", "blue")
-        logger.info(f" If you have trouble, look at this glossary for help: ")
+        logger.info(f" If you have trouble, look at the game info page for help: ")
         self.log_color(
             f"https://github.com/Miiroun/Archipelago-NewSuperMarioBrosWii/blob/NSMBW/worlds/nsmbw/docs/en_NSMBW.md",
             "blue")
@@ -521,6 +521,7 @@ class NSMBWContext(SuperContext):
                 "death_link_amnesty_cap" : self.death_link_amnesty_cap,
                 "death_link_grace_cap" : self.death_link_grace_cap,
                 "powerup_grace" : self.powerup_grace,
+                "local_profile_table"  : map_dict(self.game_interface.local_profile_table, bytes_to_int),
             }
             with open(path / f"{self.patcher.name}.json", "w+") as file_name:
                 json.dump(data, file_name)
@@ -534,7 +535,7 @@ class NSMBWContext(SuperContext):
             logger.info("Connect to sever before loading")
             return
 
-        if self.seed_name_hash != "" and (not (self.seed_name_hash is None)):
+        if self.seed_name_hash != "" and (not (self.seed_name_hash is None)) and (self.patcher is not None):
             try:
                 with open(Path(Utils.get_settings()[nsmbw_settings].dolphin_riivolution_folder) / "AP_nsmbw_saves" / "nsmbw_clientsaves" / f"{self.patcher.name}.json", "r") as file_name:
                     # Parsing the JSON file into a Python dictionary
@@ -553,6 +554,8 @@ class NSMBWContext(SuperContext):
                 self.save_slot = data["save_slot"]
                 self.powerup_grace = data["powerup_grace"]
 
+                self.game_interface.local_profile_table = map_dict(data["local_profile_table"], lambda  x : int_to_bytes(x, 4))
+
                 logger.info("Loaded client save data from file")
 
                 if Utils.get_settings()[nsmbw_settings].auto_load:
@@ -566,6 +569,8 @@ class NSMBWContext(SuperContext):
 
             except FileNotFoundError:
                 print("Did not find save file to load from")
+            except KeyError as e:
+                logger.info(f"Save file from old version?, did not find key {e}. Should be safe to ignore")
         else:
             logger.info("Failed to initiate load of data, make sure you are connected when trying to load.")
 
@@ -870,8 +875,7 @@ class NSMBWContext(SuperContext):
         ])
 
     def get_bow_unlocked(self) -> bool:
-        completed_worlds = self.get_completed_worlds()
-        world_req = (completed_worlds >= self.slot_data["goal_world_unlock"])
+        world_req = (self.get_completed_worlds() >= self.slot_data["goal_world_unlock"])
         starcoin_req = (self.starcoin_count >= self.slot_data["goal_starcoin_unlock"])
         level_req = (self.get_count_levels_cleared() >= self.slot_data["goal_level_unlock"])
 
@@ -1170,9 +1174,9 @@ class NSMBWContext(SuperContext):
 
             # this if statement makes powerup progresive
             if self.slot_data["randomize_powerups"] >=1:
-                if self.slot_data["randomize_powerups"] == 1:
+                if self.slot_data["randomize_powerups"] == RandomizePowerups.option_on_except_mushroom:
                     self.unlocked_powerups[0] = 1
-                elif self.slot_data["randomize_powerups"] == 2:
+                elif self.slot_data["randomize_powerups"] == RandomizePowerups.option_on_progressive:
                     if (self.unlocked_powerups[0] == 0) and (sum(self.unlocked_powerups) >= 1):
                         self.unlocked_powerups = [0 for _ in range(len(POWERUP_UNLOCK))]
                         self.unlocked_powerups[0] = 1
@@ -1515,7 +1519,10 @@ class NSMBWContext(SuperContext):
         try:
            lowest_unlocked = self.unlocked_worlds.index(1) +1
         except ValueError: # this fails if all worlds are at level 2
-            lowest_unlocked = self.unlocked_worlds.index(2) + 1
+            try:
+                lowest_unlocked = self.unlocked_worlds.index(2) + 1
+            except ValueError: # if we have no unlocked or sent alot to the client
+                lowest_unlocked = 1
 
         self.game_interface.set_starting_world(lowest_unlocked)
 
@@ -1717,13 +1724,6 @@ class NSMBWContext(SuperContext):
         if not hasattr(self.game_interface, "memory_addresses"):
             return
 
-        skipp_levels = []
-        for world_num in range(1, 8 + 1):
-            if self.unlocked_worlds[world_num - 1] <= 1:
-                skipp_levels.append((world_num, 7 + (world_num in (7, 8))))
-        if not self.get_bow_unlocked():
-            skipp_levels.append((8,10))
-
         for world_num in range(1,9+1):
             for level_num in range(1, LEVELS_PER_WORLD[world_num - 1] + 1):
                 level = (world_num, level_num)
@@ -1745,15 +1745,14 @@ class NSMBWContext(SuperContext):
 
 
                 if self.slot_data["level_completion"] == True:
-                    if not (level in skipp_levels):
-                        if NSMBWworld.location_name_to_id[name_level(*randoed_level)] in self.checked_locations:
-                            current_bytes |= 0x10
-                        elif NSMBWworld.location_name_to_id[name_level(*randoed_level)] in self.missing_locations:
-                            pass
-                            #if DEBUG_MODE():
-                            #    current_bytes &= 0x27
-                        else:
-                            pass # if not enabled in this rando
+                    if NSMBWworld.location_name_to_id[name_level(*randoed_level)] in self.checked_locations:
+                        current_bytes |= 0x10
+                    elif NSMBWworld.location_name_to_id[name_level(*randoed_level)] in self.missing_locations:
+                        pass
+                        #if DEBUG_MODE():
+                        #    current_bytes &= 0x27
+                    else:
+                        pass # if not enabled in this rando
 
 
                 if True:

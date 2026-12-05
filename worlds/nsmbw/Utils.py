@@ -45,6 +45,9 @@ def map_nd(list_obj : list, func : Callable) -> list:
             new_list[i] = func(list_obj[i])
     return new_list
 
+def map_dict(my_dictionary : dict, f : Callable) -> dict:
+    return dict([(k, f(v)) for (k, v) in my_dictionary.items()])
+
 def cast_object_to_type(_object, _type) -> Any:
     match _type:
         case bool():

@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from BaseClasses import Item, ItemClassification, CollectionState, MultiWorld, Location, LocationProgressType
 from .Common import *
-from .options import RandomizePowerups, ShortcutSanity, EntranceRandomizer, WorldUnlock, LevelShuffle, ExcludedWorlds
+from .options import RandomizePowerups, ShortcutSanity, EntranceRandomizer, WorldUnlock, LevelShuffle, ExcludedWorlds, \
+    RandomizeEnemies
 
 if TYPE_CHECKING:
     from .world import NSMBWworld
@@ -29,6 +30,9 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     ITEM.GlitchedLogic : ItemClassification.progression,
 }
 
+important_enemies = {
+    ITEM.ENEMIES.Koopa.value,
+}
 important_items = {ITEM.ABILITIES.Jump, ITEM.ABILITIES.Run, ITEM.LEVELELEMENTS.Pipe,
                    ITEM.ABILITIES.ButtonDown, ITEM.ABILITIES.ButtonUp, ITEM.POWERUP.Super_Mushroom,
                    ITEM.ABILITIES.ButtonLeft, ITEM.ABILITIES.ButtonRight}
@@ -60,6 +64,12 @@ for i, movement_unlock in enumerate(UNLOCKS):
         DEFAULT_ITEM_CLASSIFICATIONS.update({movement_unlock : ItemClassification.progression | ItemClassification.useful})
     else:
         DEFAULT_ITEM_CLASSIFICATIONS.update({movement_unlock : ItemClassification.progression})
+
+for i, enemie in enumerate(ENEMIES):
+    if enemie in important_enemies:
+        continue
+    DEFAULT_ITEM_CLASSIFICATIONS.update({enemie: ItemClassification.trap})
+
 ITEM_NAME_GROUPS.update({
     "Abilities" : set(ABILITIES),
     "Level elements" : set(LEVEL_ELEMENTS),
@@ -146,11 +156,18 @@ extra_start_items : Dict[int,set]= {
 }
 
 def precollect_items(world: NSMBWworld) -> None:
-    excluded_items : set = set()
-    if world.options.world_unlock.value == WorldUnlock.option_progressive:
-        excluded_items.add(ITEM.ProgressiveWorld)
-    else:
-        excluded_items.add(name_world_unlock(world.options.starting_world.value))
+    excluded_items : Set[str] = set()
+    match world.options.world_unlock.value:
+        case WorldUnlock.option_progressive:
+            excluded_items.add(ITEM.ProgressiveWorld)
+        case WorldUnlock.option_single:
+            excluded_items.add(name_world_unlock(world.options.starting_world.value))
+        case WorldUnlock.option_separate:
+            excluded_items.add(name_world_unlock(world.options.starting_world.value))
+        case WorldUnlock.option_unlocked:
+            pass
+        case _:
+            raise ValueError
 
     for _item in sorted(list(excluded_items)):
         world.push_precollected(world.create_item(_item))
@@ -187,7 +204,10 @@ def create_all_items(world: NSMBWworld) -> None:
                 pass
             case _:
                 raise ValueError
-
+    for enemie in important_enemies:
+        if world.options.randomize_enemies.value == RandomizeEnemies.option_remove:
+            if enemie in world.options.enemies_included.value:
+                world.options.enemies_included.value.remove(enemie)
 
     if world.options.randomize_abilites.value:
         for unlock in sorted(world.options.abilites_included.value):
@@ -196,11 +216,6 @@ def create_all_items(world: NSMBWworld) -> None:
     if world.options.randomize_level_elements.value:
         for unlock in sorted(world.options.level_elements_included.value):
             itempool.append(world.create_item(unlock))
-
-    if world.options.randomize_enemies.value != 0:
-        for unlock in sorted(world.options.enemies_included.value):
-            itempool.append(world.create_item(unlock))
-
 
     if world.options.randomize_powerups.value in [RandomizePowerups.option_on, RandomizePowerups.option_on_except_mushroom, RandomizePowerups.option_on_progressive]:
         for p_up in POWERUP_UNLOCK:
@@ -233,6 +248,10 @@ def create_all_items(world: NSMBWworld) -> None:
             if secret_exit.is_item:
                 excluded_items |= {name_secret(secret_exit)}
 
+    if world.options.randomize_enemies.value in [RandomizeEnemies.option_add, RandomizeEnemies.option_remove]:
+        for enemies in sorted(world.options.enemies_included.value & important_enemies):
+            itempool.append(world.create_item(enemies))
+
 
     # handle important items
     itempool_names = []
@@ -250,10 +269,11 @@ def create_all_items(world: NSMBWworld) -> None:
     if True:
         unique_filler |= set(UNIQUE)
 
-    if world.options.randomize_enemies.value:
-        for enemies in ENEMIES:
-            if enemies in world.options.enemies_included.value:
-                unique_filler.add(enemies)
+    if world.options.randomize_enemies.value in [RandomizeEnemies.option_add, RandomizeEnemies.option_remove]:
+        for enemie in world.options.enemies_included.value:
+            if enemie in important_enemies:
+                continue
+            unique_filler.add(enemie)
 
     number_of_items = len(itempool)
     number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))

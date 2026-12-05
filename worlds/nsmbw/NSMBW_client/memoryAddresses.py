@@ -49,23 +49,79 @@ class SymbolReader(object):
         address = self.db_address[index]
         return address
 
-class SPRITEID(object):
-    def __init__(self, this_version):
-        self.KOOPA = 57
-        self.GOOMBA = 20
-        self.SPRING = 536
+#class SPRITEID(object):
+#    def __init__(self, this_version):
+#        self.Koopa = 57
+#        self.GOOMBA = 20
+#        self.SPRING = 536
 
 
 class PROFILEID(object):
     def __init__(self, this_version):
-        self.KOOPA = 54
-        self.SPRING = 279
-        self.GOOMBA = 51
+        self.SPRING     = 497
+        self.PSwitch    = 73
+        self.HNSwitch   = 72
+        self.QSwitch    = 74
+        self.Coin       = 401
+        self.POW        = 417
+        self.YoshiEgg   = 330
+        self.GlowBLock  = 412
+        self.VolcanoRock    = 345
+        self.Barrel         = 418
+        self.SandPillar     = 320
+        self.FireLamp       = 558
 
 
+        self.BouncyCloud    = 466
+        self.SeeSaw_Remocon = 460
+        self.SeeSaw_Balance = 464
+        self.SeeSaw_xline   = 465
+        self.SnakeBlock     = 500
+        self.BoneRide       = 589
+        self.MovingPinkMushroom = 477
+        self.NiceBoat       = 476
+        self.enemy_raft      = 588
+        self.moving_platform_basic_rail = 457
+        self.moving_platform_basic_norail = 140
+        self.moving_platform_basic_scale = 506
+        self.moving_platform_basic_start_player = 473
+        self.moving_platform_basic_fall = 459
+        self.moving_platform_basic_screw = 474
+        self.moving_iceblock = 456
+
+
+        self.HammerBro                  = 112
+        self.FireBro                    = 110
+        self.Koopa                      = 54
+        self.KoopaParatroopa            = 55
+        self.DryBone                    = 163
+        self.GOOMBA                         = 51
+        self.Spike                          = 373
+        self.meach_koopa                    = 135
+        self.Spiny                          = 57
+        self.Spiny_upside_down              = 58
+        self.Wiggler                        = 174
+        self.BulletBill_launcher            = 470
+        self.BulletBill_launcher_rotating   = 494
+        self.BulletBill_spawn_area          = 316
+        self.BulletBill_launcher_rising     = 556
+        self.BramBall                       = 323
+        self.PiranaPlant_up                 = 91
+        self.PiranaPlant_down               = 92
+        self.PiranaPlant_right              = 93
+        self.PiranaPlant_left               = 94
+        self.PiranaPlant_fire_up            = 95
+        self.PiranaPlant_fire_down          = 96
+        self.PiranaPlant_fire_right         = 97
+        self.PiranaPlant_fire_left          = 98
+        self.CheepCheep_small               = 159
+        self.CheepCheep_large               = 161
+        self.CheepCheep_blue                = 160
+        self.Urchin                         = 284
+        self.LavaBubble                     = 80
 
 class MemoryAddresses(object):
-    spriteID : SPRITEID
+    #spriteID : SPRITEID
     profileID : PROFILEID
 
     def __init__(self, this_version):
@@ -86,7 +142,7 @@ class MemoryAddresses(object):
             with Path(symbol_path).open('r', encoding='utf-8') as f:
                     self.symbol_reader = SymbolReader(f)
         self.this_version = this_version
-        self.spriteID = SPRITEID(self.this_version)
+        #self.spriteID = SPRITEID(self.this_version)
         self.profileID = PROFILEID(self.this_version)
 
 

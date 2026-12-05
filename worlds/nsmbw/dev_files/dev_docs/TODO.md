@@ -31,6 +31,11 @@ macOS
 - https://github.com/bavario-lginc/DolphinToolExecutables
 - test VM
 
+Add logic to new level elements
+
+broken level elements:
+  8-Castle plattforms
+  volcano rocks
 
 ## Playtest
 - checkpoint image does not load on frozen 
@@ -49,7 +54,7 @@ macOS
 Also I had 5-1 has the final level for  W1 I'm not sure it's normal but yeah
 - lock end of world
 - maybe because 2 airships castle_group + airship_group  + airship_group, 
-- seed profiles_to_shuffle_copy
+- removing sorting might fix fuzzing error related to world unlock req star coin count etc
 
 
 ## Bugs to fix
@@ -64,7 +69,22 @@ To be fair, it's probably because I made a bad manipulation by entering the secr
 
 
 - game crash on selecting save file
+Hello fyi, The level replacing 3-5 bugged in my seed (one I finished) and sent all the checks beside Goal and Secret-Exit. Which, didn't sent once completed. I'm in 0.4.2. It's fine, since it sends 3/5 checks, but i wanted you to know.
 
+
+something to do with ice folower not working but mini working
+- on randomize_powerups : on_progressive
+
+
+Yo, I think pipe shuffle doesn't work so well like, 3-2 SC2 is in logic without pipe. Just telling.
+
+
+On lastest apworld some player experience map softlock and need to reset their dolphin
+
+Ap remove directions entirely
+
+
+Bowser unlock does not seem correct
 
 ## fuzzing error
 - Could not access required locations for accessibility check

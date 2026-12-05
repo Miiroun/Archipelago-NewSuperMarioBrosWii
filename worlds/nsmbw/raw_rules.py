@@ -168,9 +168,9 @@ run = has_ability(ITEM.ABILITIES.Run)
 ground_pound = has_ability(ITEM.ABILITIES.GroundPound) & button_down
 wall_jump = has_ability(ITEM.ABILITIES.WallJump) & jump
 carry = has_ability(ITEM.ABILITIES.Carry)
-climb = has_ability(ITEM.ABILITIES.Climb)
+climb = has_ability(ITEM.ABILITIES.Climb) & button_up
 spin_jump = has_ability(ITEM.ABILITIES.SpinJump)
-swim = has_ability(ITEM.ABILITIES.Swim)
+swim = has_ability(ITEM.ABILITIES.Swim) & jump
 crouch = has_ability(ITEM.ABILITIES.Crouch) & button_down
 
 question_switch = has_element(ITEM.LEVELELEMENTS.QuestSwitch)

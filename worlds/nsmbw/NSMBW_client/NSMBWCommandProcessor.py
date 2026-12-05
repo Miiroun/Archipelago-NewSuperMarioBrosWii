@@ -404,7 +404,6 @@ class NSMBWCommandProcessor(SuperClientCommandProcessor):
         if self.ctx.username is not None:
             logger.info(f"""
             Filler                  : {self.ctx.filler}
-            Traps                   : {self.ctx.traps}
             power-up grace          : {self.ctx.powerup_grace}
             unlocked_secret_exits   : {self.ctx.unlocked_secret_exits}
             """)

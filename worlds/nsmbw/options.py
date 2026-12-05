@@ -62,9 +62,13 @@ class RandomizeAbilities(Toggle):
     """
 
 class AbilitiesIncluded(ItemSet):
-    valid_keys = set(ABILITIES) - {ITEM.ABILITIES.ButtonUp.ButtonRight.value, ITEM.ABILITIES.ButtonLeft.value,
-                                   ITEM.ABILITIES.Jump.value
-                                   }
+    valid_keys = set(ABILITIES) - {
+        ITEM.ABILITIES.ButtonUp.ButtonRight.value,
+        ITEM.ABILITIES.ButtonLeft.value,
+        ITEM.ABILITIES.ButtonDown.value,
+        ITEM.ABILITIES.ButtonUp.value,
+        ITEM.ABILITIES.Jump.value,
+    }
     __doc__ = f"""
     Which abilities: {valid_keys} are shuffled into the item pool.
     Requires Randomize Abilities to be enabled.
@@ -74,9 +78,10 @@ class AbilitiesIncluded(ItemSet):
     """
 
 
-    default = valid_keys - {ITEM.ABILITIES.SpinJump.value,ITEM.ABILITIES.Climb.value,
-                            ITEM.ABILITIES.ButtonDown.value, ITEM.ABILITIES.ButtonUp.value,
-                            } #  ITEM.ABILITIES.Run.value,
+    default = valid_keys - {
+        ITEM.ABILITIES.SpinJump.value,ITEM.ABILITIES.Climb.value,
+        #ITEM.ABILITIES.Run.value,
+    }
 
 
 class RandomizeLevelElements(Toggle):
@@ -86,7 +91,29 @@ class RandomizeLevelElements(Toggle):
     """
 
 class LevelElementsIncluded(ItemSet):
-    valid_keys = set(LEVEL_ELEMENTS) - {ITEM.LEVELELEMENTS.QuestSwitch.value}
+    valid_keys = set(LEVEL_ELEMENTS) - {
+        #ITEM.LEVELELEMENTS.Spring.value,
+        #ITEM.LEVELELEMENTS.POWBlock.value,
+        #ITEM.LEVELELEMENTS.GlowBlock.value,
+        #ITEM.LEVELELEMENTS.BouncyCloud.value,
+        #ITEM.LEVELELEMENTS.SeeSaw.value,
+        #ITEM.LEVELELEMENTS.SnakeBlock.value,
+        # ITEM.LEVELELEMENTS.SpineCoaster.value,
+        # ITEM.LEVELELEMENTS.FireLamp.value,
+        # ITEM.LEVELELEMENTS.MovingPinkMushroom.value,
+        # ITEM.LEVELELEMENTS.Raft.value,
+        # ITEM.LEVELELEMENTS.BasicMovingPlatform.value,
+        # ITEM.LEVELELEMENTS.MovingIceblock.value,
+        # ITEM.LEVELELEMENTS.SandPillar.value,
+        # ITEM.LEVELELEMENTS.Barrel.value,
+        # ITEM.LEVELELEMENTS.VolcanoRock.value,
+        # ITEM.LEVELELEMENTS.SpineCoaster.value,
+        # ITEM.LEVELELEMENTS.SpineCoaster.value,
+        # ITEM.LEVELELEMENTS.SpineCoaster.value,
+        # ITEM.LEVELELEMENTS.SpineCoaster.value,
+
+        "a",
+    }
     __doc__ = f"""
     Which level elements: {valid_keys} are shuffled into the item pool.
     Requires Randomize Level Elements to be enabled.
@@ -97,22 +124,27 @@ class LevelElementsIncluded(ItemSet):
 
 class RandomizeEnemies(Choice):
     """
-
+    (Experimental)
+    Whether to enable / disable enemies with items
+    Off : this option does nothing
+    Add : Trap items will be added to the pool that adds a specific enemies. You start without enemies
+    Remove : Filler items will be added to the pool which removes
     """
 
     option_off = 0
     option_add = 1
     option_remove = 2
-    visibility = Visibility.none
+    #visibility = Visibility.none
 
 
 class EnemiesIncluded(ItemSet):
     valid_keys = set(ENEMIES)
     __doc__ = f"""
     Enemies: {valid_keys} are shuffled into the item pool.
+    Requires randomize_enemies to be set to add or remove for this to do anything
     """
     default = valid_keys
-    visibility = Visibility.none
+    #visibility = Visibility.none
 
 
 
@@ -630,7 +662,7 @@ class TileSheetShuffle(Toggle):
 class EnemieShuffle(Choice):
     """
     Shuffles the in game enemies
-    Logic does not acount for changes
+    Logic does not account for changes
     """
     option_off = 0
     option_on = 3
@@ -642,7 +674,6 @@ class EntranceRandomizer(Choice):
     """
     Where to enable pipe (and door) randomizer
     currently no logic
-    Requires riivolution
     """
     option_off = 0
     option_on = 3
