@@ -87,11 +87,17 @@ class PROFILEID(object):
         self.moving_platform_basic_start_player = 473
         self.moving_platform_basic_fall = 459
         self.moving_platform_basic_screw = 474
+        self.moving_platform_basic_arrow_up_down = 587
+        self.moving_platform_basic_left_right = 432
+        self.moving_platform_basic_large = 484
         self.moving_iceblock = 456
 
 
-        self.HammerBro                  = 112
+
         self.FireBro                    = 110
+        self.BoomorangBro               = 111
+        self.HammerBro                  = 112
+        self.IceBro                     = 113
         self.Koopa                      = 54
         self.KoopaParatroopa            = 55
         self.DryBone                    = 163
@@ -114,11 +120,25 @@ class PROFILEID(object):
         self.PiranaPlant_fire_down          = 96
         self.PiranaPlant_fire_right         = 97
         self.PiranaPlant_fire_left          = 98
+        self.PiranaPlant_grounded           = 99
+        self.PiranaPlant_walking            = 103
+        self.PiranaPlant_water              = 332
+        self.PiranaPlant_grounded_fire      = 101
         self.CheepCheep_small               = 159
         self.CheepCheep_large               = 161
         self.CheepCheep_blue                = 160
         self.Urchin                         = 284
         self.LavaBubble                     = 80
+        self.Pokey                          = 145
+        self.BuzzyBeatle                    = 56
+        self.Boo                            = 176
+        self.Penguin                        = 198
+        self.Goombrat                       = 292
+        self.foo                            = 326
+        self.Broozer                        = 139
+        self.Fuzzy                          = 144
+        self.SpikeTop                       = 87
+        self.FireSnake                      = 194
 
 class MemoryAddresses(object):
     #spriteID : SPRITEID

@@ -1,6 +1,5 @@
 # TODO 
 # Super Short term
-- Work on FINAL MOVMENETS : so REACT can start on block logic ? 
 - you should be able to also swap the icon on the menu
 - In a future update will it be possible to beat W9 to unlock Bowser?
 - i think ideally we would set up the options to basically be Blocksanity, then have the option to include ?-Blocks, Brick Blocks, Hidden Blocks (this one disabled by default) and roulette blocks, and then extra options using those such as disabling moving blocks, blocks in secret areas/rooms, etc.
@@ -13,18 +12,9 @@
   - boss healf
   - world unlocked icons
 - updated docs / descriptions around goal locks
-- replace spring at sprite level or profile level ?
 - fix climb
 
-- Hint movies need level shuffle logic
 - corupted save
-- 9-8 doesnt send clear
-- Add new person to credit.md
-
-world complete broken
-- something to-do with save file
-- shouldn't base this info from local save but rather reconsturct from server : done
-- maybe something is now broken with how we load json ??
 
 
 macOS
@@ -32,59 +22,33 @@ macOS
 - test VM
 
 Add logic to new level elements
+- ITEM.LEVELELEMENTS.Spring.value,
+- ITEM.LEVELELEMENTS.POWBlock.value,
+- ITEM.LEVELELEMENTS.SeeSaw.value,
+- ITEM.LEVELELEMENTS.BasicMovingPlatform.value,
 
-broken level elements:
-  8-Castle plattforms
-  volcano rocks
 
-## Playtest
-- checkpoint image does not load on frozen 
-- also when i grab a powerup i dont have while having another powerup i dont get it back (ex: i have penguin suit and grab a fire flower it just makes me big instead of penguin) 
-- is lose powerup trap supposed to give you a mushroom when you are small?
-- new patch verify on eu
-- auto tab on the tracker of by one
-- made memAdress not optional : test if this breaks anything
-- doesn't show errors when disconnecting on a failed dolphin hook
-- read dolphin retroachiv settings
-- hint location
-- get_completed_worlds fixed after restart
-- error when go to world 9 from tower
-- whereis hint is wrong
-- due to match_server_state secret exits show up as completed
-Also I had 5-1 has the final level for  W1 I'm not sure it's normal but yeah
-- lock end of world
-- maybe because 2 airships castle_group + airship_group  + airship_group, 
+- item: star timer
+- create images for new unlocks
 - removing sorting might fix fuzzing error related to world unlock req star coin count etc
 
 
+## Playtest
+- checkpoint image does not load on frozen
+- new patch verify on eu
+- doesn't show errors when disconnecting on a failed dolphin hook
+
+
 ## Bugs to fix
-
-ive been having some issues where dying in certain levels locks me on the map screen (cant interact with the game) until i reset. so far this has happened in:
-2-5, 8-4, 8-5
-in all of these cases, mario does not load back to the map in the correct spot (ive been having general issues with either mario or the camera being in the wrong spot when on the map, but usually i can still interact with the game)
-
-To be fair, it's probably because I made a bad manipulation by entering the secret exit pipe after 6-5 without having the secret exit.
-- need to try and read and disable secret exits earlier : maybe try speed up gameloop ? or continues lissen?
+- due to match_server_state secret exits show up as completed
+  - just once, when they are completed
 
 
 
-- game crash on selecting save file
-Hello fyi, The level replacing 3-5 bugged in my seed (one I finished) and sent all the checks beside Goal and Secret-Exit. Which, didn't sent once completed. I'm in 0.4.2. It's fine, since it sends 3/5 checks, but i wanted you to know.
 
 
-something to do with ice folower not working but mini working
-- on randomize_powerups : on_progressive
-
-
-Yo, I think pipe shuffle doesn't work so well like, 3-2 SC2 is in logic without pipe. Just telling.
-
-
-On lastest apworld some player experience map softlock and need to reset their dolphin
-
-Ap remove directions entirely
-
-
-Bowser unlock does not seem correct
+sometimes a levels completion get sent when leaving levels, in between worlds
+-> from levlel 9/10 to world without that level number
 
 ## fuzzing error
 - Could not access required locations for accessibility check
@@ -327,19 +291,17 @@ Summery poll
 ## Features
 - Save toad / kill world enemy = hint/check
 - CHEATS / Useful extra features
-  - Double jump
+  - Double jump in air
   - Auto collect checkpoint
   - Start with powerup
   - Moon jump
   - Each level connection seperate item
-  - Double jump
     - https://discord.com/channels/673369321522593794/1396386889052983307/1396386889052983307
 - Finding toad in level gives hint
 - Unlocks : future planed movement
-  - "climb_rocky_wall, tilting platforms (motion control), "canon pipes" "Bounc mushroom", "triple_jump", "cloud" (State_CloudMove),
-  - "noteblock" (daEnWhiteBlock_c::makesBounce_maybe),  "Spring" (jumpDai), stopmping on enemeies
-  - "pow", "hold_rope" (3-G) (Hang action?),  "Bone ride", "Snake blocks", "climb_fence" (checkNetPunch makes spin forever)
-  - spring
+  - "climb_rocky_wall,, "canon pipes" "triple_jump"
+  - "noteblock" (daEnWhiteBlock_c::makesBounce_maybe),, stopmping on enemeies
+  -  "hold_rope" (3-G) (Hang action?),   "climb_fence" (checkNetPunch makes spin forever)
   - item that removes the world map vines in world 5
 - TRAPS
   - Sandstorm

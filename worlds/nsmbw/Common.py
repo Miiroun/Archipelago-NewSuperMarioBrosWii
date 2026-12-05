@@ -121,6 +121,16 @@ class ITEM:
         CheepCheep      = "Cheep Cheep"
         Urchin          = "Urchin"
         LavaBubble      = "Lava Bubble"
+        Pokey           = "Pokey"
+        BuzzyBeatle     = "Buzzy Beatle"
+        Boo             = "Boo"
+        Penguin         = "Penguin"
+        Goombrat        = "Goombrat"
+        Foo             = "Foo"
+        Broozer         = "Broozer"
+        Fuzzy           = "Fuzzy"
+        SpikeTop        = "Spike Top"
+        FireSnake       = "Fire Snake"
 
 
     class TRAPS(StrEnum):

@@ -619,9 +619,11 @@ class NSMBWInterface(object):
         replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_norail)
         replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_scale)
         replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_start_player)
+        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_fall)
         replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_screw)
-
-
+        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_arrow_up_down)
+        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_left_right)
+        replace_element_with(ITEM.LEVELELEMENTS.BasicMovingPlatform, self.memory_addresses.profileID.moving_platform_basic_large)
 
 
         replace_element_with(ITEM.LEVELELEMENTS.Barrel, self.memory_addresses.profileID.Barrel)
@@ -629,13 +631,6 @@ class NSMBWInterface(object):
         replace_element_with(ITEM.LEVELELEMENTS.SandPillar, self.memory_addresses.profileID.SandPillar)
 
         replace_element_with(ITEM.LEVELELEMENTS.VolcanoRock, self.memory_addresses.profileID.VolcanoRock)
-
-
-
-        replace_element_with(ITEM.LEVELELEMENTS.FireLamp, self.memory_addresses.profileID.FireLamp)
-        replace_element_with(ITEM.LEVELELEMENTS.FireLamp, self.memory_addresses.profileID.FireLamp)
-        replace_element_with(ITEM.LEVELELEMENTS.FireLamp, self.memory_addresses.profileID.FireLamp)
-        replace_element_with(ITEM.LEVELELEMENTS.FireLamp, self.memory_addresses.profileID.FireLamp)
 
 
 
@@ -662,7 +657,7 @@ class NSMBWInterface(object):
             if name in slot_data_enemy_included:
                 self.apply_patch(patch, (name in unlocks) ^ (self.slot_data["randomize_enemies"] == RandomizeEnemies.option_remove))
         def replace_enemy_with(name : str, patchID : int, replace_with : int  = 0):
-            if (name in unlocks) ^ (self.slot_data["randomize_enemies"] == RandomizeEnemies.option_remove):
+            if (name in unlocks) ^ (self.slot_data["randomize_enemies"] == RandomizeEnemies.option_add):
                 if name not in unlocks:
                     self.replace_profile(patchID, self.memory_addresses.profileID.Coin if (replace_with == 0) else replace_with)
                 else:
@@ -670,15 +665,21 @@ class NSMBWInterface(object):
 
 
         patch_enemy(ITEM.ENEMIES.Goomba, self.memory_addresses.patch_goomba)
+        replace_enemy_with(ITEM.ENEMIES.Goombrat, self.memory_addresses.profileID.Goombrat)
 
         replace_enemy_with(ITEM.ENEMIES.Koopa, self.memory_addresses.profileID.Koopa)
         replace_enemy_with(ITEM.ENEMIES.Koopa, self.memory_addresses.profileID.KoopaParatroopa)
         replace_enemy_with(ITEM.ENEMIES.DryBone, self.memory_addresses.profileID.DryBone)
         replace_enemy_with(ITEM.ENEMIES.Mechakoopa, self.memory_addresses.profileID.meach_koopa)
 
+        replace_enemy_with(ITEM.ENEMIES.BuzzyBeatle, self.memory_addresses.profileID.BuzzyBeatle)
+        replace_enemy_with(ITEM.ENEMIES.SpikeTop, self.memory_addresses.profileID.SpikeTop)
+
+
         replace_enemy_with(ITEM.ENEMIES.Spiny, self.memory_addresses.profileID.Spiny)
         replace_enemy_with(ITEM.ENEMIES.Spiny, self.memory_addresses.profileID.Spiny_upside_down)
         replace_enemy_with(ITEM.ENEMIES.Spike, self.memory_addresses.profileID.Spike)
+        replace_enemy_with(ITEM.ENEMIES.Boo, self.memory_addresses.profileID.Boo)
 
         replace_enemy_with(ITEM.ENEMIES.BulletBill, self.memory_addresses.profileID.BulletBill_launcher)
         replace_enemy_with(ITEM.ENEMIES.BulletBill, self.memory_addresses.profileID.BulletBill_launcher_rotating)
@@ -693,21 +694,33 @@ class NSMBWInterface(object):
         replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_fire_down)
         replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_fire_right)
         replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_fire_left)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_grounded)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_walking)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_water)
+        replace_enemy_with(ITEM.ENEMIES.PiranaPlant, self.memory_addresses.profileID.PiranaPlant_grounded_fire)
+
 
         replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.HammerBro)
         replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.FireBro)
+        replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.BoomorangBro)
+        replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.IceBro)
+
+
         replace_enemy_with(ITEM.ENEMIES.Wiggler, self.memory_addresses.profileID.Wiggler)
         replace_enemy_with(ITEM.ENEMIES.Bramball, self.memory_addresses.profileID.BramBall)
         replace_enemy_with(ITEM.ENEMIES.Urchin, self.memory_addresses.profileID.Urchin)
+        replace_enemy_with(ITEM.ENEMIES.Pokey, self.memory_addresses.profileID.Pokey)
+        replace_enemy_with(ITEM.ENEMIES.LavaBubble, self.memory_addresses.profileID.LavaBubble)
+        replace_enemy_with(ITEM.ENEMIES.Penguin, self.memory_addresses.profileID.Penguin)
+        replace_enemy_with(ITEM.ENEMIES.Foo, self.memory_addresses.profileID.foo)
+        replace_enemy_with(ITEM.ENEMIES.Broozer, self.memory_addresses.profileID.Broozer)
+        replace_enemy_with(ITEM.ENEMIES.Fuzzy, self.memory_addresses.profileID.Fuzzy)
+        replace_enemy_with(ITEM.ENEMIES.FireSnake, self.memory_addresses.profileID.FireSnake)
 
         replace_enemy_with(ITEM.ENEMIES.CheepCheep, self.memory_addresses.profileID.CheepCheep_small)
         replace_enemy_with(ITEM.ENEMIES.CheepCheep, self.memory_addresses.profileID.CheepCheep_large)
         replace_enemy_with(ITEM.ENEMIES.CheepCheep, self.memory_addresses.profileID.CheepCheep_blue)
 
-        replace_enemy_with(ITEM.ENEMIES.LavaBubble, self.memory_addresses.profileID.LavaBubble)
-        replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.HammerBro)
-        replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.HammerBro)
-        replace_enemy_with(ITEM.ENEMIES.HammerBro, self.memory_addresses.profileID.HammerBro)
 
 
 

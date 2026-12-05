@@ -94,24 +94,8 @@ class LevelElementsIncluded(ItemSet):
     valid_keys = set(LEVEL_ELEMENTS) - {
         #ITEM.LEVELELEMENTS.Spring.value,
         #ITEM.LEVELELEMENTS.POWBlock.value,
-        #ITEM.LEVELELEMENTS.GlowBlock.value,
-        #ITEM.LEVELELEMENTS.BouncyCloud.value,
         #ITEM.LEVELELEMENTS.SeeSaw.value,
-        #ITEM.LEVELELEMENTS.SnakeBlock.value,
-        # ITEM.LEVELELEMENTS.SpineCoaster.value,
-        # ITEM.LEVELELEMENTS.FireLamp.value,
-        # ITEM.LEVELELEMENTS.MovingPinkMushroom.value,
-        # ITEM.LEVELELEMENTS.Raft.value,
         # ITEM.LEVELELEMENTS.BasicMovingPlatform.value,
-        # ITEM.LEVELELEMENTS.MovingIceblock.value,
-        # ITEM.LEVELELEMENTS.SandPillar.value,
-        # ITEM.LEVELELEMENTS.Barrel.value,
-        # ITEM.LEVELELEMENTS.VolcanoRock.value,
-        # ITEM.LEVELELEMENTS.SpineCoaster.value,
-        # ITEM.LEVELELEMENTS.SpineCoaster.value,
-        # ITEM.LEVELELEMENTS.SpineCoaster.value,
-        # ITEM.LEVELELEMENTS.SpineCoaster.value,
-
         "a",
     }
     __doc__ = f"""
@@ -119,7 +103,9 @@ class LevelElementsIncluded(ItemSet):
     Requires Randomize Level Elements to be enabled.
     The only valid none default option is pipe, which still is required for most world starts.
     """
-    default = valid_keys - {ITEM.LEVELELEMENTS.Pipe.value}
+    default = valid_keys - {
+        ITEM.LEVELELEMENTS.Pipe.value
+    }
 
 
 class RandomizeEnemies(Choice):

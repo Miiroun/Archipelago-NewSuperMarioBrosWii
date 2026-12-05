@@ -32,7 +32,9 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
 
 important_enemies = {
     ITEM.ENEMIES.Koopa.value,
+    ITEM.ENEMIES.BulletBill.value,
 }
+
 important_items = {ITEM.ABILITIES.Jump, ITEM.ABILITIES.Run, ITEM.LEVELELEMENTS.Pipe,
                    ITEM.ABILITIES.ButtonDown, ITEM.ABILITIES.ButtonUp, ITEM.POWERUP.Super_Mushroom,
                    ITEM.ABILITIES.ButtonLeft, ITEM.ABILITIES.ButtonRight}
@@ -67,8 +69,9 @@ for i, movement_unlock in enumerate(UNLOCKS):
 
 for i, enemie in enumerate(ENEMIES):
     if enemie in important_enemies:
-        continue
-    DEFAULT_ITEM_CLASSIFICATIONS.update({enemie: ItemClassification.trap})
+        DEFAULT_ITEM_CLASSIFICATIONS.update({enemie: ItemClassification.progression | ItemClassification.trap})
+    else:
+        DEFAULT_ITEM_CLASSIFICATIONS.update({enemie: ItemClassification.trap})
 
 ITEM_NAME_GROUPS.update({
     "Abilities" : set(ABILITIES),
@@ -77,9 +80,18 @@ ITEM_NAME_GROUPS.update({
     ITEM.Groups.Unlocks.value : set(UNLOCKS)
 })
 
-DEFAULT_ITEM_CLASSIFICATIONS.update({
-    ITEM.LEVELELEMENTS.CheckPoint : ItemClassification.useful
-})
+useless_unlocks = [
+    ITEM.LEVELELEMENTS.CheckPoint,
+    ITEM.LEVELELEMENTS.GlowBlock,
+    ITEM.LEVELELEMENTS.Barrel,
+    ITEM.LEVELELEMENTS.VolcanoRock,
+
+]
+
+for unlock in useless_unlocks:
+    DEFAULT_ITEM_CLASSIFICATIONS.update({
+        unlock : ItemClassification.useful
+    })
 
 for i, trap in enumerate(TRAPS):
     ITEM_NAME_TO_ID.update({trap : 401 + i})
@@ -145,7 +157,7 @@ def create_item_with_correct_classification(world: NSMBWworld, name: str) -> NSM
 
 pip_essen = {ITEM.LEVELELEMENTS.Pipe.value, ITEM.ABILITIES.ButtonDown.value, ITEM.ABILITIES.ButtonUp.value}
 extra_start_items : Dict[int,set]= {
-    1: set(),
+    1: {ITEM.LEVELELEMENTS.SeeSaw.value} | pip_essen,
     2: {ITEM.ABILITIES.Jump.value} | pip_essen,
     3: {ITEM.LEVELELEMENTS.Pipe.value},
     4 : {ITEM.ABILITIES.Swim.value}  | pip_essen,

@@ -213,6 +213,7 @@ class NSMBWCommandProcessor(SuperClientCommandProcessor):
         logger.info(f"Star coin count: {self.ctx.starcoin_count} out of {self.ctx.slot_data['goal_starcoin_unlock']} for goaling")
         logger.info(f"You have completed {self.ctx.get_completed_worlds()} / {self.ctx.slot_data['goal_world_unlock']} worlds for goaling.")
         logger.info(f"{self.ctx.get_count_levels_cleared()} / {self.ctx.slot_data['goal_level_unlock']} levels completed for goaling ")
+        logger.info("You can access your goal" if self.ctx.get_bow_unlocked() else "You cannot access your goal")
 
     def _cmd_kill(self):
         """
