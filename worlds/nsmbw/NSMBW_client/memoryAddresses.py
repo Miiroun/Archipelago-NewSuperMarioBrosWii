@@ -96,7 +96,7 @@ class PROFILEID(object):
         self.lift_left_right = 432
         self.lift_large = 484
         self.lift_controllable = 590
-        self.ice_floe = 456
+        #self.ice_floe = 456 crash the game in 3-4
 
 
 
@@ -148,6 +148,7 @@ class PROFILEID(object):
         self.Swoop                          = 131
         self.monty_mole                     = 348
         self.rocky_wrench                   = 349
+        self.bom_omb                        = 133
 
 class MemoryAddresses(object):
     #spriteID : SPRITEID

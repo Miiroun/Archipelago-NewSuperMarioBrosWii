@@ -22,10 +22,7 @@ macOS
 - test VM
 
 Add logic to new level elements
-- ITEM.LEVELELEMENTS.Spring.value,
-- ITEM.LEVELELEMENTS.POWBlock.value,
-- ITEM.LEVELELEMENTS.SeeSaw.value,
-- ITEM.LEVELELEMENTS.BasicMovingPlatform.value,
+- lift
 
 
 - item: star timer
@@ -34,21 +31,14 @@ Add logic to new level elements
 
 
 ## Playtest
-- checkpoint image does not load on frozen
-- new patch verify on eu
 - doesn't show errors when disconnecting on a failed dolphin hook
+- sometimes a levels completion get sent when leaving levels, in between worlds  -> from levlel 9/10 to world without that level number
 
 
 ## Bugs to fix
 - due to match_server_state secret exits show up as completed
   - just once, when they are completed
-
-
-
-
-
-sometimes a levels completion get sent when leaving levels, in between worlds
--> from levlel 9/10 to world without that level number
+  - maybe due to prossessing time?
 
 ## fuzzing error
 - Could not access required locations for accessibility check

@@ -36,6 +36,9 @@ important_enemies = {
     ITEM.ENEMIES.BulletBill.value,
     ITEM.ENEMIES.Broozer.value,
     ITEM.ENEMIES.Swoop.value,
+    ITEM.ENEMIES.Wiggler.value,
+    ITEM.ENEMIES.Bom_omb.value,
+    ITEM.ENEMIES.Spike.value,
 }
 
 important_items = {ITEM.ABILITIES.Jump, ITEM.ABILITIES.Run, ITEM.LEVELELEMENTS.Pipe,
@@ -86,9 +89,7 @@ ITEM_NAME_GROUPS.update({
 useless_unlocks = [
     ITEM.LEVELELEMENTS.CheckPoint,
     ITEM.LEVELELEMENTS.GlowBlock,
-    ITEM.LEVELELEMENTS.Barrel,
-    ITEM.LEVELELEMENTS.LavaRock,
-
+    ITEM.LEVELELEMENTS.IceBlock,
 ]
 
 for unlock in useless_unlocks:

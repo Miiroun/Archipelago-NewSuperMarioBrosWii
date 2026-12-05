@@ -201,21 +201,25 @@ raft                    = has_element(ITEM.LEVELELEMENTS.Raft)
 tiltlift                  = has_element(ITEM.LEVELELEMENTS.TiltLift)
 
 
-lamp               = has_element(ITEM.LEVELELEMENTS.Lamp)
+lamp                    = has_element(ITEM.LEVELELEMENTS.Lamp)
 bounce_cloud            = has_element(ITEM.LEVELELEMENTS.BouncyCloud)
 sand_pillar             = has_element(ITEM.LEVELELEMENTS.SandPillar)
+lava_rock               = has_element(ITEM.LEVELELEMENTS.LavaRock)
 
 POW                     = has_element(ITEM.LEVELELEMENTS.POWBlock)
 spring                  = has_element(ITEM.LEVELELEMENTS.Spring)
-
+propeller_block         = has_element(ITEM.LEVELELEMENTS.PropellerBLock)
+barrel                  = has_element(ITEM.LEVELELEMENTS.Barrel)
 
 # enemies
 koopa           = has_enemie(ITEM.ENEMIES.Koopa)
 buzzy_beatle    = has_enemie(ITEM.ENEMIES.BuzzyBeatle)
 bullet_bill     = has_enemie(ITEM.ENEMIES.BulletBill)
 broozer         = has_enemie(ITEM.ENEMIES.Broozer)
-swoop             = has_enemie(ITEM.ENEMIES.Swoop)
-
+swoop           = has_enemie(ITEM.ENEMIES.Swoop)
+wiggler         = has_enemie(ITEM.ENEMIES.Wiggler)
+bom_omb         = has_enemie(ITEM.ENEMIES.Bom_omb)
+spike           = has_enemie(ITEM.ENEMIES.Spike)
 
 # powerups
 mushroom = Has(ITEM.POWERUP.Super_Mushroom) | filter_pow | filter_pow_on_no_mus
@@ -279,7 +283,7 @@ class Level(NamedTuple):
 
 LevelRules : Dict[str, Level]= { # normal compleation rules
     #world 1
-    "1-1"  : Level(normal_move & TimeRule(90), (propeller | (mini_o & (run | logic_hard)) | (run & (carry_shell | star_o | ice_peng_o) & logic_hard), pipe & button_down & (wall_jump | propeller), propeller | (logic_hard & (run | mini_o | ice_peng_o))),oneups=oneups&run, red_coin_ring=red_coin_ring & (propeller | (logic_hard & (run | mini_o | ice_peng_o)))),  # -1
+    "1-1"  : Level(normal_move & TimeRule(90), (propeller | (mini_o & (run | logic_hard)) | (run & ((carry_shell & koopa) | star_o | ice_peng_o) & logic_hard), pipe & button_down & (wall_jump | propeller), propeller | (logic_hard & (run | mini_o | ice_peng_o))),oneups=oneups&run, red_coin_ring=red_coin_ring & (propeller | (logic_hard & (run | mini_o | ice_peng_o)))),  # -1
     "1-2"  : Level(normal_move & pipe & button_down & tiltlift, (button_up,(pipe & button_right) & (p_switch | propeller_o), super_mario & ground_pound & POW)),  # -2
     "1-3"  : Level(normal_move, (yoshi | propeller_o | (logic_hard & ((mini_o & ground_pound) | run)), pipe & button_down &  (yoshi | propeller_o | (logic_hard & run & (ground_pound | super_mario))), yoshi | propeller_o | wall_jump | (logic_hard & ((mini_o & ground_pound) | carry_shell))), (yoshi | propeller_o | (logic_hard & ((oswj & outside_powerups) | (carry_shell & (super_mario | run)))) ) & pipe),  # -3
     "1-4"  : Level(pipe & button_down & button_up & normal_move & swim, (True_(), ice | peng_o | propeller_o | mini_o | logic_hard, ice | peng_o | logic_hard)),  # -4
@@ -289,19 +293,19 @@ LevelRules : Dict[str, Level]= { # normal compleation rules
     "1-Castle"  : Level(pipe & button_down & button_up & normal_move & door & TimeRule(200), (True_(), True_(), propeller_o | (wall_jump & p_switch))),  # -8 1-Castle
 
     # World 2
-    "2-1"  : Level(normal_move & jump & sand_pillar, (True_(), True_(), carry | propeller_o | mini_o)),  # -1
-    "2-2"  : Level(normal_move & pipe & button_down & button_up & jump & (lift | propeller_o), ((p_switch | (ground_pound & super_mario)) & lift , climb & (carry | propeller_o | logic_hard), mini & wall_jump & lift & (carry | ground_pound))),  # -2
+    "2-1"  : Level(normal_move & jump & sand_pillar, (True_(), True_(), (carry_shell & koopa) | propeller_o | mini_o)),  # -1
+    "2-2"  : Level(normal_move & pipe & button_down & button_up & jump & (lift | propeller_o), ((p_switch | (ground_pound & super_mario)) & lift , climb & ((carry_block & POW) | propeller_o | logic_hard), mini & wall_jump & lift & (carry | ground_pound))),  # -2
     "2-3"  : Level(normal_move & pipe& button_down & button_up, (True_(), True_(), (run | propeller_o | mini_o | (star & logic_hard)) )),  # -3
     "2-4"  : Level(normal_move & (lamp | logic_hard) & pipe & button_down & button_up & (climb | (propeller_o | (mini_o & wall_jump)) | (logic_hard & wall_jump & run & super_mario)), (climb , propeller , (propeller | (mini_o & wall_jump))), propeller & (wall_jump | run)),  # -4 # this was orignaly propeller_o for sc2, sc3 and secret exit, but locations must be accessible independent of setting, so changed it to just propeller_o
-    "2-5"  : Level(pipe & button_down & button_up & normal_move & sand_pillar, (True_(), yoshi | carry | propeller_o | (wall_jump & (mini_o | run | super_mario)) | (logic_hard & ice_peng_o), True_()), oneups=oneups),  # -5
-    "2-6"  : Level(pipe & button_down & button_up & normal_move & moving_pink_mushroom, (True_(), carry | propeller | mini_o, True_()), propeller | (mini_o & logic_hard)),  # -6
+    "2-5"  : Level(pipe & button_down & button_up & normal_move & sand_pillar, (True_(), yoshi | (carry_shell & koopa) | propeller_o | (wall_jump & (mini_o | run | super_mario)) | (logic_hard & ice_peng_o), True_()), oneups=oneups),  # -5
+    "2-6"  : Level(pipe & button_down & button_up & normal_move & moving_pink_mushroom, (True_(), (carry_block & propeller_block) | propeller | mini_o, True_()), propeller | (mini_o & logic_hard)),  # -6
     "2-Tower"  : Level(pipe & button_down & button_up & normal_move & tower_rules, (True_(), True_(), True_())),  # -7 2-Tower
     "2-Castle"  : Level(pipe & button_down & button_up & normal_move & door & ((p_switch) | ((ice | peng_o) & carry) | (peng_o & crouch)), (True_(), (super_mario & wall_jump) | propeller_o, p_switch | ((ice | peng_o) & carry))),  # -8 2-Castle
 
       # world 3
-    "3-1"  : Level(normal_move & pipe, ((peng & crouch) | logic_hard, True_(), (peng & crouch) | (carry & logic_hard))),  # -1
-    "3-2"  : Level(normal_move, (True_(), pipe & ( (((wall_jump & logic_normal) | yoshi)& bullet_bill) | propeller_o), True_())),  # -2
-    "3-3"  : Level(normal_move & pipe & button_down & button_up & moving_iceblock, ((swim | mini_o | ((propeller_o | (peng & crouch)) & logic_hard) ) , True_(), (carry | propeller_o | (wall_jump & logic_hard)) )),  # -3
+    "3-1"  : Level(normal_move & pipe, ((peng & crouch) | logic_hard, True_(), (peng & crouch) | (carry_block & logic_hard))),  # -1
+    "3-2"  : Level(normal_move, (bullet_bill | propeller_o | mini_o, pipe & ( (((wall_jump & logic_normal) | yoshi)& bullet_bill) | propeller_o), True_())),  # -2
+    "3-3"  : Level(normal_move & pipe & button_down & button_up & moving_iceblock, ((swim | mini_o | ((propeller_o | (peng & crouch)) & logic_hard) ) , True_(), ((carry_block & barrel) | propeller_o | (wall_jump & logic_hard)) )),  # -3
     "3-4"  : Level(normal_move & pipe & button_down & moving_iceblock & (red_block | (logic_very_hard & run & peng)), (True_(), True_(), True_()),normal_move & pipe),  # -4
     "3-5"  : Level(pipe & button_down & button_up & normal_move & (moving_pink_mushroom | (propeller_o & logic_hard)), (True_(), red_block, red_block), red_block),  # -5
     "3-GhostHouse"  : Level(pipe & button_down & button_up & normal_move & door & (climb | (propeller_o & wall_jump) | (oswj & logic_hard & outside_powerups)), (True_(), True_(), True_()),True_()),  #-6    # 3-GhostHousehosthouse
@@ -320,20 +324,20 @@ LevelRules : Dict[str, Level]= { # normal compleation rules
     "4-Airship"  : Level(pipe & button_down & button_up & normal_move & spin_jump &(carry_block | propeller_o | (logic_hard & wall_jump & (super_mario | (mini_o & ground_pound)))) & door, (True_(), (carry & ground_pound) | (logic_hard & wall_jump & (ground_pound | (carry & (ice | peng_o)) | (peng_o & crouch))), True_())),  # -9 4-Airship
 # world 5
     "5-1"  : Level(normal_move & (climb | propeller_o) & pipe, (super_mario & ground_pound, swim | mini_o, ((swim | mini_o) & climb) | propeller_o | (logic_hard & climb & run & (carry | ground_pound)))),  # -1
-    "5-2"  : Level(pipe & button_down & button_up & normal_move, (True_(), button_left | (crouch & logic_hard), (carry_block & spin_jump) | propeller_o | (max_mini & logic_hard & outside_powerups))),  # -2
+    "5-2"  : Level(pipe & button_down & button_up & normal_move, ((POW & (ground_pound | carry_block)) | wiggler | propeller_o, button_left | (crouch & logic_hard), (carry_block & propeller_block) | propeller_o | (max_mini & logic_hard & outside_powerups))),  # -2
     "5-3"  : Level(pipe & button_down & button_up & normal_move, (True_(), carry |((peng_o & crouch) & logic_hard), True_())),  # -3
-    "5-4"  : Level(normal_move & pipe & button_down & button_up & raft, (logic_hard | super_mario | run, logic_hard | carry | propeller_o, carry)),  # -4
-    "5-5"  : Level(pipe & button_down & button_up & normal_move, (True_(), True_(), carry)),  # -5
+    "5-4"  : Level(normal_move & pipe & button_down & button_up & raft, (logic_hard | super_mario | run, ((logic_hard | carry_block) & POW) | propeller_o, carry_shell & bom_omb)),  # -4
+    "5-5"  : Level(pipe & button_down & button_up & normal_move, (True_(), True_(), carry_block & POW)),  # -5
     "5-GhostHouse"  : Level(normal_move & door & ((question_switch & carry_block) | logic_normal), (True_(), True_(), True_() ), True_() ),  # -6 5-GhostHousehosthouse
     "5-Tower"  : Level(pipe & button_down & button_up & normal_move& tower_rules & (((carry | (wall_jump & logic_normal))& spring) | propeller_o), (True_(), True_(), super_mario)),  # -7 5-Tower
     "5-Castle"  : Level(pipe & button_down & button_up & normal_move & door & TimeRule(150), (wall_jump | propeller | (logic_hard & carry & (ice | peng_o)), True_(), True_())),  # -8 5-Castle
 # world 6
-    "6-1"  : Level(normal_move & climb, (True_(), True_(), ((logic_hard | ice | peng_o) & bullet_bill) | propeller_o)),  # -1
-    "6-2"  : Level(normal_move & pipe & button_down & button_up & (swim | run | logic_normal), ((carry_shell&buzzy_beatle) | (peng_o & crouch), ((logic_hard | ice | peng_o) & swoop) | propeller_o, super_mario | p_switch)),  # -2
+    "6-1"  : Level(normal_move & climb, ((spin_jump & logic_hard) | propeller_o | mini_o | spike, True_(), ((logic_hard | ice | peng_o) & bullet_bill) | propeller_o)),  # -1
+    "6-2"  : Level(normal_move & pipe & button_down & button_up & (swim | run | logic_normal), ((carry_shell&buzzy_beatle) | (peng_o & crouch), ((logic_hard | ice | peng_o) & swoop & spring) | propeller_o, super_mario | p_switch)),  # -2
     "6-3"  : Level(normal_move & pipe & button_down & button_up & ((swim & question_switch) | (wall_jump & (propeller_o | (logic_hard & ice_peng_o & run)))) & (logic_hard | super_mario | run | spin_jump),(True_(), True_(), (wall_jump & fire) | propeller_o | (logic_hard & ice_peng_o & run & carry))), # 6-3
     "6-4"  : Level(pipe & button_down & button_up & normal_move, (yoshi | propeller| (logic_hard & carry_shell), (yoshi | propeller | ((max_mini | (oswj & logic_hard)) & outside_powerups)), (yoshi | propeller | wall_jump))),  # -4
-    "6-5"  : Level(pipe & button_down & button_up & normal_move, (True_(), True_(), climb & (carry | propeller_o)), climb),  # -5
-    "6-6"  : Level(pipe & button_down & button_up & normal_move & ((question_switch & raft) | (logic_hard & swim)) , (True_(), logic_normal | carry | propeller_o, logic_normal | carry | propeller_o),True_()),  # -6
+    "6-5"  : Level(pipe & button_down & button_up & normal_move, (True_(), True_(), climb & ((carry_block & propeller_block) | propeller_o)), climb),  # -5
+    "6-6"  : Level(pipe & button_down & button_up & normal_move & ((question_switch & raft) | (logic_hard & swim)) , (True_(), logic_normal | (carry_block & spring) | propeller_o, logic_normal | (carry_block & propeller_block) | propeller_o),True_()),  # -6
     "6-Tower"  : Level(pipe & button_down & button_up & normal_move&tower_rules, (True_(), wall_jump | propeller_o, wall_jump | propeller_o)),  # -7 6-Tower
     "6-Castle"  : Level(pipe & button_down & button_up & normal_move& door, (True_(), True_(), True_())),  # -8 6-Castle
     "6-Airship"  : Level(pipe & button_down & button_up & normal_move & spin_jump, (ground_pound  | (logic_hard & ((peng_o & crouch & wall_jump) | (carry & (ice | peng_o)))), ground_pound , ground_pound  | (logic_hard & peng_o & crouch))),  # -9 6-Airship
@@ -341,14 +345,14 @@ LevelRules : Dict[str, Level]= { # normal compleation rules
     "7-1"  : Level(normal_move & pipe& button_down & button_up, (wall_jump | propeller_o, True_(), True_())),  # -1
     "7-2"  : Level(pipe & button_down & button_up & normal_move & (swim | (propeller_o & logic_normal)), (ground_pound | (logic_hard & swim & (ice_peng_o & carry) | (peng_o & crouch)), swim, True_())),  # -2
     "7-3"  : Level(pipe & button_down & button_up & normal_move, (True_(), climb & p_switch | (climb & propeller_o), True_()) ),  # -3
-    "7-4"  : Level(pipe & button_down & button_up & normal_move, (True_(), True_(), True_())),  # -4
+    "7-4"  : Level(pipe & button_down & button_up & normal_move, (True_(), True_(), bullet_bill | propeller_o)),  # -4
     "7-5"  : Level(pipe & button_down & button_up & normal_move & spin_jump & lift, (True_(), propeller | p_switch, True_())),  # -5
     "7-6"  : Level(pipe & button_down & button_up & normal_move, (True_(), True_(), True_()), True_()),  # -6
     "7-GhostHouse"  : Level(pipe & button_down & button_up & normal_move & door & question_switch, (broozer,  True_(), (climb | propeller_o | (mini_o & (carry | (wall_jump & logic_hard))))), (climb | propeller_o | (mini_o & (carry | (wall_jump & logic_hard))))),  #  7-GhostHousehosthouse
     "7-Tower"  : Level(pipe & button_down & button_up & normal_move & tower_rules & door & tiltlift, (True_(), True_(), True_()), True_()),  # -8 7-Tower
     "7-Castle"  : Level(pipe & button_down & button_up & normal_move & door & (run | (super_mario & logic_hard)), (super_mario, True_(), wall_jump | propeller_o)),  # 7-Castle
 # world 8
-    "8-1"  : Level(normal_move & jump & run & pipe & button_up & (button_left | logic_hard) & TimeRule(150), (True_(), carry_block, True_())),  # -1
+    "8-1"  : Level(normal_move & jump & run & pipe & button_up & (button_left | logic_hard) & TimeRule(150), (True_(), carry_block & POW, buzzy_beatle & (((super_mario | lava_rock) & (spring | spin_jump)) | propeller_o))),  # -1
     "8-2"  : Level(normal_move & button_left & pipe & button_down & TimeRule(100), (True_(), True_(), True_()), button_left),  # -2
     "8-3"  : Level(pipe & button_down & button_up & normal_move & (run | crouch) & TimeRule(100), (True_(), True_(), True_())),  # -3
     "8-4"  : Level(pipe & button_down & button_up & normal_move & swim & question_switch & TimeRule(150), (True_(),True_(),True_())),  # -4
@@ -368,7 +372,7 @@ LevelRules : Dict[str, Level]= { # normal compleation rules
     "9-7"  : Level(pipe & button_down & button_up & normal_move & (run | ((mini_o | wall_jump | propeller_o) & logic_hard)), (True_(), True_(), ((run | logic_hard) & (wall_jump | propeller_o)))),  # -7
     "9-8"  : Level(pipe & button_down & button_up & normal_move & bounce_cloud, (carry | propeller | mini, True_(), True_())),  # -8
 # world Coin
-    "Coin-1" : Level(normal_move & pipe, (True_(),True_(), logic_hard | carry_shell | carry_block)),
+    "Coin-1" : Level(normal_move & pipe, (True_(),POW & (ground_pound | koopa | carry_block), (logic_hard | (carry_shell & koopa) | carry_block) & POW)),
     "Coin-2": Level(normal_move, (True_(), True_(), True_())),
     "Coin-3": Level(normal_move & door, (True_(), True_(), True_())),
     "Coin-4": Level(normal_move & lift, (True_(), True_(), True_())),

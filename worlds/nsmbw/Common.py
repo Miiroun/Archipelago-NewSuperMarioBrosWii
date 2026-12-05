@@ -102,7 +102,7 @@ class ITEM:
         RotatingPinkMushroom = "Rotating Pink Mushroom"
         Raft            = "Raft"
         Lift            = "Lift"
-        IceFloe         = "Ice Floe"
+        #IceFloe         = "Ice Floe" crash the game in 3-4
         SandPillar      = "Sand Geyser"
         LavaRock        = "Lava Rock"
 
@@ -115,7 +115,7 @@ class ITEM:
         Spike           = "Spike"
         BulletBill      = "Bullet Bill"
         PiranaPlant     = "Pirana plant"
-        Cannonball      = "Cannonbal"
+        Cannonball      = "Cannonball"
         Mechakoopa      = "Mecha-Koopa"
         HammerBro       = "HammerBro"
         Wiggler         = "Wiggler"
@@ -136,6 +136,7 @@ class ITEM:
         Swoop           = "Swoop"
         MontyMole       = "MontyMole"
         RockyWrench     = "RockyWrench"
+        Bom_omb         = "Bob-omb"
 
 
     class TRAPS(StrEnum):

@@ -615,7 +615,6 @@ class NSMBWInterface(object):
 
         replace_element_with(ITEM.LEVELELEMENTS.Raft, self.memory_addresses.profileID.NiceBoat)
         replace_element_with(ITEM.LEVELELEMENTS.Raft, self.memory_addresses.profileID.enemy_raft)
-        replace_element_with(ITEM.LEVELELEMENTS.IceFloe, self.memory_addresses.profileID.ice_floe)
         replace_element_with(ITEM.LEVELELEMENTS.RotatingPinkMushroom, self.memory_addresses.profileID.MovingPinkMushroom)
         replace_element_with(ITEM.LEVELELEMENTS.SnakeBlock, self.memory_addresses.profileID.SnakeBlock)
         replace_element_with(ITEM.LEVELELEMENTS.SpineCoaster, self.memory_addresses.profileID.BoneRide)
@@ -724,6 +723,7 @@ class NSMBWInterface(object):
         replace_enemy_with(ITEM.ENEMIES.Swoop, self.memory_addresses.profileID.Swoop)
         replace_enemy_with(ITEM.ENEMIES.MontyMole, self.memory_addresses.profileID.monty_mole)
         replace_enemy_with(ITEM.ENEMIES.RockyWrench, self.memory_addresses.profileID.rocky_wrench)
+        replace_enemy_with(ITEM.ENEMIES.Bom_omb, self.memory_addresses.profileID.bom_omb)
 
 
         replace_enemy_with(ITEM.ENEMIES.CheepCheep, self.memory_addresses.profileID.CheepCheep_small)
@@ -774,7 +774,6 @@ class NSMBWInterface(object):
             self.set_level_unlock_type(self.slot_data["level_unlock"])
             self.patch_runtime = True
 
-
     @staticmethod
     def internal_to_external_world_level_num(world_num_tmp : int, level_num_tmp : int) -> Tuple[int,int]:
         world_num = world_num_tmp + 1
@@ -812,6 +811,8 @@ class NSMBWInterface(object):
                 level_num = 8 + (world_num in [7, 8])
             elif level_num == 38:  # airship
                 #assert world_num in [4, 6, 8], f"world {world_num} doesnt have an airship"
+                if level_num not in [4,6,7,8]:
+                    return 0,0
                 level_num = 9 + (world_num in [8])
             else:
                 raise ValueError(f"level_num: {level_num} is not acounted for")

@@ -79,7 +79,7 @@ class AbilitiesIncluded(ItemSet):
 
 
     default = valid_keys - {
-        ITEM.ABILITIES.SpinJump.value,ITEM.ABILITIES.Climb.value,
+        ITEM.ABILITIES.Climb.value,
         #ITEM.ABILITIES.Run.value,
     }
 
@@ -92,10 +92,8 @@ class RandomizeLevelElements(Toggle):
 
 class LevelElementsIncluded(ItemSet):
     valid_keys = set(LEVEL_ELEMENTS) - {
-        #ITEM.LEVELELEMENTS.Spring.value,
-        #ITEM.LEVELELEMENTS.POWBlock.value,
-        #ITEM.LEVELELEMENTS.TiltLift.value,
-        # ITEM.LEVELELEMENTS.Lift.value,
+        ITEM.LEVELELEMENTS.Lift.value,
+        ITEM.LEVELELEMENTS.Pipe.value,
         "a",
     }
     __doc__ = f"""
@@ -104,7 +102,7 @@ class LevelElementsIncluded(ItemSet):
     The only valid none default option is pipe, which still is required for most world starts.
     """
     default = valid_keys - {
-        ITEM.LEVELELEMENTS.Pipe.value
+        "a",
     }
 
 
