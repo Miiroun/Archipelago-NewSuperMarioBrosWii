@@ -724,6 +724,10 @@ class NSMBWInterface(object):
         replace_enemy_with(ITEM.ENEMIES.MontyMole, self.memory_addresses.profileID.monty_mole)
         replace_enemy_with(ITEM.ENEMIES.RockyWrench, self.memory_addresses.profileID.rocky_wrench)
         replace_enemy_with(ITEM.ENEMIES.Bom_omb, self.memory_addresses.profileID.bom_omb)
+        replace_enemy_with(ITEM.ENEMIES.Blooper, self.memory_addresses.profileID.blooper)
+        replace_enemy_with(ITEM.ENEMIES.Blooper, self.memory_addresses.profileID.blooper_family)
+        replace_enemy_with(ITEM.ENEMIES.Crowber, self.memory_addresses.profileID.crowber)
+
 
 
         replace_enemy_with(ITEM.ENEMIES.CheepCheep, self.memory_addresses.profileID.CheepCheep_small)

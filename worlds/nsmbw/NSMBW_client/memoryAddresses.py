@@ -100,13 +100,13 @@ class PROFILEID(object):
 
 
 
-        self.FireBro                    = 110
-        self.BoomorangBro               = 111
-        self.HammerBro                  = 112
-        self.IceBro                     = 113
-        self.Koopa                      = 54
-        self.KoopaParatroopa            = 55
-        self.DryBone                    = 163
+        self.FireBro                        = 110
+        self.BoomorangBro                   = 111
+        self.HammerBro                      = 112
+        self.IceBro                         = 113
+        self.Koopa                          =  54
+        self.KoopaParatroopa                =  55
+        self.DryBone                        = 163
         self.GOOMBA                         = 51
         self.Spike                          = 373
         self.meach_koopa                    = 135
@@ -118,15 +118,15 @@ class PROFILEID(object):
         self.BulletBill_spawn_area          = 316
         self.BulletBill_launcher_rising     = 556
         self.BramBall                       = 323
-        self.PiranaPlant_up                 = 91
-        self.PiranaPlant_down               = 92
-        self.PiranaPlant_right              = 93
-        self.PiranaPlant_left               = 94
-        self.PiranaPlant_fire_up            = 95
-        self.PiranaPlant_fire_down          = 96
-        self.PiranaPlant_fire_right         = 97
-        self.PiranaPlant_fire_left          = 98
-        self.PiranaPlant_grounded           = 99
+        self.PiranaPlant_up                 =  91
+        self.PiranaPlant_down               =  92
+        self.PiranaPlant_right              =  93
+        self.PiranaPlant_left               =  94
+        self.PiranaPlant_fire_up            =  95
+        self.PiranaPlant_fire_down          =  96
+        self.PiranaPlant_fire_right         =  97
+        self.PiranaPlant_fire_left          =  98
+        self.PiranaPlant_grounded           =  99
         self.PiranaPlant_walking            = 103
         self.PiranaPlant_water              = 332
         self.PiranaPlant_grounded_fire      = 101
@@ -134,21 +134,25 @@ class PROFILEID(object):
         self.CheepCheep_large               = 161
         self.CheepCheep_blue                = 160
         self.Urchin                         = 284
-        self.LavaBubble                     = 80
+        self.LavaBubble                     =  80
         self.Pokey                          = 145
-        self.BuzzyBeatle                    = 56
+        self.BuzzyBeatle                    =  56
         self.Boo                            = 176
         self.Penguin                        = 198
         self.Goombrat                       = 292
         self.foo                            = 326
         self.Broozer                        = 139
         self.Fuzzy                          = 144
-        self.SpikeTop                       = 87
+        self.SpikeTop                       =  87
         self.FireSnake                      = 194
         self.Swoop                          = 131
         self.monty_mole                     = 348
         self.rocky_wrench                   = 349
         self.bom_omb                        = 133
+        self.blooper                        = 149
+        self.blooper_family                 = 150
+        self.crowber                        = 178
+
 
 class MemoryAddresses(object):
     #spriteID : SPRITEID

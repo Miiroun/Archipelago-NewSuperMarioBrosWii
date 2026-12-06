@@ -3,6 +3,7 @@ import hashlib
 import math
 import shutil
 from collections import defaultdict
+from copy import deepcopy
 
 from . import dolphin_interface_client
 from .NSMBWCommandProcessor import NSMBWCommandProcessor
@@ -1348,22 +1349,18 @@ class NSMBWContext(SuperContext):
                         self.filler.append(ITEM.FILLER.FillInventory)
                         logger.info(f"No powerups unlocked so gives fill inventory instead of PowerUp.")
                         continue
-                    for player_num in range(PLAYER_COUNT):
-
-                        unlocked_indexes = [i for i in range(2,POWERUP_COUNT)]
-                        for i in range(len(unlocked_indexes)):
-                            if self.unlocked_powerups[i+2] == 0:
-                                unlocked_indexes.remove(i+2)
-                                continue
-
-                        if len(unlocked_indexes) == 0:
-                            self.filler.remove(item_name)
-                            self.filler.append(ITEM.FILLER.FillInventory)
-                            logger.info(f"No powerups unlocked so gives fill inventory instead of PowerUp.")
+                    unlocked_indexes = [i for i in range(1, POWERUP_COUNT)]
+                    for i in deepcopy(unlocked_indexes):
+                        if self.unlocked_powerups[i] == 0:
+                            unlocked_indexes.remove(i)
                             continue
-
-
-                        self.game_interface.set_powerupstate(int_to_bytes(self.random.choice(unlocked_indexes),1) , player_num) # from 2 since dont want to set to normal or super mario
+                    if len(unlocked_indexes) == 0:
+                        self.filler.remove(item_name)
+                        self.filler.append(ITEM.FILLER.FillInventory)
+                        logger.info(f"No powerups unlocked so gives fill inventory instead of PowerUp.")
+                        continue
+                    for player_num in range(PLAYER_COUNT):
+                        self.game_interface.set_powerupstate(int_to_bytes(self.random.choice(unlocked_indexes)+1,1) , player_num) # from 2 since dont want to set to normal or super mario
 
                 case ITEM.FILLER.SuperSpeed:
                     self.modifiers.append(Modifier(ITEM.FILLER.SuperSpeed, 90))

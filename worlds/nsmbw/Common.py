@@ -137,6 +137,8 @@ class ITEM:
         MontyMole       = "MontyMole"
         RockyWrench     = "RockyWrench"
         Bom_omb         = "Bob-omb"
+        Blooper        = "Blooper"
+        Crowber         = "Crewber"
 
 
     class TRAPS(StrEnum):

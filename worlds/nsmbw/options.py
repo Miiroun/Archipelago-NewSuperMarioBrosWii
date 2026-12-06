@@ -91,10 +91,28 @@ class RandomizeLevelElements(Toggle):
     """
 
 class LevelElementsIncluded(ItemSet):
-    valid_keys = set(LEVEL_ELEMENTS) - {
+    valid_keys : set[str] = set(LEVEL_ELEMENTS) - {
         ITEM.LEVELELEMENTS.Lift.value,
         ITEM.LEVELELEMENTS.Pipe.value,
         "a",
+        ITEM.LEVELELEMENTS.RedCoinRing.value,
+        ITEM.LEVELELEMENTS.Spring.value,
+        ITEM.LEVELELEMENTS.POWBlock.value,
+        ITEM.LEVELELEMENTS.GlowBlock.value,
+        ITEM.LEVELELEMENTS.Lamp.value,
+        ITEM.LEVELELEMENTS.Barrel.value,
+        ITEM.LEVELELEMENTS.IceBlock.value ,
+        ITEM.LEVELELEMENTS.PropellerBLock.value ,
+        ITEM.LEVELELEMENTS.BouncyCloud.value ,
+        ITEM.LEVELELEMENTS.TiltLift.value ,
+        ITEM.LEVELELEMENTS.SnakeBlock.value,
+        ITEM.LEVELELEMENTS.SpineCoaster.value,
+        ITEM.LEVELELEMENTS.RotatingPinkMushroom.value,
+        ITEM.LEVELELEMENTS.Raft.value,
+        ITEM.LEVELELEMENTS.Lift.value,
+        # IceFloe         = "Ice Floe" crash the game in 3-4
+        ITEM.LEVELELEMENTS.SandPillar.value,
+        ITEM.LEVELELEMENTS.LavaRock.value,
     }
     __doc__ = f"""
     Which level elements: {valid_keys} are shuffled into the item pool.
@@ -118,7 +136,7 @@ class RandomizeEnemies(Choice):
     option_off = 0
     option_add = 1
     option_remove = 2
-    #visibility = Visibility.none
+    visibility = Visibility.none
 
 
 class EnemiesIncluded(ItemSet):
@@ -128,7 +146,7 @@ class EnemiesIncluded(ItemSet):
     Requires randomize_enemies to be set to add or remove for this to do anything
     """
     default = valid_keys
-    #visibility = Visibility.none
+    visibility = Visibility.none
 
 
 

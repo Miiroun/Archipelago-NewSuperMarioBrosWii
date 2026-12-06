@@ -9,7 +9,7 @@
 - ask for help reading prof file
 - icons
   - time
-  - boss healf
+  - boss health
   - world unlocked icons
 - updated docs / descriptions around goal locks
 - fix climb
@@ -39,6 +39,9 @@ Add logic to new level elements
 - due to match_server_state secret exits show up as completed
   - just once, when they are completed
   - maybe due to prossessing time?
+- If you got the check while being in peguin suit but you get propeller as random, i think we shouldn’t lose our previous power up
+
+
 
 ## fuzzing error
 - Could not access required locations for accessibility check

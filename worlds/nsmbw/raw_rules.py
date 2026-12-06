@@ -196,7 +196,7 @@ lift  = has_element(ITEM.LEVELELEMENTS.Lift)
 snake_block             = has_element(ITEM.LEVELELEMENTS.SnakeBlock)
 spine_coaster           = has_element(ITEM.LEVELELEMENTS.SpineCoaster)
 moving_pink_mushroom    = has_element(ITEM.LEVELELEMENTS.RotatingPinkMushroom)
-moving_iceblock         = has_element(ITEM.LEVELELEMENTS.IceFloe)
+moving_iceblock         = True_() # hade to remove due to crashing 3-4
 raft                    = has_element(ITEM.LEVELELEMENTS.Raft)
 tiltlift                  = has_element(ITEM.LEVELELEMENTS.TiltLift)
 
