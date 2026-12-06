@@ -1,0 +1,13 @@
+[package]
+name = "brres_rust_to_python"
+version = "0.1.0"
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+[lib]
+name = "brres_rust_to_python"
+crate-type = ["cdylib"]
+
+[dependencies]
+brres = "0.1.7"
+pyo3 = "0.29.0"

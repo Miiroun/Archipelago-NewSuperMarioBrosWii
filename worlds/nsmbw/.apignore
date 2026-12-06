@@ -1,5 +1,6 @@
 dev_files/
 NSMBW_client/riivolution_patch/Kamek-Ninja-Template/
+NSMBW_client/lib/brres_rust_to_python/
 *.bat
 *~
 *.arc
