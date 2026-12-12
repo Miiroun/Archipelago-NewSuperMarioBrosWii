@@ -77,8 +77,8 @@ __pycache__/
 *$py.class
 
 # C extensions
-*.so
-*.dll
+#*.so
+#*.dll
 
 # Distribution / packaging
 .Python

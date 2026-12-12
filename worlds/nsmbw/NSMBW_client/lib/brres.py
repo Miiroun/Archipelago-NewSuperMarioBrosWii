@@ -1,7 +1,7 @@
-import ctypes
-import os
+#import ctypes
+#import os
 
-name= "./libbrres_rust_to_python.so"
+#name= "./libbrres_rust_to_python.so"
 #name = os.path.join(os.getcwd(), name)
 
 
@@ -31,4 +31,4 @@ name= "./libbrres_rust_to_python.so"
 
 
 import brres_rust_to_python
-print(brres_rust_to_python.sum_as_string)
+print(brres_rust_to_python.sum_as_string(10,15))
