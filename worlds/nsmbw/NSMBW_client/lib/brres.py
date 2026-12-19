@@ -1,34 +1,20 @@
-#import ctypes
-#import os
-
-#name= "./libbrres_rust_to_python.so"
-#name = os.path.join(os.getcwd(), name)
-
-
-#assert os.path.exists(name)
-
-#brres_rust_to_python  = ctypes.CDLL(name)
-
-#print(brres_rust_to_python)
-#brres_rust_to_python
-
-
-#libc = ctypes.CDLL.cdll.find("c")
-#from ctypes.util import dllist
-#print(dllist())
-#print(brres_rust_to_python.__doc__)
-#print(dir(brres_rust_to_python))
-#print(brres_rust_to_python.__module__)
-#print(brres_rust_to_python.ctypes.__doc__)
-
-#for name in brres_rust_to_python:
-#    print(name)
-
-
-#from brres_rust_to_python import * 
-#print(dir(brres_rust_to_python))
-#print(__all__)
-
-
 import brres_rust_to_python
-print(brres_rust_to_python.sum_as_string(10,15))
+import os
+print(brres_rust_to_python.__all__)
+
+
+def read_brres(file_path : str) -> brres_rust_to_python.PythonArchive:
+    assert file_path != ""
+    abs_path = os.path.abspath(file_path)
+    assert os.path.exists(abs_path)
+    file_name = os.path.basename(abs_path)
+    archive = brres_rust_to_python.read_archive(file_name, abs_path)
+    return archive
+
+def write_brres(archive : brres_rust_to_python.PythonArchive):
+    brres_rust_to_python.compress_archive(archive)
+
+archive = read_brres("")
+
+write_brres(archive)
+

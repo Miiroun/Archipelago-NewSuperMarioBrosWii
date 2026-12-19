@@ -3,4 +3,4 @@ CALL ./config_and_build.bat
 cd ../../../../..
 py -3.13 -m worlds.nsmbw.dev_files.build_tracker
 py -3.13 -m worlds.nsmbw.dev_files.generate_diff_files
-py -3.13 ./launcher.py "Build APWorlds" "NSMBW"
+py -3.13 ./Launcher.py "Build APWorlds" "NSMBW"

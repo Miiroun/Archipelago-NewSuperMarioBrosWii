@@ -8,7 +8,7 @@
       <env name="AP_TEST_WORLDS" value="nsmbw" />
     </envs>
     <option name="SDK_HOME" value="" />
-    <option name="SDK_NAME" value="Python 3.13 (Archipelago-NewSuperMarioBrosWii)" />
+    <option name="SDK_NAME" value="~/PycharmProjects/Archipelago-NewSuperMarioBrosWii/.venv" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
     <option name="IS_MODULE_SDK" value="false" />
     <option name="ADD_CONTENT_ROOTS" value="true" />
