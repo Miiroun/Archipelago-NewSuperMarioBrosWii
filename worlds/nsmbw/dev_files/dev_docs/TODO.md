@@ -13,8 +13,39 @@
   - world unlocked icons
 - updated docs / descriptions around goal locks
 - fix climb
-
 - corupted save
+- edit setup guide
+  - allow other versions
+- 4-A propeller block
+- update docs
+- Ask in dc about brres
+- /repromt_dolphin dolphin : spelling
+- Auto create riivolution directory if dolphin exists?
+- skipp ambush 2 in world 8
+- rework inventory powerups
+- add back cannon levels
+- running from non nsmbw source is broken
+- sync scret exits but keep in mind unlocked
+- Coin-5
+- Sometimes able to access powerups when shouldn't
+  - airship
+- Backwards compatibility
+- 3-5 broken
+- Github look at all 0.4.3 changes
+- goal_world_unlock  : 8 breaks generation
+- remvoe world lock req starcoins ? cause gen issues
+- Match server state secret exit
+- Greate progressive item and filler item item groups
+- 6-4 need leve yoshi or run
+- Ability stomping enemies
+- Revamp mushroom houses and enemies
+- Check if ground pound block is diffrent, version dependent?
+- complete rust code
+- Oh btw, if you ever add logic for having Spin, can you make 7-Castle's second star coin require it?
+- Spelling : image : peace castle
+- In that case: Ground-pounding power-up blocks makes them pop out the top instead of the bottom The Toad letter cutscene after 1-3 clear re-triggers when doing a normal clear after a hidden clear   Pausing and unpausing in quick succession (during BGM rando??) freezes gameplay (but not the game itself) and you must exit to the map
+- Also, this is more of a feature request, but I’ve had another incident where I bump my keyboard and load a state from a separate AP session where: the apworld had savestated after I goaled, and then loading that released my current playthrough while I was in the middle of it.  Yes, this is caused by my negligence in both key presses and managing my savestates folder (there’s also the fact that other games/mods/programs use the function keys as well, and that global hotkey detection doesn’t help there either), but I feel like happenings such as this could be reduced by either finding something that individualized per playthrough file or narrowing down when the goal condition is checked for.
+- fix apworld for ionum
 
 
 macOS
@@ -39,7 +70,6 @@ Add logic to new level elements
 - due to match_server_state secret exits show up as completed
   - just once, when they are completed
   - maybe due to prossessing time?
-- If you got the check while being in peguin suit but you get propeller as random, i think we shouldn’t lose our previous power up
 
 
 
