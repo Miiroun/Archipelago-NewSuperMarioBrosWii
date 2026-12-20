@@ -165,30 +165,27 @@ class RandomizePowerups(Choice):
     option_on = 3
     default = option_on_except_mushroom
 
-class RandomizeTime(Range):
-    """
+class RandomizeProgressives(OptionCounter):
+    valid_keys = PROGRESSIVE.keys() - {
+        ITEM.PROGRESSIVE.LevelTime,
+    }
+
+    __doc__ = f"""
+    How many of each progressives to be in the pool.The maxs is
+    {[(key,PROGRESSIVE[key]) for key in valid_keys]}
+    Setting them to 0 will turn that feature of
+    For time
     Will make your starting time be separated into discreet section and you will start with one.
     E.g. if 5 then you will start with 100 mario seconds and each time item will give you 100 more,
     if 2 then start with 250 mario seconds and one time that unlocks 250 more.
     Select O if you want to disable this option.
-    """
-    display_name  = "Randomize Time, BETA (logic sometimes problematic)"
-
-    range_start = 0
-    range_end = 25
-    #range_end = 10
-    #range_end = 20
-    default = 0
-    #default = 5
-
-    visibility = Visibility.none
-
-class RandomizeBossHealth(Toggle):
-    """
-    If enabled all kopalings will start out with having 10 health.
+    If enabled all kopalings will start out with having X health.
     This number is reduced by 1 for each Boss Health item you receive
+
     """
-    default = False
+    default = dict([(key, 0) for key in valid_keys])
+
+
 
 class HintMovieSanity(Toggle):
     """
@@ -217,7 +214,7 @@ class HintMovieShopPriceLogic(Choice):
 
 class HintHintMovies(Toggle):
     """
-    Free hints all hint movies when you reach peace castle.
+    Free hints all hint movies when you reach Peach's Castle.
     """
 
     default = True
@@ -246,13 +243,11 @@ class ShortcutSanity(Choice):
     """
     on :Turns all secret exit and some normal exits into locations and unlockable items.
         Exits still needs to be unlocked as vanilla to be able to be used.
-    off : Lock disable non-necessary shortcuts, no ap location / items will be created.
-    off_dont_lock : Like disabled but most shortcuts (excluding cannons) will behave as vanilla.
+    off : Most shortcuts behave as vanilla
     """
     display_name = "Include Shortcuts"
     option_off = 0
     option_on = 1
-    option_off_dont_lock = 2
 
     default = option_on
 
@@ -757,8 +752,8 @@ class NSMBWOptions(PerGameCommonOptions):
     level_elements_included : LevelElementsIncluded
     randomize_enemies : RandomizeEnemies
     enemies_included : EnemiesIncluded
-    randomize_time : RandomizeTime
-    randomize_boss_health : RandomizeBossHealth
+    randomize_progressives : RandomizeProgressives
+
 
     alternative_goal : AlternativeGoal
     logic_difficulty: LogicDifficulty
@@ -840,8 +835,7 @@ option_groups = [
             LevelElementsIncluded,
             RandomizeEnemies,
             EnemiesIncluded,
-            RandomizeTime,
-            RandomizeBossHealth,
+            RandomizeProgressives
         ],
     ),
     OptionGroup(
@@ -957,12 +951,12 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
     if ((loc := world.options.level_completion.value * 77 +
                 world.options.hint_movie_sanity.value * 65 + world.options.include_inventory_powerups.value) #world comp, madatory  + 17
          <= 10 +
-        (itm :=  world.options.randomize_time.value+
+        (itm := 0+
             world.options.randomize_powerups.value >=1) * len(POWERUP_UNLOCK) +
-            world.options.randomize_boss_health.value * 10 +
             len(world.options.abilites_included.value) * world.options.randomize_abilites.value +
             len(world.options.level_elements_included.value) * world.options.randomize_level_elements.value +
-            len(world.options.enemies_included.value) * (world.options.randomize_enemies.value >= 1)
+            len(world.options.enemies_included.value) * (world.options.randomize_enemies.value >= 1) +
+            sum(world.options.randomize_progressives.value.values())
         ):
         raise OptionError(f"""(NSMBW generation error) You need to turn on more locations for NSBMW for it to be able to generate
                           you have approximately {loc} locations, {itm} items, margin {itm-loc}""")
@@ -1068,8 +1062,7 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
 
     secret_exit_names: List[str] = list()
     for secret_exit_ in SECRET_EXIT:
-        if secret_exit_.exit_type == 2:
-            secret_exit_names.append(name_base(secret_exit_.world, secret_exit_.level))
+        secret_exit_names.append(name_base(secret_exit_.world, secret_exit_.level))
 
     for key, value in world.options.level_shuffle_plando.value.items():
         if (key not in LEVEL_NAMES) or (value not in LEVEL_NAMES):

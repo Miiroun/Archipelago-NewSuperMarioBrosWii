@@ -24,7 +24,7 @@ LOCATION_NAME_GROUPS : Dict[str, Set[str]] = {}
 # Starcoins and level clear
 sc_world_set = set()
 block_world_set = set()
-for world_num in range(1,10+1): # worlds
+for world_num in range(1,WORLD_COUNT+1): # worlds
     sc_level_set = set()
     block_level_set = set()
     for level_num in range(1, LEVELS_PER_WORLD[world_num - 1] + 1):
@@ -102,11 +102,9 @@ LOCATION_NAME_GROUPS.update({
 for secret_exit in SECRET_EXIT:
     world_num = secret_exit.world
     level_num = secret_exit.level
-    if secret_exit.exit_type == 1:
-        continue
 
     LOCATION_NAME_TO_ID.update({name_secret(secret_exit): 8_000_000 + 100 * world_num + level_num})
-LOCATION_NAME_GROUPS.update({"Secret exits" : set(name_secret(secret_exit) for secret_exit in SECRET_EXIT if secret_exit.exit_type == 2 )})
+LOCATION_NAME_GROUPS.update({"Secret exits" : set(name_secret(secret_exit) for secret_exit in SECRET_EXIT)})
 
 #hint movies
 for i in range(1,HINTMOVIE_COUNT +1):
@@ -114,7 +112,7 @@ for i in range(1,HINTMOVIE_COUNT +1):
 LOCATION_NAME_GROUPS.update({"Hintmovies" : set(name_hintmovie(i) for  i in range(1,HINTMOVIE_COUNT +1)) })
 
 
-for world_num in range(1, 10 + 1):  # worlds
+for world_num in range(1, WORLD_COUNT + 1):  # worlds
     for level_num in range(1, LEVELS_PER_WORLD[world_num - 1] + 1):
         flagpole = name_level(world_num, level_num)
         LOCATION_NAME_TO_ID.update({flagpole : 6_000_000 + world_num*100 + level_num})
@@ -163,10 +161,15 @@ def make_locations_priority(world: NSMBWworld) -> None:
 def create_regular_locations(world: NSMBWworld) -> None:
     menu_region = world.get_region("Menu")
 
-    for world_num in range(1, 10+1):  # worlds
+    for world_num in range(1, WORLD_COUNT+1):  # worlds
+        if world_num > 10:
+            continue
         for level_num in range(1, LEVELS_PER_WORLD[world_num - 1] + 1):
-            if (level_randoed_bijection(world.shuffled_level_order, world_num,level_num))[0] == 10:
+            if (level_randoed_bijection(world.shuffled_level_order, world_num,level_num))[0] in [10]:
                 continue
+            if world_num == 11:
+                continue
+
             for sc in range(1, 3+1):
                 level_location = get_location_names_with_ids([name_starcoin(world_num, level_num, sc)])
                 if world.options.starcoin_sanity.value and (f"World{world_num}" not in world.options.excluded_worlds.value):
@@ -194,8 +197,6 @@ def create_regular_locations(world: NSMBWworld) -> None:
         for secret_exit in SECRET_EXIT:
             world_num = secret_exit.world
             level_num = secret_exit.level
-            if secret_exit.exit_type == 1:
-                continue
             level_location = get_location_names_with_ids([name_secret(secret_exit)])
             world.get_region(name_base(world_num,level_num)).add_locations(level_location, NSMBWLocation)
 
@@ -210,13 +211,13 @@ def create_regular_locations(world: NSMBWworld) -> None:
 
     if world.options.level_completion.value == True:
         for level in LEVELS:
-            if (level_randoed_bijection(world.shuffled_level_order, *level))[0] == 10:
+            if (level_randoed_bijection(world.shuffled_level_order, *level))[0] in [10]:
                 continue
             flagpole = get_location_names_with_ids([name_level(*level)])
             world.get_region(name_base(*level)).add_locations(flagpole, NSMBWLocation)
 
     for level in LEVELS:
-        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] == 10:
+        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] in [10]:
             continue
 
         if world.options.nintynine_coin_sanity.value == True:
@@ -254,9 +255,10 @@ def create_regular_locations(world: NSMBWworld) -> None:
 
 def create_events(world: NSMBWworld) -> None:
     for level in LEVELS:
-        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] == 10:
+        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] in [10]:
             continue
         world.get_region(name_base(*level)).add_event(name_base(*level),name_base(*level), location_type=NSMBWLocation, item_type=items.NSMBWItem, show_in_spoiler=False)
+
 
     #events could be usefully for merging split paths
     match world.options.alternative_goal.value:
@@ -314,8 +316,8 @@ for level in seven_castle_allowed:
 
 secret_exits: List[Tuple[int, int]] = list()
 for secret_exit_ in SECRET_EXIT:
-    if secret_exit_.exit_type == 2:
-        secret_exits.append((secret_exit_.world, secret_exit_.level))
+    secret_exits.append((secret_exit_.world, secret_exit_.level))
+
 all_secret_exits = deepcopy(secret_exits)
 
 castle_group = [(1, 8), (3, 8), (4, 8), (5, 8), (7, 9)]

@@ -13,8 +13,6 @@ if TYPE_CHECKING:
 # Even if an item doesn't exist on specific options, it must be present in this lookup.
 ITEM_NAME_TO_ID = {
     ITEM.StarCoin : 101,
-    ITEM.Time : 102,
-    ITEM.BossHealth : 103,
     ITEM.ProgressiveWorld : 104,
     ITEM.GlitchedLogic : 199
 }
@@ -24,9 +22,7 @@ ITEM_NAME_GROUPS : Dict[str, Set[str]] = {}
 # In our case, we will make a dictionary from item name to classification.
 DEFAULT_ITEM_CLASSIFICATIONS = {
     ITEM.StarCoin : ItemClassification.progression_deprioritized_skip_balancing, #77 x 3 st
-    ITEM.Time : ItemClassification.progression,
-    ITEM.BossHealth : ItemClassification.filler,
-    ITEM.ProgressiveWorld : ItemClassification.progression,
+    ITEM.ProgressiveWorld: ItemClassification.progression,
     ITEM.GlitchedLogic : ItemClassification.progression,
 }
 
@@ -106,7 +102,7 @@ ITEM_NAME_GROUPS.update({"Traps" : set(TRAPS)})
 for i, filler in enumerate(FILLER):
     ITEM_NAME_TO_ID.update({filler : 501 + i})
     DEFAULT_ITEM_CLASSIFICATIONS.update({filler : ItemClassification.filler})
-ITEM_NAME_GROUPS.update({"Filler" : set(FILLER)})
+ITEM_NAME_GROUPS.update({"Fillers" : set(FILLER)})
 
 for i, unique in enumerate(UNIQUE):
     ITEM_NAME_TO_ID.update({unique : 801 + i})
@@ -133,6 +129,28 @@ for i, secret_exit in enumerate(SECRET_EXIT):
     DEFAULT_ITEM_CLASSIFICATIONS.update({name_secret(secret_exit): ItemClassification.progression})
 
 ITEM_NAME_GROUPS.update({"Secret exits" : set(name_secret(secret_exit) for secret_exit in SECRET_EXIT)})
+
+for i, key in enumerate(PROGRESSIVE.keys()):
+    ITEM_NAME_TO_ID.update({key : 900 + i + 1})
+    DEFAULT_ITEM_CLASSIFICATIONS.update({key: ItemClassification.useful})
+
+DEFAULT_ITEM_CLASSIFICATIONS.update({
+    #ITEM.PROGRESSIVE.LevelTime: ItemClassification.progression,
+})
+ITEM_NAME_GROUPS.update({"Progressives" : set(PROGRESSIVE.keys())})
+
+
+ITEM_NAME_GROUPS.update({"Progression" : set([item[0] for item in DEFAULT_ITEM_CLASSIFICATIONS.items()
+                                              if item[1] == ItemClassification.progression])})
+ITEM_NAME_GROUPS.update({"Useful" : set([item[0] for item in DEFAULT_ITEM_CLASSIFICATIONS.items()
+                                              if item[1] == ItemClassification.useful])})
+ITEM_NAME_GROUPS.update({"Progression Useful" : set([item[0] for item in DEFAULT_ITEM_CLASSIFICATIONS.items()
+                                              if item[1] == ItemClassification.progression | ItemClassification.useful])})
+ITEM_NAME_GROUPS.update({"Filler" : set([item[0] for item in DEFAULT_ITEM_CLASSIFICATIONS.items()
+                                              if item[1] == ItemClassification.filler])})
+ITEM_NAME_GROUPS.update({"Trap" : set([item[0] for item in DEFAULT_ITEM_CLASSIFICATIONS.items()
+                                              if item[1] == ItemClassification.trap])})
+
 
 class NSMBWItem(Item):
     game = game_name
@@ -239,35 +257,26 @@ def create_all_items(world: NSMBWworld) -> None:
                 itempool.append(world.create_item(p_up))
 
 
-    for _ in range(world.options.randomize_time.value-1):
-        itempool.append(world.create_item(ITEM.Time))
-    if world.options.randomize_time.value > 0:
-        world_time_req = [90, 200, 200, 200, 200, 200, 200, 200, 150]
-        amount_req = get_time_math(world, world_time_req[world.options.starting_world.value])
-        for _ in range(amount_req): world.push_precollected(world.create_item(ITEM.Time))
-
-    if world.options.randomize_boss_health.value == True:
-        for _ in range(9):
-            itempool.append(world.create_item(ITEM.BossHealth))
 
     if world.options.shortcuts_sanity.value == ShortcutSanity.option_on:
         for secret_exit in SECRET_EXIT:
-            if secret_exit.is_item:
-                itempool.append(world.create_item(name_secret(secret_exit)))
+            itempool.append(world.create_item(name_secret(secret_exit)))
+
     elif world.options.shortcuts_sanity.value == ShortcutSanity.option_off:
-        excluded_items |=  {name_secret(SecretExit(3, 4, 5, 2, True)),
-                            name_secret(SecretExit(7, 8, 6, 2, True)),
-                            name_secret(SecretExit(8, 2, 7, 2, True)),
-                            }
-    elif world.options.shortcuts_sanity.value == ShortcutSanity.option_off_dont_lock:
         for secret_exit in SECRET_EXIT:
-            if secret_exit.is_item:
-                excluded_items |= {name_secret(secret_exit)}
+            excluded_items |= {name_secret(secret_exit)}
+    else:
+        raise NotImplementedError
+
 
     if world.options.randomize_enemies.value in [RandomizeEnemies.option_add, RandomizeEnemies.option_remove]:
         for enemies in sorted(world.options.enemies_included.value & important_enemies):
             itempool.append(world.create_item(enemies))
 
+    for _key, _value in world.options.randomize_progressives.value.items():
+        assert type(_value) == int
+        for _ in range(_value):
+            itempool.append(world.create_item(_key))
 
     # handle important items
     itempool_names = []

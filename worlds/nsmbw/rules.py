@@ -30,7 +30,7 @@ def set_level_entrance_rules(world: "NSMBWworld") -> None:
     connections = get_level_connections()
 
     for level in LEVELS:
-        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] == 10:
+        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] in [10]:
             continue
         world.set_rule(world.get_entrance(f"{name_base(*level)} internal level connection"),LevelRules[name_base(*level)][0])
 
@@ -61,8 +61,10 @@ def set_level_entrance_rules(world: "NSMBWworld") -> None:
                     # want to change to CanReachRegion, but unshure how to put in a count for it : with Any() but req ap 0.6.8
                     bowser_starcoin_rules = Has(ITEM.StarCoin, count=world.options.goal_starcoin_unlock.value)
 
-                    bowser_world_clear_list = list([name_base(*level) for level in [(1, 8), (2, 8), (3, 8), (4, 9), (5, 8), (6, 9), (7, 9)]])
-                    bowser_world_clear_rule =  HasFromListUnique(*bowser_world_clear_list, count=world.options.goal_world_unlock.value)
+                    bowser_world_clear_list = list([name_world_clear(world_num) for world_num in [1,2,3,4,5,6,7,9] ])
+                    bowser_world_clear_list_rule = list([CanReachLocation(loc_name) for loc_name in bowser_world_clear_list])
+                    #bowser_world_clear_rule =  HasFromListUnique(*bowser_world_clear_list, count=world.options.goal_world_unlock.value)
+                    bowser_world_clear_rule = AtLeast(world.options.goal_world_unlock.value,*bowser_world_clear_list_rule)
 
                     bowser_level_clear_rule = rules.HasFromList(*list((name_base(*level)) for level in LEVELS), count=world.options.goal_level_unlock.value)
 
@@ -74,24 +76,26 @@ def set_level_entrance_rules(world: "NSMBWworld") -> None:
                     world.set_rule(world.get_entrance(f"{name_base(org_randod_world_num, org_randod_level_num)}->{name_base(con_randod_world_num, con_randod_level_num)}"),_rule )
 
     for secret_exit in SECRET_EXIT:
-        if secret_exit.is_item and secret_exit.exit_type == 2:
-            randoed_secret_exit: SecretExit = secret_exit_randoed_func(world.shuffled_level_order, level_randoed, secret_exit)
+        randoed_secret_exit: SecretExit = secret_exit_randoed_func(world.shuffled_level_order, level_randoed, secret_exit)
 
-            _rule = rules.Has(name_secret(secret_exit))
-            if ((secret_exit.world, secret_exit.level) == (3,4)) and (randoed_secret_exit.world, randoed_secret_exit.level) == (3,4):
-                pass
-            else:
-                _rule &= Has(name_base(randoed_secret_exit.world, randoed_secret_exit.level))#LevelRules[name_base(secret_exit.world, secret_exit.level)].clear
-
-
-            if (world.options.world_unlock.value == WorldUnlock.option_separate) and (secret_exit.world <= 8):
-                if secret_exit.level_to in LEVEL_SECOND_HALF_OF_WORLDS[secret_exit.world - 1]:
-                    _rule &= rules.Has(name_world_unlock(secret_exit.world), count=2)
+        _rule = rules.Has(name_secret(secret_exit))
+        if ((secret_exit.world, secret_exit.level) == (3,4)) and (randoed_secret_exit.world, randoed_secret_exit.level) == (3,4):
+            pass
+        else:
+            _rule &= Has(name_base(randoed_secret_exit.world, randoed_secret_exit.level))#LevelRules[name_base(secret_exit.world, secret_exit.level)].clear
 
 
-            _rule &= LevelRules[name_base(randoed_secret_exit.world, randoed_secret_exit.level)].secret_exit
+        if (world.options.world_unlock.value == WorldUnlock.option_separate) and (secret_exit.world <= 8):
+            tmp_world_num = secret_exit.world_to
+            if tmp_world_num == 11:
+                tmp_world_num = secret_exit.level_to
+            if secret_exit.level_to in LEVEL_SECOND_HALF_OF_WORLDS[tmp_world_num - 1]:
+                _rule &= rules.Has(name_world_unlock(tmp_world_num), count=2)
 
-            world.set_rule(world.get_entrance(name_secret(secret_exit)),_rule)
+        _rule &= LevelRules[name_base(randoed_secret_exit.world, randoed_secret_exit.level)].secret_exit
+        if (secret_exit.world_to, secret_exit.level_to) == (0,0):
+            continue
+        world.set_rule(world.get_entrance(name_secret(secret_exit)),_rule)
 
 
 
@@ -119,8 +123,11 @@ def set_all_location_rules(world: "NSMBWworld") -> None:
     #sets basic rules for each levels star coin
     #
     for level in LEVELS:
-        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] == 10:
+        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] in [10]:
             continue
+        if level[0] in [11]:
+            continue
+
         for sc in range(1, 3 + 1):
             # makes starcoins in logic if this level is cleared
             star_coin = world.get_location(name_starcoin(*level, sc))
@@ -166,7 +173,7 @@ def set_all_location_rules(world: "NSMBWworld") -> None:
         world.set_rule(invent_pow, invent_rule_no_toad | invent_rule_general | glitch)
 
     for level in LEVELS:
-        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] == 10:
+        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] in [10]:
             continue
 
         if world.options.oneups_sanity.value == True:
@@ -190,8 +197,6 @@ def set_all_location_rules(world: "NSMBWworld") -> None:
 
     if world.options.shortcuts_sanity.value == ShortcutSanity.option_on:
         for secret_exit in SECRET_EXIT:
-            if secret_exit.exit_type == 1:
-                continue
 
             level = (secret_exit.world, secret_exit.level)
             loc = world.get_location(name_secret(secret_exit))

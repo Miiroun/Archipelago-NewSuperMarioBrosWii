@@ -68,3 +68,23 @@ L_out:
     blr
     // clang-format on
 }
+
+//removes cannons as special levels
+// these are borrowed from here https://github.com/Ryguy0777/NSMBWerPlus/blob/master/Kamek/worldmaphax.yaml
+
+//  # - {name: disableLevelCannonCondSetting, type: nop_insn, area_pal: 0x80928424} not needed
+kmWrite32(0x80928424, 0x48000028);
+
+// set cannon destination to its own level world_num -1
+kmWrite32(0x802f4cf0, 0x00000000);
+kmWrite32(0x802f4cf4, 0x00000001);
+kmWrite32(0x802f4cf8, 0x00000002);
+kmWrite32(0x802f4cfc, 0x00000003);
+kmWrite32(0x802f4d00, 0x00000004);
+kmWrite32(0x802f4d04, 0x00000005);
+
+
+
+//  # - {name: removeW5Vine, type: nop_insn, area_pal: 0x808e1d88}
+kmWrite32(0x808e1d88, 0x48000028);
+

@@ -65,9 +65,9 @@ def connect_regions(world: NSMBWworld) -> None:
             case _:
                 raise ValueError(f"Case {world.options.world9_unlock_condition.value} is not valid")
 
-    for world_num in range(1,10+1):
+    for world_num in range(1,WORLD_COUNT+1):
         for level_num in range(1, LEVELS_PER_WORLD[world_num - 1] + 1):
-            if (level_randoed_bijection(world.shuffled_level_order, world_num,level_num))[0] == 10:
+            if (level_randoed_bijection(world.shuffled_level_order, world_num,level_num))[0] in [10]:
                 continue
             world.get_region(name_base(world_num, level_num) + " start").connect(world.get_region(name_base(world_num, level_num)),
                                                           f"{name_base(world_num,level_num)} internal level connection")
@@ -102,10 +102,12 @@ def connect_regions(world: NSMBWworld) -> None:
         #randoed_secret_exit : SecretExit = secret_exit_randoed_func(world.shuffled_level_order, level_randoed_bijection, secret_exit)
 
 
-        if secret_exit.is_item and (secret_exit.exit_type == 2):
-            #world.get_region(name_base(randoed_secret_exit.world, randoed_secret_exit.level) + " start").connect(world.get_region(name_base(randoed_secret_exit.world, randoed_secret_exit.level_to) + " start"), name_secret(secret_exit), rules.True_())
-
-            from_level = level_randoed(world.shuffled_level_order,secret_exit.world, secret_exit.level)
-            to_level = level_randoed(world.shuffled_level_order, secret_exit.world, secret_exit.level_to)
-            world.get_region(name_base(*from_level) + " start").connect(world.get_region(name_base(*to_level) + " start"),name_secret(secret_exit))
+        #world.get_region(name_base(randoed_secret_exit.world, randoed_secret_exit.level) + " start").connect(world.get_region(name_base(randoed_secret_exit.world, randoed_secret_exit.level_to) + " start"), name_secret(secret_exit), rules.True_())
+        #if (secret_exit.world, secret_exit.level) == (0,0):
+        #    continue
+        from_level = level_randoed(world.shuffled_level_order,secret_exit.world, secret_exit.level)
+        to_level = level_randoed(world.shuffled_level_order, secret_exit.world_to, secret_exit.level_to)
+        if to_level == (0,0):
+            continue
+        world.get_region(name_base(*from_level) + " start").connect(world.get_region(name_base(*to_level) + " start"),name_secret(secret_exit))
 

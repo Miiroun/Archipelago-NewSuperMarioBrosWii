@@ -468,6 +468,8 @@ class Patcher:
                 return f"0{world_num}-0{level_num}.arc"
             elif world_num == 10:
                 return f"0{level_num}-20.arc" # yes this is weird, coin levels are 01-20 for Coin-1
+            elif world_num == 11:
+                return f"0{level_num}-36.arc"
 
             if level_num == 6 + (world_num in [7]) and (world_num in [3,4,5,7]): # ghosthouse
                 return f"0{world_num}-{21}.arc"

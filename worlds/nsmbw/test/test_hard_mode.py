@@ -11,7 +11,7 @@ class TestHardModeOff(NSMBWTestBase):
         "logic_outside_powerups": True,
 
         "goal_starcoin_unlock" : 100,
-        "goal_world_unlock" : 4,
+        "goal_world_unlock" : 8,
     }
 
     def test_1_1(self) -> None:

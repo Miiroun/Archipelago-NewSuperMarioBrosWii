@@ -320,7 +320,7 @@ class NSMBWCommandProcessor(SuperClientCommandProcessor):
 
 
     def _cmd_reprompt_gamefile(self):
-        """Repromt for selecting game file"""
+        """Reprompt for selecting game file"""
         #get_settings()['nsmbw_settings']['game_file_path'] = None
         #set_obj =
         #logger.info(f"new game_file_path = {get_settings()['nsmbw_settings']['game_file_path']}")
@@ -332,8 +332,8 @@ class NSMBWCommandProcessor(SuperClientCommandProcessor):
                     f"You may need to restart your client for this to work")
 
 
-    def _cmd_repromt_dolphin(self):
-        """Repromt the asking for dolphin directory"""
+    def _cmd_reprompt_dolphin(self):
+        """Reprompt the asking for dolphin directory"""
         if is_windows:
             get_settings()['nsmbw_settings']['dolphin_folder'] = NSMBWSettings.DolphinFolder.browse(NSMBWSettings.dolphin_folder)
         else:

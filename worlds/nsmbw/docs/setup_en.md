@@ -2,7 +2,7 @@
 
 ## Software
 - A PC Running Windows or Linux (macOS will not work) 
-- [Archipelago V0.6.7](https://github.com/ArchipelagoMW/Archipelago/releases/latest) 
+- [Archipelago V0.6.8](https://github.com/ArchipelagoMW/Archipelago/releases/latest) 
 - [Dolphin emulator](https://dolphin-emu.org/download/) (minimum 2503)
 - [NSMBW AP-World](https://github.com/Miiroun/Archipelago-NewSuperMarioBrosWii/releases/latest)
 - A legally dumped copy of New Super Mario Bros Wii (US rev 2) (both .iso and .wbfs works but not .nikt.iso)
@@ -14,7 +14,7 @@
 
 
 ## Setup
-1) Download and install archipelago (needs at least v0.6.7) and Dolphin.
+1) Download and install archipelago (needs at least v0.6.8) and Dolphin.
 2) Download the ap-world file from [NSMBW World](https://github.com/Miiroun/Archipelago-NewSuperMarioBrosWii/releases/latest), doubleclick it, and it's installed (or manually move it to custom_worlds), restart the ap-launcher.
 3) Then create a player yaml file from the option creator in the launcher.
    -  Default yaml is recommended for new players. It has 441 locations (as of 0.2.0).

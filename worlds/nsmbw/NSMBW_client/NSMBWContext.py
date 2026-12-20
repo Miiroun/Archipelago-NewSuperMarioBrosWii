@@ -135,6 +135,8 @@ class NSMBWContext(SuperContext):
 
     seed_name_hash : str = ""
 
+    progressives_received : Counter
+
     def __init__(self, server_address: str, password: str, real:bool=True):
         if real:
             super().__init__(server_address, password)
@@ -175,6 +177,7 @@ class NSMBWContext(SuperContext):
         self.death_link_grace_count = 0
         self.death_link_grace_cap = 1
 
+        self.progressives_received = Counter()
 
 
     async def server_auth(self, password_requested: bool = False):
@@ -199,7 +202,9 @@ class NSMBWContext(SuperContext):
                 # checks for new slot_data values to be compatible
 
                 if not is_nsmbwapworld_frozen():
-                    backwards_compat : List[tuple] = []
+                    backwards_compat : List[tuple] = [
+                        ("enemies_shuffle", [])
+                    ]
                     for name, value in backwards_compat:
                         if name not in self.slot_data.keys():
                             self.slot_data[name] = value
@@ -925,8 +930,6 @@ class NSMBWContext(SuperContext):
         for secret_exit in SECRET_EXIT:
             if (secret_exit.world, secret_exit.level) != level:
                 continue
-            if secret_exit.exit_type == 1:
-                continue
 
             randoed_secret_exit : SecretExit = secret_exit_randoed_func(self.slot_data["shuffled_level_order"], level_randoed, secret_exit)
 
@@ -942,7 +945,8 @@ class NSMBWContext(SuperContext):
                     self.completed_levels.append(exit_name_position)
                     print(f"You collected a check for {exit_name_location}")
                 if (not exit_name_position in self.unlocked_secret_exits) or (not self.is_world_part2_unlocked(level[0])):
-                    self.game_interface.set_level_stats(*level, int_to_bytes(level_status & 0x17,1))
+                    pass # todo readd this
+                    #self.game_interface.set_level_stats(*level, int_to_bytes(level_status & 0x17,1))
             elif (exit_name_position in self.unlocked_secret_exits) and (exit_name_position in self.completed_levels) and (self.is_world_part2_unlocked(level[0])):
                 self.game_interface.set_level_stats(*level, int_to_bytes(level_status | 0x20, 1))
                 self.completed_levels.remove(exit_name_position)
@@ -1068,9 +1072,8 @@ class NSMBWContext(SuperContext):
         self.unlocked_powerups = [0 for _ in range(len(POWERUP_UNLOCK))]
         self.unlocks = []
         self.starcoin_count = 0
-        self.time = 0
-        self.boss_health = 0
         self.unlocked_secret_exits = []
+        self.progressives_received = Counter()
         #print(f"handled_num {self.handled_num}")
 
         for i, network_item in enumerate(self.items_received):
@@ -1082,10 +1085,6 @@ class NSMBWContext(SuperContext):
 
             if item_id == 101:
                 self.starcoin_count += 1
-            elif item_id == 102:
-                self.time += 1
-            elif item_id == 103:
-                self.boss_health += 1
             elif item_id == 104:
                 if 0 in self.unlocked_worlds:
                     ind = self.unlocked_worlds.index(0)
@@ -1105,7 +1104,7 @@ class NSMBWContext(SuperContext):
             elif 700 <= item_id <= 799:
                 self.unlocked_secret_exits.append(item_name)
             elif 800 <= item_id <= 899:
-                pass
+                self.progressives_received[item_name] += 1
             else:
                 raise ValueError(f"Incompatible itemid {item_id}")
 
@@ -1119,10 +1118,6 @@ class NSMBWContext(SuperContext):
                 if item_name == ITEM.StarCoin:
                     # implement read of starcoin count and increase by one
                     print(f"A starcoin was received")
-                elif item_name == ITEM.Time:
-                    print(f"A time extension was received")
-                elif item_name == ITEM.BossHealth:
-                    print("Boss health recived")
                 elif item_name == ITEM.ProgressiveWorld:
                     logger.info(f"Progressive world received.")
                 elif item_name == ITEM.GlitchedLogic:
@@ -1145,6 +1140,8 @@ class NSMBWContext(SuperContext):
                 print(f"Exit: {item_name} was received")
             elif 800 <= item_id <= 899:
                 self.filler.append(item_name)
+            elif 800 <= item_id <= 899:
+                self.filler.append(item_name)
             else:
                 raise NotImplementedError(f"Handling for {item_name} haven't been implemented")
 
@@ -1158,8 +1155,8 @@ class NSMBWContext(SuperContext):
         await self.handle_set_sc_count()
         await self.game_interface.handle_unlocks(self.unlocks, self.current_mod)
         await self.handle_filler()
-        await self.handle_unlocked_time()
-        await self.handle_boss_health()
+        await self.handle_progressives()
+
 
 
 
@@ -1366,7 +1363,7 @@ class NSMBWContext(SuperContext):
                     self.modifiers.append(Modifier(ITEM.FILLER.SuperSpeed, 90))
 
                 #case ITEM.FILLER.ToadHouse:
-                #    logger.info(f" Time for a shopping spree")
+                #    logger.info(f" LevelTime for a shopping spree")
                 #    for world_num in range(1,9+1):
                 #        self.game_interface.set_toad_house(self.random.choice([b'\x05',b'\x06',b'\x07']), world_num)
 
@@ -1523,24 +1520,39 @@ class NSMBWContext(SuperContext):
 
         self.game_interface.set_starting_world(lowest_unlocked)
 
+    async def handle_progressives(self):
+        randomize_progressives = self.slot_data["randomize_progressives"]
+        for _key, _value in randomize_progressives.items():
+            if _value == 0:
+                return
 
-    async def handle_unlocked_time(self):
-        if self.slot_data["randomize_time"] != 0:
-            pass
-            # old system
-            #current_time = bytes_to_int(self.game_interface.get_time_left())
-            #new_time = (self.time * 0x1e0000)//self.slot_data["randomize_time"]
-            #if (new_time < current_time) and (0x000010 < current_time  < 0x400000) and self.game_interface.is_in_level():
-            #    self.game_interface.set_time_left(int_to_bytes(new_time, 4))
+            match _key:
+                case ITEM.PROGRESSIVE.BossHealth:
+                    self.game_interface.set_boss_health(max(1 + randomize_progressives[ITEM.PROGRESSIVE.BossHealth]  - self.progressives_received[ITEM.PROGRESSIVE.BossHealth], 1))
 
-            # new system
-            #time_mult = self.time / self.slot_data["randomize_time"]
-            #self.game_interface.set_starting_time(math.ceil(time_mult * 500))
-            # crashes game on level clear
+                case ITEM.PROGRESSIVE.LevelTime:
+                    raise NotImplementedError
+                    # old system
+                    # current_time = bytes_to_int(self.game_interface.get_time_left())
+                    # new_time = (self.time * 0x1e0000)//self.slot_data["randomize_time"]
+                    # if (new_time < current_time) and (0x000010 < current_time  < 0x400000) and self.game_interface.is_in_level():
+                    #    self.game_interface.set_time_left(int_to_bytes(new_time, 4))
 
-    async def handle_boss_health(self):
-        if self.slot_data["randomize_boss_health"] != 0:
-            self.game_interface.set_boss_health(max(10 - self.boss_health, 1))
+                    # new system
+                    # time_mult = self.time / self.slot_data["randomize_time"]
+                    # self.game_interface.set_starting_time(math.ceil(time_mult * 500))
+                    # crashes game on level clear
+
+                case ITEM.PROGRESSIVE.Startime:
+                    raise NotImplementedError
+
+                case ITEM.PROGRESSIVE.PSwitchTime:
+                    raise NotImplementedError
+
+                case _:
+                    raise NotImplementedError(f"{_key} is not an implemented progressive")
+
+
 
     async def handle_modifiers(self, text : bool = True):
         if time.time() > self.current_mod_end_time and self.current_mod != "":
@@ -1753,19 +1765,18 @@ class NSMBWContext(SuperContext):
 
 
                 if True:
-                    secret_exit_tmp = SecretExit(*randoed_level, exit_type= 2)
+                    secret_exit_tmp = SecretExit(*randoed_level, 0,0)
                     if secret_exit_tmp in SECRET_EXIT:
                         secret_exit = SECRET_EXIT[SECRET_EXIT.index(secret_exit_tmp)]
-                        if secret_exit.exit_type == 2:
-                            if NSMBWworld.location_name_to_id[name_secret(secret_exit)] in self.checked_locations:
-                                if name_secret(secret_exit) in self.unlocked_secret_exits:
-                                    current_bytes |= 0x20
-                            elif NSMBWworld.location_name_to_id[name_secret(secret_exit)] in self.missing_locations:
-                                pass
-                                #if DEBUG_MODE():
-                                #    current_bytes &= 0x17
-                            else:
-                                pass # werid shit
+                        if NSMBWworld.location_name_to_id[name_secret(secret_exit)] in self.checked_locations:
+                            if name_secret(secret_exit) in self.unlocked_secret_exits:
+                                current_bytes |= 0x20
+                        elif NSMBWworld.location_name_to_id[name_secret(secret_exit)] in self.missing_locations:
+                            pass
+                            #if DEBUG_MODE():
+                            #    current_bytes &= 0x17
+                        else:
+                            pass # werid shit
 
 
                 self.game_interface.set_level_stats(*level, int_to_bytes(current_bytes,1))

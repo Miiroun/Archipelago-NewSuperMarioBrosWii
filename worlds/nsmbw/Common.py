@@ -11,7 +11,9 @@ import Utils
 game_name = "NSMBW"
 nsmbw_settings = "nsmbw_settings"
 
-LEVELS_PER_WORLD = [8, 8, 8, 9, 8, 9, 9, 10, 8, 5]
+LEVELS_PER_WORLD = [8, 8, 8, 9, 8, 9, 9, 10, 8, 5, 6] #1-8, 9, coin, cannons
+WORLD_COUNT = len(LEVELS_PER_WORLD)
+
 
 HINTMOVIE_COUNT = 65
 LEVEL_COUNT = 77
@@ -23,13 +25,12 @@ DEPRIO_HM += [6, 9,10, 12, 27, 37, 41, 43,51, 54, 55] # broken ?
 BOSS_HEALTH_COUNT = 10
 
 
-# exit_type is if secret or normal exit 1== normal, 2==secret
 class SecretExit(NamedTuple):
     world : int
     level : int
+    world_to : Optional[int] = None
     level_to : Optional[int] = None
-    exit_type : Optional[Literal[1,2]] = None
-    is_item : Optional[bool] = None
+
 
     def __eq__(self, other : Any ):
         if not isinstance(other, SecretExit):
@@ -37,22 +38,21 @@ class SecretExit(NamedTuple):
         return (self.world == other.world) and (self.level == other.level)
 
 SECRET_EXIT : List[SecretExit] = [
-    SecretExit(1, 3, None, 2, False),
-    SecretExit(2, 4, 8, 2, True),
-    SecretExit(2, 6, 0, 2, False),
-    SecretExit(3, 4, 5, 2, True),
-    SecretExit(3, 5, None, 2, False),
-    SecretExit(3, 6, None, 2, False),
-    SecretExit(4, 6, 8, 2, True),
-    SecretExit(4, 7, None, 2, False),
-    SecretExit(5, 6, None, 2, False),
-    SecretExit(6, 5, 8, 2, True),
-    SecretExit(6, 6, None, 2, False),
-    SecretExit(7, 6, 9, 1, True),
-    SecretExit(7, 7, 5, 2, True),
-    SecretExit(7, 8, 6, 2, True),
-    SecretExit(8, 2, 7, 2, True),
-    SecretExit(8, 7, 10, 1, True)]
+    SecretExit(1, 3, 11, 1),
+    SecretExit(2, 4, 2,  8),
+    SecretExit(2, 6, 11, 2),
+    SecretExit(3, 4, 3,  5),
+    SecretExit(3, 5, 0,  0),
+    SecretExit(3, 6, 11, 3),
+    SecretExit(4, 6, 4,  8),
+    SecretExit(4, 7, 11, 4),
+    SecretExit(5, 6, 11, 5),
+    SecretExit(6, 5, 6,  8),
+    SecretExit(6, 6, 11, 6),
+    SecretExit(7, 7, 7,  5),
+    SecretExit(7, 8, 7,  6),
+    SecretExit(8, 2, 8,  7),
+]
 
 class ITEM:
     class POWERUP(StrEnum):
@@ -183,13 +183,16 @@ class ITEM:
         Enemies        = "Enemies"
         Worlds          = "Worlds"
 
+    class PROGRESSIVE(StrEnum):
+        LevelTime                = "Progressive Leveltime"
+        BossHealth          = "Decrease Boss Health"
+        Startime            = "Progressive startime"
+        PSwitchTime         = "Progressive P-Switch time"
+        #JumpHight           = "Progressive Jump Hight" ?? to many logic implecations ?
 
     StarCoin        = "Star coin"
-    Time            = "Time"
     GlitchedLogic   = "Glitched Logic"
-    BossHealth      = "Decrease Boss Health"
-    ProgressiveWorld= "Progressive World Unlock"
-
+    ProgressiveWorld = "Progressive World Unlock"
 
 
 POWERUP_UNLOCK = list([c.value for c in ITEM.POWERUP])
@@ -203,12 +206,25 @@ TRAPS = list([c.value for c in ITEM.TRAPS])
 FILLER = list([c.value for c in ITEM.FILLER])
 UNIQUE = list([c.value for c in ITEM.UNIQUE])
 
+
+PROGRESSIVE : Dict[str,int] = {
+    ITEM.PROGRESSIVE.LevelTime.value     : 10,
+    ITEM.PROGRESSIVE.BossHealth.value   : 10,
+    ITEM.PROGRESSIVE.Startime.value     : 10,
+    ITEM.PROGRESSIVE.PSwitchTime.value  : 10,
+
+
+}
+
+for c in ITEM.PROGRESSIVE:
+    assert c.value in PROGRESSIVE.keys()
+
 SUPPORTED_VERSIONS = ["E2"]
 
 PLAYER_COUNT = 4
 
 LEVELS = []
-for world_num in range(1,10+1):
+for world_num in range(1,WORLD_COUNT+1):
     for level_num in range(1, LEVELS_PER_WORLD[world_num-1]+1):
         LEVELS.append((world_num, level_num))
 del world_num
@@ -241,11 +257,13 @@ def name_base(world_num : int, level_num : int, assert_=True) -> str:
         assert_valid_level(world_num, level_num)
         if (world_num, level_num) == (0, 0):
             return "0-0"
+    if world_num == 11:
+        return f"{level_num}-Cannon"
 
     return f"{mod_world_name(world_num,level_num)}-{mod_level_name(world_num,level_num)}"
 
 def assert_valid_level(world_num : int, level_num : int) -> None:
-    assert 1 <= world_num <= 10, f"world {world_num} is invalid"
+    assert 1 <= world_num <= WORLD_COUNT, f"world {world_num} is invalid"
     assert 1 <= level_num <= LEVELS_PER_WORLD[world_num-1], f"Level {level_num} is not valid for world {world_num}"
 
 def name_level(world_num : int, level_num : int) -> str:
@@ -256,12 +274,7 @@ def name_starcoin(world_num : int, level_num : int, scnum : int) -> str:
 
 def name_secret(secret_exit : SecretExit) -> str:
     assert secret_exit in SECRET_EXIT
-    if secret_exit.exit_type == 2:
-        return f"{name_base(secret_exit.world,secret_exit.level)} Secret exit"
-    elif secret_exit.exit_type == 1:
-        return f"{name_base(secret_exit.world,secret_exit.level)} Normal exit"
-    else:
-        raise ValueError(f"Unknown exit_type: {secret_exit.exit_type}")
+    return f"{name_base(secret_exit.world,secret_exit.level)} Secret exit"
 
 def name_world_clear(world_num : int) ->  str:
     assert 1 <= world_num <= 7 or world_num == 9, f"world_num {world_num} is not valid"
@@ -312,21 +325,21 @@ def name_block_sanity(world_num : int, level_num : int, id : int) -> str:
 
 
 def base_bijection(name : str ) -> tuple[int, int]:
-    for world_num in range(1,10+1):
+    for world_num in range(1,WORLD_COUNT+1):
         for level_num in range(1,LEVELS_PER_WORLD[world_num-1]+1):
             if name_base(world_num, level_num).casefold() == name.casefold():
                 return world_num, level_num
     raise ValueError(f"Level: {name} not found")
 
 def level_bijection(name : str ) -> tuple[int, int]:
-    for world_num in range(1,10+1):
+    for world_num in range(1,WORLD_COUNT+1):
         for level_num in range(1,LEVELS_PER_WORLD[world_num-1]+1):
             if name_level(world_num, level_num).casefold() == name.casefold():
                 return world_num, level_num
     raise ValueError(f"Level: {name} not found")
 
 def sc_bijection(name : str ) -> tuple[int, int, int]:
-    for world_num in range(1,10+1):
+    for world_num in range(1,WORLD_COUNT+1):
         for level_num in range(1,LEVELS_PER_WORLD[world_num-1]+1):
             for sc_num in range(1,3+1):
                 if name_starcoin(world_num,level_num,sc_num).casefold() == name.casefold():
@@ -356,7 +369,7 @@ def pos_to_level_name(pos : int) -> tuple[int, int]:
         return 0,0
 
     world_sum = 0
-    for world_num in range(1, 10+1):
+    for world_num in range(1, WORLD_COUNT+1):
         if pos >= world_sum + LEVELS_PER_WORLD[world_num - 1]:
             world_sum += LEVELS_PER_WORLD[world_num - 1]
             continue
@@ -414,11 +427,11 @@ def level_randoed_bijection(shuffle : List[int], world_num : int, level_num : in
 
 def secret_exit_randoed_func(shuffle : List[int], func : Callable, secret_exit : SecretExit) -> SecretExit:
     assert secret_exit in SECRET_EXIT, f"{SECRET_EXIT} is not a secret exit"
-    assert secret_exit.exit_type == 2, f"{secret_exit} should not be using this function as it's a normal level"
+    #assert secret_exit.exit_type == 2, f"{secret_exit} should not be using this function as it's a normal level"
 
     randoed_level = func(shuffle, secret_exit.world, secret_exit.level)
 
-    new_secret = SecretExit(*randoed_level, 0)
+    new_secret = SecretExit(*randoed_level, 0, 0)
 
     new_index  = SECRET_EXIT.index(new_secret)
 

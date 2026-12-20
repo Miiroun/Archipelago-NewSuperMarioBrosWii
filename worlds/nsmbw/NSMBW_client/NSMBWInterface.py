@@ -794,13 +794,17 @@ class NSMBWInterface(object):
         if world_num > 10:
             return 0, 0
 
-        if level_num >= 40 or level_num in [9,10,39]:
+        if level_num > 42 or level_num in [9,10,39,40,41]:
             return 0,0
 
         if world_num == 9:
             if level_num > 8:
                 return 0,0
             return world_num, level_num
+
+        # cannons
+        if level_num == 36:
+            return 11, world_num
 
         if (1 <= level_num <= 7 or level_num in [21, 22, 24, 25, 38]):  # becomes 0 if collected
             # https://horizon.miraheze.org/wiki/Level_Names_and_Features
@@ -815,7 +819,7 @@ class NSMBWInterface(object):
                 level_num = 8 + (world_num in [7, 8])
             elif level_num == 38:  # airship
                 #assert world_num in [4, 6, 8], f"world {world_num} doesnt have an airship"
-                if level_num not in [4,6,7,8]:
+                if world_num not in [4,6,7,8]:
                     return 0,0
                 level_num = 9 + (world_num in [8])
             else:
