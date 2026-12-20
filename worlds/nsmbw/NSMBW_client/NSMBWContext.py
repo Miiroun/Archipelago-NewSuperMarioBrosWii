@@ -109,8 +109,6 @@ class NSMBWContext(SuperContext):
     current_mod : str = ""
     current_mod_end_time : float
 
-    save_slot : int
-
     save_time : float
 
     manifest_version : str
@@ -230,7 +228,6 @@ class NSMBWContext(SuperContext):
                         "red")
                     logger.info(f"Currently using version {self.manifest_version}")
 
-                self.save_slot = self.slot_data["save_state_slot"]
                 self.save_time = time.time()
 
                 if tracker_loaded:
@@ -508,10 +505,6 @@ class NSMBWContext(SuperContext):
         if self.username is None:
             logger.info("Connect to sever before saving")
             return
-        if Utils.get_settings()[nsmbw_settings].auto_save_savestates:
-            await asyncio.sleep(0.5)
-            self.game_interface.save_state(self.save_slot)
-            await asyncio.sleep(0.5)
 
         print(f"Seedname {self.seed_name_hash}")
         if (self.seed_name_hash != "") and (not (self.seed_name_hash is None)) and (self.patcher is not None):
@@ -524,7 +517,6 @@ class NSMBWContext(SuperContext):
                 "deathlink_group" : self.death_link_group,
                 "completed_levelstats" : map_nd(self.completed_levelstats, bytes_to_int),
                 "handled_num" : self.handled_num,
-                "save_slot" : self.save_slot,
                 "death_link_amnesty_cap" : self.death_link_amnesty_cap,
                 "death_link_grace_cap" : self.death_link_grace_cap,
                 "powerup_grace" : self.powerup_grace,
@@ -558,17 +550,12 @@ class NSMBWContext(SuperContext):
 
                 self.completed_levelstats = map_nd(data["completed_levelstats"], lambda  x : int_to_bytes(x, 4))
                 self.handled_num = data["handled_num"]
-                self.save_slot = data["save_slot"]
                 self.powerup_grace = data["powerup_grace"]
 
                 self.game_interface.local_profile_table = map_dict(data["local_profile_table"], lambda  x : int_to_bytes(x, 4))
 
                 logger.info("Loaded client save data from file")
 
-                if Utils.get_settings()[nsmbw_settings].auto_load:
-                    await asyncio.sleep(0.5)
-                    self.game_interface.load_state(self.save_slot)
-                    await asyncio.sleep(0.5)
 
                 await asyncio.sleep(1)
                 self.match_server_state()
@@ -1860,15 +1847,17 @@ class NSMBWContext(SuperContext):
 
             if auto_start_riivolution or override:
                 result : Any
-                if ((Path(Utils.get_settings()[nsmbw_settings].dolphin_riivolution_folder) / "AP_nsmbw_saves" / "nsmbw_clientsaves" / f"{self.seed_name_hash}.json").exists()) and auto_load:
-                    rii_path = self.patcher.output_path.parent.parent.parent
-                    save_state_file = rii_path / "StateSaves" / f"{self.patcher.region}.s0{self.save_slot}"
-                    result = subprocess.Popen(self.get_dolphin_run_command(str(save_state_file)) + [
-                        "-e", str(self.patcher.shortcut_path),
-                        "-s", str(save_state_file),
-                        ],
-                    env=Utils.env_cleared_lib_path(),
-                    )
+                if False:
+                    pass
+                    #((Path(Utils.get_settings()[nsmbw_settings].dolphin_riivolution_folder) / "AP_nsmbw_saves" / "nsmbw_clientsaves" / f"{self.seed_name_hash}.json").exists()) and auto_load:
+                    #rii_path = self.patcher.output_path.parent.parent.parent
+                    #save_state_file = rii_path / "StateSaves" / f"{self.patcher.region}.s0{self.save_slot}"
+                    #result = subprocess.Popen(self.get_dolphin_run_command(str(save_state_file)) + [
+                    #    "-e", str(self.patcher.shortcut_path),
+                    #    "-s", str(save_state_file),
+                    #    ],
+                    #env=Utils.env_cleared_lib_path(),
+                    #)
                 else:
                     result = subprocess.Popen(self.get_dolphin_run_command() + [
                         "-e", str(self.patcher.shortcut_path),

@@ -16,15 +16,6 @@ from ..Common import *
 
 
 logger = logging.getLogger("Client")
-if True: # using settings here doesn't work on #  not Ubuntu (Utils.is_linux and Utils.get_settings()[nsmbw_settings].keypress_library != 0):
-    try:
-        from .lib import keyboard
-    except ImportError as e:
-        print(e)
-        logger.info("for now you will need to give the client root access on linux or use the host.yaml setting for xdotool. "
-                    "You can safely ignore this if you are not using auto save state.")
-else:
-    logger.info(f"is not importing keyboard, instead tries to use xdotool.")
 
 from .dolphin_interface_client import *
 from ..Utils import bytes_to_int, int_to_bytes
@@ -317,92 +308,6 @@ class NSMBWInterface(object):
             address += -4
 
         return address
-
-    def _linux_send_hotkey(self, fkey : int, shift : bool) -> bool:
-        """Deliver a Dolphin hotkey on Linux"""
-        if Utils.get_settings()[nsmbw_settings].keypress_library == 1:
-            if shutil.which("xdotool") is None:
-                self.log_color(f"xdotool not found; install it for automatic save/load states on Linux, turn off this and instead use the keyboard library with root access, or make the state manually in slot. Skipping hotkey 'F{fkey}', shift:{shift}.","red")
-                return False
-        if Utils.get_settings()[nsmbw_settings].keypress_library == 2:
-            if shutil.which("ydotool") is None:
-                self.log_color(f"ydotool not found; install it for automatic save/load states on Linux, turn off this and instead use the keyboard library with root access, or make the state manually in slot. Skipping hotkey 'F{fkey}', shift:{shift}.","red")
-                return False
-
-        try:
-            match  Utils.get_settings()[nsmbw_settings].keypress_library:
-                case 1:
-                    if shift:
-                        combo = f"shift+F{fkey}"
-                    else:
-                        combo = f"F{fkey}"
-                    subprocess.run(["xdotool", "key", "--clearmodifiers", combo],check=True,capture_output=True,)
-                case 2:
-                    if shift:
-                        combo = ["42:1", f"{58+fkey}:1",f"{58+fkey}:0", "42:0"]
-                    else:
-                        combo = [f"{58+fkey}:1",f"{58+fkey}:0"]
-                    subprocess.run(["ydotool", "key", *combo],check=True,capture_output=True,)
-                case _:
-                    raise Exception(f"Unacunted case { Utils.get_settings()['nsmbw_settings'].keypress_library}")
-            return True
-        except Exception as e:
-            logger.info(traceback.format_exc())
-            detail = e.stderr.decode(errors="replace").strip() if isinstance(e, subprocess.CalledProcessError) and e.stderr else str(e)
-            self.log_color(f"Error {detail} when sending hotkey 'F{fkey}', shift:{shift} via xdotool or ydotool", "red")
-            return False
-
-    def save_state(self, slot : int, do_logging=True):
-        assert 1 <= slot <= 8, "needs valid slot number"
-        wait_long   = 0.4
-        wait_short  = 0.1
-
-        if do_logging:
-            logger.info(f"Saved savestate to slot {slot}")
-
-        try:
-            if Utils.is_linux and Utils.get_settings()[nsmbw_settings].keypress_library != 0:
-                self._linux_send_hotkey(slot, True)
-            else:
-                time.sleep(wait_long)
-                keyboard.release("shift")
-                keyboard.release(f"F{slot}")
-                time.sleep(wait_short)
-                keyboard.press("shift")
-                time.sleep(wait_short)
-                keyboard.press(f"F{slot}")
-                time.sleep(wait_short)
-                keyboard.release(f"F{slot}")
-                time.sleep(wait_short)
-                keyboard.release("shift")
-                time.sleep(wait_long)
-        except Exception as e:
-            logger.info(traceback.format_exc())
-            self.log_color(f"Error {e} when trying to use keyboard to save-state. If you are on linux this will need root privileges for movement rando, death-link and similar features. You can ignore this error if you manually make a save state to slot {slot} every time you see this message. You could also use xdotool instead by enabling it in host.yaml.", "red")
-
-
-    def load_state(self, slot : int, do_logging=True):
-        assert 1 <= slot <= 8, "needs valid slot number"
-        wait_long   = 0.4
-        wait_short  = 0.1
-
-        if do_logging:
-            logger.info(f"loaded savestate from slot {slot}")
-        try:
-            if Utils.is_linux and Utils.get_settings()[nsmbw_settings].keypress_library:
-                self._linux_send_hotkey(slot, False)
-            else:
-                time.sleep(wait_short)
-                keyboard.release("shift")
-                keyboard.release(f"F{slot}")
-                time.sleep(wait_short)
-                keyboard.press(f"F{slot}")
-                time.sleep(wait_short)
-                keyboard.release(f"F{slot}")
-                time.sleep(wait_long)
-        except Exception as e:
-            logger.info(traceback.format_exc())
-            self.log_color(f"Error {e} when trying to use keyboard to save-state. If you are on linux this will need root privileges for movement rando, death-link and similar features. You can ignore this error if you manually make a save state to slot {slot} every time you see this message. You could also use xdotool instead by enabling it in host.yaml.", "red")
 
 
 

@@ -126,38 +126,17 @@ class NSMBWSettings(settings.Group):
     class AutoStartRiivolution(settings.Bool):
         """Enable if you want to start the game automatically after a riivolution patch have been applied"""
 
-    class AutoLoadState(settings.Bool):
-        """Enable if you want to load a save state on start"""
-
     class AutoSaveGame(settings.Bool):
         """Enable if you want to save the game automatically every 5 minutes"""
 
-    class AutoSaveSaveStates(settings.Bool):
-        """Enable if you want the save command to also capture a screenshot"""
 
     class AutoCloseGame(settings.Bool):
         """Enable if you want to close the game automatically"""
 
 
-
     class DebugMode(settings.Bool):
         """Enable debug commands and more detailed logging."""
 
-
-
-    class KeypressLibrary(settings.IntEnum):
-        """
-        Linux only
-        Uses the external program xdotool instead of the python library keyboard to send keypresses for save-states
-        This is useful if you dont want to give root access or have other problems with keyboard.
-        0 = use keyboard library
-        1 = xdotool
-        2 = ydotool
-        """
-        required = False
-        keyboard = 0
-        xdotool = 1
-        ydotool = 2
 
     class AllowGenDiffSettings(settings.Bool):
         """Putting this allows generation with somewhat faulty options, like > 100 invtory_powerup locations"""
@@ -178,9 +157,7 @@ class NSMBWSettings(settings.Group):
     game_file_path: GameFilePath  = GameFilePath(r"NewSuperMarioBrosWii.iso")
 
     auto_start_riivolution : AutoStartRiivolution | bool = True
-    auto_load : AutoLoadState | bool = False
     auto_save: AutoSaveGame | bool = True
-    auto_save_savestates: AutoSaveSaveStates | bool = False
     auto_close: AutoCloseGame | bool = False
 
     debug_mode : DebugMode | bool = not is_nsmbwapworld_frozen()
@@ -201,8 +178,6 @@ class NSMBWSettings(settings.Group):
         dolphin_riivolution_folder : DolphinRiivolutionFolder = DolphinRiivolutionFolder(Path(os.path.expanduser('~')) / "Library" / "Application Support" / "Dolphin" / "Load" / "Riivolution")
 
     elif Utils.is_linux:
-        keypress_library: KeypressLibrary  = KeypressLibrary(0)
-
         dolphin_exe : DolphinExe  = DolphinExe("dolphin-emu")
         #DolphinExe(subprocess.run(["whereis", "dolphin-emu"], capture_output=True, text=True).stdout)
         if is_flatpak_installed():

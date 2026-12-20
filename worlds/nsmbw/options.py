@@ -529,14 +529,6 @@ class PercentageFillerForcedLocal(Range):
     default = 0
     #visibility = Visibility.none
 
-class SaveStateSlot(Range):
-    """
-    Which save state slot the client should use to auto save too
-    """
-    display_name = "Save Slot"
-    range_start = 1
-    range_end = 8
-    default = 7
 
 class ModifierMultiplierPercentage(Range):
     """
@@ -806,7 +798,6 @@ class NSMBWOptions(PerGameCommonOptions):
     death_link_grace : DeathLinkGrace
     starcoin_collect_immediately : StarCoinCollectImmediately
 
-    save_state_slot : SaveStateSlot
     modifier_multiplier_percentage : ModifierMultiplierPercentage
 
     enemy_shuffle : EnemyShuffle
@@ -929,7 +920,6 @@ option_groups = [
         "Other",
         [
             StarCoinCollectImmediately,
-            SaveStateSlot,
             StarCoinShopMultiplier,
             HintHintMovies,
             InventoryItemHintsPercentageChance,

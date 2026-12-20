@@ -349,13 +349,6 @@ class NSMBWCommandProcessor(SuperClientCommandProcessor):
         Utils.async_start(self.ctx.game_interface.force_hook())
 
 
-    def _cmd_change_save_state_slot(self, slot):
-        """Changes the save state slot used for saving data."""
-        num = int(slot)
-        assert 1 <= num <= 8
-        self.ctx.save_slot = num
-
-
     def _cmd_rm_tmp(self):
         """Delete all files used for creating the patch files (including all created patches, but not save data) and other temporary files."""
 
