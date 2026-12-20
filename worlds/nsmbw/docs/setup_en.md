@@ -5,11 +5,12 @@
 - [Archipelago V0.6.8](https://github.com/ArchipelagoMW/Archipelago/releases/latest) 
 - [Dolphin emulator](https://dolphin-emu.org/download/) (minimum 2503)
 - [NSMBW AP-World](https://github.com/Miiroun/Archipelago-NewSuperMarioBrosWii/releases/latest)
-- A legally dumped copy of New Super Mario Bros Wii (US rev 2) (both .iso and .wbfs works but not .nikt.iso)
+- A legally dumped copy of New Super Mario Bros Wii (both .iso and .wbfs works but not .nikt.iso or .rvz)
   - If this is not the edition of your copy, see [en_NSMBW.md](../docs/en_NSMBW.md#known-quirks--bugs--help-with-debug) for list of features known to be broken on other versions.
   - To dump your game first install the [wii homebrew channel](http://wiibrew.org/wiki/Homebrew_setup), likely by using [Wilbrand](http://wiibrew.org/wiki/Wilbrand) or [Str2hax](https://wiibrew.org/wiki/Str2hax) (recommended).
   - Optionally install [Open Shop Channel](https://oscwii.org/), which you can then use to install one of the following programs.
   - Use [cleanrip](https://wiibrew.org/wiki/CleanRip) or [usb loader gx](https://usbloadergx.com/) (recommended) to dump your game to the SD-card.
+  - All versions should work, but it is mostly tested on NTSC-U rev2, PAL rev1 and PAL rev2.
 - [Universal Tracker](https://github.com/FarisTheAncient/Archipelago/releases) (minimum 0.3.8, optional) 
 
 
@@ -20,11 +21,8 @@
    -  Default yaml is recommended for new players. It has 441 locations (as of 0.2.0).
    - If you want to play with a lower location count disable star coins (231 locations).
    - See [en_NSMBW.md](../docs/en_NSMBW.md#options) for all options, etc.
-4) Note that the ap client is bundled with launcher.
-5) Open dolphin, change the following settings:
-   - `Options → Configuration → Advanced → Memory Override` to `Off`
-6) Inside the client press `CONNECT` and then enter your player name (from the yaml).
-   - Make sure you do NOT have the game open when you press CONNECT.
+4) Generate the multiworld
+5) Note that The nsmbw apclient is bundled with launcher.
 
 
 ## How to play
@@ -33,7 +31,7 @@
    - You can change their values later on in `host.yaml`. BE CAREFUL use `/` or `\\` NOT `\` as path separators.
    - Linux only: If you are NOT using the Flatpak dolphin installation, you'll have to install `dolphin-emu-tool` separate from dolphin.
 3) Enter your connection details and press `CONNECT` in the client.
-   - Do NOT have dolphin open before and during this step.
+   - Do NOT have dolphin open before this step.
 4) The game will now open automatically.
    - If it does not, you can right-click your game in dolphin → `start with riivolution patch`. Enable just the patch for this multiworld and start the game.
    - Do NOT start dolphin without the riivolution patch.
@@ -47,6 +45,6 @@
 ## Tracker 
 - You can optionally use the built-in universal tracker extension to track available locations.
 - Simply download [universal tracker](https://github.com/FarisTheAncient/Archipelago/releases?q=Tracker) and put it into your custom worlds folder (or double click it).
-- UT is integrated into the NSMBW client if you have it in your custom worlds folder.
-- The apworld includes an internal location and image tracker; for it to work make sure you have UT 0.3.8 or newer.
+- UT is integrated into the NSMBW client.
+- The apworld includes an internal map and item tracker-pack; for it to work make sure you have UT 0.3.8 or newer.
 

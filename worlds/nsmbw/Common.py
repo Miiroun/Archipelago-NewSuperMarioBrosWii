@@ -4,8 +4,6 @@ import math
 from enum import StrEnum, Enum
 from typing import *
 
-from kivy.uix import switch
-
 from .Utils import *
 from Utils import *
 import Utils
@@ -222,7 +220,7 @@ PROGRESSIVE : Dict[str,int] = {
 for c in ITEM.PROGRESSIVE:
     assert c.value in PROGRESSIVE.keys()
 
-SUPPORTED_VERSIONS = ["E2"]
+SUPPORTED_VERSIONS = ["E2", "P1", "P2"]
 
 PLAYER_COUNT = 4
 
@@ -352,10 +350,15 @@ ToadhouseCountPerWorld = {
     ToadHouseTypes.Mushroom : [2,1,2,1,1,1,1,0],
 
 }
+ToadHouseTypesList = [
+    ToadHouseTypes.Star,
+    ToadHouseTypes.OneUp,
+    ToadHouseTypes.Mushroom,
+]
 
 def name_toadhouse(world_num : int,_type : ToadHouseTypes, id : Optional[int] = None) -> str:
     suffix = ""
-    if ToadhouseCountPerWorld[_type] > 1:
+    if ToadhouseCountPerWorld[_type][world_num] > 1:
         suffix = f" {id}"
     match _type:
         case ToadHouseTypes.Star:

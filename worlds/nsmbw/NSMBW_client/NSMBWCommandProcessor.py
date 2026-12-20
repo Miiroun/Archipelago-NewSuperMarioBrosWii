@@ -286,13 +286,6 @@ class NSMBWCommandProcessor(SuperClientCommandProcessor):
         logger.info(f"Auto open: {Utils.get_settings()['nsmbw_settings']['auto_start_riivolution']}")
         get_settings().save()
 
-    def _cmd_toggle_auto_load(self):
-        """
-        Toggles the auto load setting in host.yaml, is constant for all multiworld.
-        """
-        Utils.get_settings()[nsmbw_settings]["auto_load"] ^= True
-        logger.info(f"Auto load: {Utils.get_settings()['nsmbw_settings']['auto_load']}")
-        get_settings().save()
 
     def _cmd_toggle_auto_save(self):
         """
@@ -302,13 +295,6 @@ class NSMBWCommandProcessor(SuperClientCommandProcessor):
         logger.info(f"Auto save: {Utils.get_settings()['nsmbw_settings']['auto_save']}")
         get_settings().save()
 
-    def _cmd_toggle_auto_save_savestates(self):
-        """
-        Toggles the auto_save_savestates in host.yaml, is constant for all multiworld.
-        """
-        Utils.get_settings()[nsmbw_settings]["auto_save_savestates"] ^= True
-        logger.info(f"Auto Save Savestates: {Utils.get_settings()['nsmbw_settings']['auto_save_savestates']}")
-        get_settings().save()
 
     def _cmd_toggle_auto_close(self):
         """

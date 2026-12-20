@@ -91,7 +91,7 @@ class RandomizeLevelElements(Toggle):
     """
 
 class LevelElementsIncluded(ItemSet):
-    valid_keys : set[str] = set(LEVEL_ELEMENTS) - {
+    valid_keys : Set[str] = set(LEVEL_ELEMENTS) - {
         ITEM.LEVELELEMENTS.Lift.value,
         ITEM.LEVELELEMENTS.Pipe.value,
         "a",
@@ -375,6 +375,7 @@ class StarcoinRequirementWorldUnlock(OptionCounter):
         "9" : 0
     }
     valid_keys = default.keys()
+    visibility = Visibility.none
 
 
 class World9UnlockCondition(Choice):
@@ -403,7 +404,9 @@ class IncludeNumberInventoryItems(Range):
     display_name = "Include Inventory Items"
     range_start = 0
     range_end = 999
-    default = 25
+    default = 0
+    visibility = Visibility.none
+
 
 class InventoryItemHintsPercentageChance(Range):
     """

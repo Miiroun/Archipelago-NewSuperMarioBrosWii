@@ -1015,6 +1015,29 @@ class NSMBWContext(SuperContext):
         else:
             self.game_interface.set_bowser_unlocked(True)
 
+        if self.slot_data["ambush_sanity"]:
+            for world_num in range(1, 8 + 1):
+                completion_values = self.game_interface.get_ambush_state(world_num)
+                for id in range(1, 3 + 1):
+                    if bytes_to_int(completion_values[id-1]) == 0:
+                        continue
+                    level_name = name_ambush(world_num, id)
+                    if not (NSMBWworld.location_name_to_id[level_name] in self.locations_handled):
+                        checked_locations.append(NSMBWworld.location_name_to_id[level_name])
+
+        if self.slot_data["toadhouse_sanity"]:
+            for world_num in range(1, 7 + 1):
+                for housetype in ToadHouseTypes:
+                    for id in range(ToadhouseCountPerWorld[housetype]):
+                        state = self.game_interface.get_toadhouse_state(world_num, housetype, id)
+                        print(f"state {state} world {world_num} type{housetype} id {id}")
+                        if bytes_to_int(state) == 0:
+                            continue
+
+                        level_name = name_toadhouse(world_num, housetype, id + 1)
+                        if not (NSMBWworld.location_name_to_id[level_name] in self.locations_handled):
+                            checked_locations.append(NSMBWworld.location_name_to_id[level_name])
+
         self.locations_handled += checked_locations
         return checked_locations
 

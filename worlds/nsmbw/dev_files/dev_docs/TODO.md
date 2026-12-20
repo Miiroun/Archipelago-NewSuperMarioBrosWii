@@ -15,12 +15,9 @@
 - updated docs / descriptions around goal locks
 - fix climb
 - corupted save
-- edit setup guide
-  - allow other versions
 - update docs
 - Ask in dc about brres
-- Auto create riivolution directory if dolphin exists?
-- skipp ambush 2 in world 8
+- skip ambush 2 in world 8
 - rework inventory powerups
 - add back cannon levels
 - running from non nsmbw source is broken
@@ -30,10 +27,6 @@
   - airship
 - Backwards compatibility : test from 0.4.2
 - 3-5 broken
-- goal_world_unlock  : 8 breaks generation
-- remvoe world lock req starcoins ? cause gen issues
-- Match server state secret exit
-- Create progressive item and filler item item groups
 - Ability stomping enemies
 - Revamp mushroom houses and enemies
 - Check if ground pound block is diffrent, version dependent?
@@ -75,26 +68,15 @@ want to remove level events
 - would need to refactor powerups then
 
 
-shuffel cannon levels
-- make it optional
-- need to look at save data code again to find cannon clear
-
 ambush locations
-- create locations
 - rules
 - send in client
 
 
 mushroom houses in new way
-- option
-- create locations
 - rules
 - detect in client
 - send in client
-- names:
-  - World 7 Star House 2 
-  - World 4 1up House 
-  - World 1 Mushroom House 1 
 
 
 
@@ -105,6 +87,7 @@ mushroom houses in new way
 - goaling
 - cannons : level shuffle
 - ambushes
+- toad houses
 
 
 

@@ -974,6 +974,22 @@ class NSMBWInterface(object):
             val.append(self.dolphin_client.read_address(dMj2dGame_c_address+0x6c+offset + (4*i), 4) )#4
         return val
 
+    def get_toadhouse_state(self, world_num : int, housetype : ToadHouseTypes, id : int) -> bytes:
+        dMj2dGame_c_address = self.get_dMj2dGame_c_address()
+        offset = 0
+        match housetype:
+            case ToadHouseTypes.Mushroom:
+                offset = 168 * (world_num-1)   + 112  #magic numer to make line up with old
+            case ToadHouseTypes.Mushroom:
+                offset = 168 * (world_num-1)   + 116  #magic numer to make line up with old
+            case ToadHouseTypes.OneUp:
+                offset = 168 * (world_num - 1) + 120  # magic numer to make line up with old
+            case ToadHouseTypes.Star:
+                offset = 168 * (world_num - 1) + 124  # magic numer to make line up with old
+
+        val = self.dolphin_client.read_address(dMj2dGame_c_address+0x6c+offset + (4*id), 4)#4
+        return val
+
 
     def set_worldstats(self,world_num : int, status : bytes):
         assert 1 <= world_num <= 9
