@@ -484,7 +484,7 @@ class Patcher:
 
 
         levels = []
-        for world_num in range(10):
+        for world_num in range(WORLD_COUNT):
             for level_num in range(LEVELS_PER_WORLD[world_num]):
                 levels.append((world_num+1, level_num+1))
 

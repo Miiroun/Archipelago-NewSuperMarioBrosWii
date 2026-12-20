@@ -390,6 +390,7 @@ class NSMBWContext(SuperContext):
 
                 if connection_state == ConnectionState.IN_GAME:
                     await self.handle_in_level()
+                    print(self.game_interface.get_level_stats(11,1))
                     await asyncio.sleep(0.01)
                 elif connection_state == ConnectionState.IN_WORLDMAP:
                     await self.handle_in_worldmap()  # It will say the player is in menu sometimes
@@ -593,6 +594,8 @@ class NSMBWContext(SuperContext):
     async def handle_check_goal_complete(self):
         match self.slot_data["alternative_goal"]:
             case AlternativeGoal.option_bowser:
+                if self.game_interface.get_modified_world_level_num_in_level() != (8,9):
+                    return
 
                 level_bowcast_condit = self.game_interface.get_level_stats(*level_randoed(self.slot_data["shuffled_level_order"],8,9))
                 #print(level_bowcast_condit)
@@ -897,7 +900,7 @@ class NSMBWContext(SuperContext):
         level = self.game_interface.get_world_level_num_on_map()
 
 
-        if level[0] in range(1, 9 + 1):
+        if level[0] in [1,2,3,4,5,6,7,8,9,11]:
             # do we need to chech all or could we just check the one we are in?
             #for world_num in world_nums:
                 #for level_num in range(1, LEVELS_PER_WORLD[world_num - 1] + 1):
@@ -924,6 +927,9 @@ class NSMBWContext(SuperContext):
         # secret exits
 
         level = self.game_interface.get_world_level_num_on_map()
+        if level == (0,0):
+            return checked_locations
+
         #randoed_level = self.game_interface.get_modified_world_level_num_on_map()
         level_status = self.game_interface.get_level_stats(*level)[0]
 
@@ -945,8 +951,7 @@ class NSMBWContext(SuperContext):
                     self.completed_levels.append(exit_name_position)
                     print(f"You collected a check for {exit_name_location}")
                 if (not exit_name_position in self.unlocked_secret_exits) or (not self.is_world_part2_unlocked(level[0])):
-                    pass # todo readd this
-                    #self.game_interface.set_level_stats(*level, int_to_bytes(level_status & 0x17,1))
+                    self.game_interface.set_level_stats(*level, int_to_bytes(level_status & 0x17,1))
             elif (exit_name_position in self.unlocked_secret_exits) and (exit_name_position in self.completed_levels) and (self.is_world_part2_unlocked(level[0])):
                 self.game_interface.set_level_stats(*level, int_to_bytes(level_status | 0x20, 1))
                 self.completed_levels.remove(exit_name_position)

@@ -43,7 +43,6 @@
   - Ground-pounding power-up blocks makes them pop out the top instead of the bottom
   - The Toad letter cutscene after 1-3 clear re-triggers when doing a normal clear after a hidden clear
   - Pausing and unpausing in quick succession (during BGM rando??) freezes gameplay (but not the game itself) and you must exit to the map
-- Also, this is more of a feature request, but I’ve had another incident where I bump my keyboard and load a state from a separate AP session where: the apworld had savestated after I goaled, and then loading that released my current playthrough while I was in the middle of it.  Yes, this is caused by my negligence in both key presses and managing my savestates folder (there’s also the fact that other games/mods/programs use the function keys as well, and that global hotkey detection doesn’t help there either), but I feel like happenings such as this could be reduced by either finding something that individualized per playthrough file or narrowing down when the goal condition is checked for.
 - fix apworld for ionium
 
 
@@ -66,7 +65,6 @@ Add logic to new level elements
 - create images for new unlocks
 - removing sorting might fix fuzzing error related to world unlock req star coin count etc
 
-update req to 0.6.8 : done
 
 dissconnecting crashes client : often, need better wait: wait to disconnect until game loop finished
 
@@ -79,11 +77,16 @@ want to remove level events
 
 shuffel cannon levels
 - make it optional
+- need to look at save data code again to find cannon clear
+
+ambush locations
+
 
 ## Playtest
 - doesn't show errors when disconnecting on a failed dolphin hook
 - sometimes a levels completion get sent when leaving levels, in between worlds  -> from levlel 9/10 to world without that level number
 - retorarchivement off, hardcore on
+- goaling
 
 
 

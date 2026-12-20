@@ -279,14 +279,18 @@ class NSMBWInterface(object):
             address += self.memory_addresses.savefile3_offset - self.memory_addresses.savefile2_offset
         return address
     #my code-------------------------------------------------
+
     def memory_offset_level_stats(self, world_num : int,level_num : int):
         """" This function callculates the memory adress for the level stats of the given level"""
+        assert (world_num,level_num) in LEVELS, f" {(world_num,level_num)} is not a valid level"
         #address = self.memory_addresses.savefile1_1_1
 
         address = 0 # self.memory_addresses.level_stat
 
         #address += self.save_file_offset()
 
+        if world_num == 11:
+            return 168*(level_num-1) + 140
 
         for i in range(1,world_num):
             address += 168
@@ -1056,6 +1060,14 @@ class NSMBWInterface(object):
         val = self.dolphin_client.read_address(address, 4)
         #print(f"val : {bytes_to_int(val) : x}")
         return val == b'\x80\xd2\x5c\x14'
+
+    def get_ambush_state(self, world_num : int) -> List[bytes]:
+        dMj2dGame_c_address = self.get_dMj2dGame_c_address()
+        offset = 168*(world_num-1) + 128  #magic numer to make line up with old
+        val = []
+        for i in range(3):
+            val.append(self.dolphin_client.read_address(dMj2dGame_c_address+0x6c+offset + (4*i), 4) )#4
+        return val
 
 
     def set_worldstats(self,world_num : int, status : bytes):
