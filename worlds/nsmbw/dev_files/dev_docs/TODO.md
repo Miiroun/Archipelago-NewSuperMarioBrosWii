@@ -80,6 +80,22 @@ shuffel cannon levels
 - need to look at save data code again to find cannon clear
 
 ambush locations
+- create locations
+- rules
+- send in client
+
+
+mushroom houses in new way
+- option
+- create locations
+- rules
+- detect in client
+- send in client
+- names:
+  - World 7 Star House 2 
+  - World 4 1up House 
+  - World 1 Mushroom House 1 
+
 
 
 ## Playtest
@@ -87,6 +103,8 @@ ambush locations
 - sometimes a levels completion get sent when leaving levels, in between worlds  -> from levlel 9/10 to world without that level number
 - retorarchivement off, hardcore on
 - goaling
+- cannons : level shuffle
+- ambushes
 
 
 

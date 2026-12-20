@@ -29,7 +29,7 @@ for world_num in range(1,WORLD_COUNT+1): # worlds
     block_level_set = set()
     for level_num in range(1, LEVELS_PER_WORLD[world_num - 1] + 1):
         for sc in range(1,3+1):
-            LOCATION_NAME_TO_ID.update({name_starcoin(world_num, level_num, sc): 1_000_000 + 1_000 * world_num + 10 * level_num + sc})
+            LOCATION_NAME_TO_ID.update({name_starcoin(world_num, level_num, sc): 1_000_000 + 100_000 * world_num + 1_000 * level_num + sc})
         sc_set = set(name_starcoin(world_num, level_num, sc) for sc in range(1, 3 + 1))
 
         blocks = get_block_id(world_num,level_num)
@@ -56,12 +56,22 @@ for world_num in range(1,WORLD_COUNT+1): # worlds
         sc_level_set |= sc_set
         block_level_set |= block_set
         LOCATION_NAME_TO_ID.update({
-            name_1ups(world_num, level_num)         : 1_000_000 + 1_000 * world_num + 10 * level_num + 4,
-            name_99coins(world_num, level_num)      : 1_000_000 + 1_000 * world_num + 10 * level_num + 5,
-            name_red_coin_ring(world_num, level_num): 1_000_000 + 1_000 * world_num + 10 * level_num + 6,
-            name_roulette(world_num, level_num)     : 1_000_000 + 1_000 * world_num + 10 * level_num + 7,
+            name_1ups(world_num, level_num)         : 1_000_000 + 100_000 * world_num + 1_000 * level_num + 4,
+            name_99coins(world_num, level_num)      : 1_000_000 + 100_000 * world_num + 1_000 * level_num + 5,
+            name_red_coin_ring(world_num, level_num): 1_000_000 + 100_000 * world_num + 1_000 * level_num + 6,
+            name_roulette(world_num, level_num)     : 1_000_000 + 100_000 * world_num + 1_000 * level_num + 7,
 
         })
+    # TODO add to location groups
+    if 1 <= world_num <= 8:
+        for id in range(1,3+1):
+            LOCATION_NAME_TO_ID.update({name_ambush(world_num,id): 1_000_000 + 1_000 * world_num + 10 * level_num + id+7})
+    if 1 <= world_num <= 7:
+        i = 0
+        for housetype in ToadHouseTypes:
+            for id in range(ToadhouseCountPerWorld[housetype]):
+                LOCATION_NAME_TO_ID.update({name_toadhouse(world_num, housetype, id+1): 1_000_000 + 100_000 * world_num + 1_000 * level_num + 10+i}),
+
 
     LOCATION_NAME_GROUPS.update({
     f"Starcoins World{world_num}": sc_level_set,
@@ -247,6 +257,19 @@ def create_regular_locations(world: NSMBWworld) -> None:
                 #    continue
                 loc = get_location_names_with_ids([name])
                 world.get_region(name_base(*level)).add_locations(loc, NSMBWLocation)
+
+        if world.options.ambush_sanity.value:
+            for world_num in range(1,8 + 1):
+                for id in range(1,3+1):
+                    loc = get_location_names_with_ids([name_ambush(world_num,id)])
+                    world.get_region(f"World{world_num}").add_locations(loc, NSMBWLocation)
+
+        if world.options.toadhouse_sanity.value:
+            for world_num in range(1, 7 + 1):
+                for housetype in ToadHouseTypes:
+                    for id in range(ToadhouseCountPerWorld[housetype]):
+                        loc = get_location_names_with_ids([name_toadhouse(world_num, housetype,id + 1)])
+                        world.get_region(f"World{world_num}").add_locations(loc, NSMBWLocation)
 
 
     for i in range(1, world.options.include_inventory_powerups + 1):

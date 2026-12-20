@@ -1,8 +1,11 @@
 from __future__ import annotations
 
 import math
-from enum import StrEnum
+from enum import StrEnum, Enum
 from typing import *
+
+from kivy.uix import switch
+
 from .Utils import *
 from Utils import *
 import Utils
@@ -322,6 +325,48 @@ def name_block_sanity(world_num : int, level_num : int, id : int) -> str:
     #return f"{name_base(world_num,level_num)} Brickblock {id : 03} {blocks[id-1].name}"
     return f"{name_base(world_num,level_num)} {blocks[id-1].name}"
 
+def name_ambush(world_num : int, id : int) -> str:
+    assert 1 <= world_num <= WORLD_COUNT, f"world {world_num} is invalid"
+    assert id in [1,2,3]
+
+    enemy_types = [
+        "Goomba",
+        "Sand Trap",
+        "Ice Bros",
+        "Porcupuffer",
+        "Stalking Piranha Plant",
+        "Bullet Bill",
+        "Lakitu",
+        "Podoboo",
+    ]
+    return f"{enemy_types[world_num-1]} Ambush {id}"
+
+class ToadHouseTypes(Enum):
+    Star = 0
+    OneUp = 1
+    Mushroom = 2
+
+ToadhouseCountPerWorld = {
+    ToadHouseTypes.Star     : [1,1,1,2,1,1,2,0],
+    ToadHouseTypes.OneUp    : [0,1,1,1,1,1,1,0],
+    ToadHouseTypes.Mushroom : [2,1,2,1,1,1,1,0],
+
+}
+
+def name_toadhouse(world_num : int,_type : ToadHouseTypes, id : Optional[int] = None) -> str:
+    suffix = ""
+    if ToadhouseCountPerWorld[_type] > 1:
+        suffix = f" {id}"
+    match _type:
+        case ToadHouseTypes.Star:
+            assert id in [1,2]
+            return f"World {world_num} Star House" + suffix
+        case ToadHouseTypes.OneUp:
+            return f"World {world_num} 1up House" + suffix
+        case ToadHouseTypes.Mushroom:
+            assert id in [1,2]
+            return f"World {world_num} Mushroom House" + suffix
+    raise Exception
 
 
 def base_bijection(name : str ) -> tuple[int, int]:

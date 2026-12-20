@@ -292,6 +292,16 @@ class BlockSanity(Choice):
     default = option_disabled
     visibility = Visibility.none
 
+class AmbushSanity(Toggle):
+    """
+    Beating each enemy ambush (3 per world) is a location
+    """
+
+class ToadHouseSanity(Toggle):
+    """
+    Clear each toad house is a unique location
+    """
+
 
 class TopOffFlagpole(Toggle):
     """
@@ -595,6 +605,13 @@ class LevelShuffleCoinWorld(Toggle):
 
     default = True
 
+class LevelShuffleCannons(Toggle):
+    """
+    Shuffles the Cannon levels among the regular level pool
+    """
+
+    default = True
+
 class LevelShuffleRemove(OptionList):
     """
     An option to remove up to 5 levels.
@@ -733,16 +750,18 @@ class NSMBWOptions(PerGameCommonOptions):
     level_completion : LevelCompletion
     shortcuts_sanity : ShortcutSanity
     hint_movie_sanity : HintMovieSanity
-    starcoin_sanity: StarcoinSanity
-    include_inventory_powerups : IncludeNumberInventoryItems
-    inventory_item_hints_percentage_chance : InventoryItemHintsPercentageChance
-    oneups_sanity : OneupsSanity
-    nintynine_coin_sanity : NintyNineCoins
+    starcoin_sanity                         : StarcoinSanity
+    include_inventory_powerups              : IncludeNumberInventoryItems
+    inventory_item_hints_percentage_chance  : InventoryItemHintsPercentageChance
+    oneups_sanity                           : OneupsSanity
+    nintynine_coin_sanity                   : NintyNineCoins
     red_coin_ring : RedCoinRing
     roulet_block : RouletBlock
     block_sanity : BlockSanity
     kill_enemies : KillEnemies
     top_off_flagpole : TopOffFlagpole
+    ambush_sanity : AmbushSanity
+    toadhouse_sanity : ToadHouseSanity
 
 
     randomize_powerups : RandomizePowerups
@@ -796,12 +815,13 @@ class NSMBWOptions(PerGameCommonOptions):
     pallet_shuffle : PalletShuffle
     tile_sheet_shuffle : TileSheetShuffle
 
-    level_shuffle : LevelShuffle
-    level_shuffle_boss_lock : LevelShuffleBossLock
-    level_shuffle_enemy_ambushes : LevelShuffleEnemyAmbushes
-    level_shuffle_coin_world  : LevelShuffleCoinWorld
-    level_shuffle_plando : LevelShufflePlando
-    level_shuffle_remove : LevelShuffleRemove
+    level_shuffle                   : LevelShuffle
+    level_shuffle_boss_lock         : LevelShuffleBossLock
+    level_shuffle_enemy_ambushes    : LevelShuffleEnemyAmbushes
+    level_shuffle_coin_world        : LevelShuffleCoinWorld
+    level_shuffle_cannons           : LevelShuffleCannons
+    level_shuffle_plando            : LevelShufflePlando
+    level_shuffle_remove            : LevelShuffleRemove
 
 
     enemies_shuffle : EnemieShuffle
@@ -890,6 +910,7 @@ option_groups = [
             LevelShuffle,
             LevelShufflePlando,
             LevelShuffleCoinWorld,
+            LevelShuffleCannons,
             LevelShuffleEnemyAmbushes,
             LevelShuffleBossLock,
             LevelShuffleRemove,
@@ -1034,6 +1055,7 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
             world.options.world_unlock.value = WorldUnlock.option_unlocked
             print("(NSMBW generation warning) entrance_randomizer require world_unlock set to unlocked")
 
+
     if world.options.level_shuffle_coin_world.value == False:
         world.options.level_shuffle_remove.value.extend(
             reversed([name_base(10, i) for i in range(1,5+1)])
@@ -1049,7 +1071,6 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
         world.options.level_shuffle_plando.value.update(
             {name_base(world_num,level_num) : name_base(world_num,level_num) for level_num in range(1,LEVELS_PER_WORLD[world_num-1]+1)}
         )
-
         world.options.exclude_locations.value.update(
             loc for loc in sorted(world.location_name_groups[f"World{world_num} Everything"])
         )
@@ -1059,6 +1080,13 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
         world.options.level_shuffle_plando.value.update({
             f"Coin-{i+1}" : world.options.level_shuffle_remove.value[i]
         })
+
+
+    if not world.options.level_shuffle_cannons.value:
+        for i in range(1,8+1):
+            world.options.level_shuffle_plando.value.update({
+                name_base(11, i) : name_base(11,i)
+            })
 
     secret_exit_names: List[str] = list()
     for secret_exit_ in SECRET_EXIT:
