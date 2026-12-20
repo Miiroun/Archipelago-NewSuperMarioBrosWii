@@ -933,8 +933,15 @@ option_groups = [
 option_presets = {}
 
 def adjust_options(world : "NSMBWworld"): # cannot type check because circular imports : NSMBWworld
-    if world.options.level_completion.value + world.options.starcoin_sanity.value <= 0 and len(world.multiworld.player_ids) == 1:
+    # TODO Fix this issue
+    if (world.options.level_completion.value + world.options.starcoin_sanity.value <= 0) and (len(world.multiworld.player_ids) == 1):
         raise OptionError(f"(NSMBW generation error) Turn on at least one of level_completion or starcoin_sanity when generation alone")
+
+    for key_name in PROGRESSIVE.keys():
+        if world.options.randomize_progressives.value[key_name] > PROGRESSIVE[key_name]:
+            world.options.randomize_progressives.value[key_name] = PROGRESSIVE[key_name]
+            print(f"(NSMBW warning) For randomize_progressives you had {key_name} too high, lowered to allowed maximum {PROGRESSIVE[key_name]}")
+
 
     # This section tests if to many location options are turned off and tries to compensate for it.
     req_start_loc = -10
@@ -962,16 +969,17 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
               f"consider lowering this to get a more enjoyable experience.")
 
     # this tries to prevent num loc > num items
-    if ((loc := world.options.level_completion.value * 77 +
-                world.options.hint_movie_sanity.value * 65 + world.options.include_inventory_powerups.value) #world comp, madatory  + 17
-         <= 10 +
-        (itm := 0+
+    if (loc := (0+
+           world.options.level_completion.value * 77 +
+            world.options.hint_movie_sanity.value * 65 + world.options.include_inventory_powerups.value #world comp, madatory  + 17
+       ) <= 0 +
+        (itm := (0 +
             world.options.randomize_powerups.value >=1) * len(POWERUP_UNLOCK) +
             len(world.options.abilites_included.value) * world.options.randomize_abilites.value +
             len(world.options.level_elements_included.value) * world.options.randomize_level_elements.value +
             len(world.options.enemies_included.value) * (world.options.randomize_enemies.value >= 1) +
             sum(world.options.randomize_progressives.value.values())
-        ):
+        )):
         raise OptionError(f"""(NSMBW generation error) You need to turn on more locations for NSBMW for it to be able to generate
                           you have approximately {loc} locations, {itm} items, margin {itm-loc}""")
 
@@ -1076,7 +1084,7 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
 
 
     if not world.options.level_shuffle_cannons.value:
-        for i in range(1,8+1):
+        for i in range(1,6+1):
             world.options.level_shuffle_plando.value.update({
                 name_base(11, i) : name_base(11,i)
             })

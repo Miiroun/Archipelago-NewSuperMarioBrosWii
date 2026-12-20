@@ -20,3 +20,14 @@ class TestRoullette(NSMBWTestBase):
     options = {
         "roulet_block" : True,
     }
+
+class TestAmbush(NSMBWTestBase):
+    options = {
+        "ambush_sanity" : True,
+    }
+
+class TestToadHouse(NSMBWTestBase):
+    options = {
+        "toadhouse_sanity" : True,
+    }
+

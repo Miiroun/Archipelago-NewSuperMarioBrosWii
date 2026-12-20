@@ -387,7 +387,6 @@ class NSMBWContext(SuperContext):
 
                 if connection_state == ConnectionState.IN_GAME:
                     await self.handle_in_level()
-                    print(self.game_interface.get_level_stats(11,1))
                     await asyncio.sleep(0.01)
                 elif connection_state == ConnectionState.IN_WORLDMAP:
                     await self.handle_in_worldmap()  # It will say the player is in menu sometimes

@@ -25,7 +25,6 @@
 - Coin-5
 - Sometimes able to access powerups when shouldn't
   - airship
-- Backwards compatibility : test from 0.4.2
 - 3-5 broken
 - Ability stomping enemies
 - Revamp mushroom houses and enemies
@@ -37,6 +36,7 @@
   - The Toad letter cutscene after 1-3 clear re-triggers when doing a normal clear after a hidden clear
   - Pausing and unpausing in quick succession (during BGM rando??) freezes gameplay (but not the game itself) and you must exit to the map
 - fix apworld for ionium
+- implement free hint if max out toud house
 
 
 macOS
@@ -71,6 +71,7 @@ want to remove level events
 ambush locations
 - rules
 - send in client
+  - doesnt work rn
 
 
 mushroom houses in new way

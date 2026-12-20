@@ -688,14 +688,17 @@ class NSMBWInterface(object):
             self.patch_runtime = True
 
     @staticmethod
+    #@validate_level
     def internal_to_external_world_level_num(world_num_tmp : int, level_num_tmp : int) -> Tuple[int,int]:
         world_num = world_num_tmp + 1
         level_num = level_num_tmp + 1
 
-        # this does special hanlding for the world 3 second half
+        # this does special hanlding for the world 3 second half on map
         if (world_num, level_num) == (19,4):
             return 3,4
         elif (world_num, level_num) == (19,18):
+            return 3,5
+        elif (world_num, level_num) == (19,5):
             return 3,5
         elif (world_num, level_num) == (19,24):
             return 3,8

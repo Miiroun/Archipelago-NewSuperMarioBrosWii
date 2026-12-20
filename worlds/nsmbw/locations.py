@@ -159,6 +159,8 @@ def make_locations_priority(world: NSMBWworld) -> None:
             if world.options.starcoin_sanity.value == False:
                 for sc in range(1,3+1):
                     shuffled_level = level_randoed(world.shuffled_level_order, world_num,level_num)
+                    if shuffled_level[0] == 11:
+                        continue
                     world.get_location(name_starcoin(*shuffled_level,sc)).progress_type = LocationProgressType.EXCLUDED
 
 
@@ -259,18 +261,18 @@ def create_regular_locations(world: NSMBWworld) -> None:
                 loc = get_location_names_with_ids([name])
                 world.get_region(name_base(*level)).add_locations(loc, NSMBWLocation)
 
-        if world.options.ambush_sanity.value:
-            for world_num in range(1,8 + 1):
-                for id in range(1,3+1):
-                    loc = get_location_names_with_ids([name_ambush(world_num,id)])
-                    world.get_region(f"World{world_num}").add_locations(loc, NSMBWLocation)
+    if world.options.ambush_sanity.value:
+        for world_num in range(1,8 + 1):
+            for id in range(1,3+1):
+                loc = get_location_names_with_ids([name_ambush(world_num,id)])
+                world.get_region(f"World{world_num}").add_locations(loc, NSMBWLocation)
 
-        if world.options.toadhouse_sanity.value:
-            for world_num in range(1, 7 + 1):
-                for housetype in ToadHouseTypes:
-                    for id in range(ToadhouseCountPerWorld[housetype]):
-                        loc = get_location_names_with_ids([name_toadhouse(world_num, housetype,id + 1)])
-                        world.get_region(f"World{world_num}").add_locations(loc, NSMBWLocation)
+    if world.options.toadhouse_sanity.value:
+        for world_num in range(1, 7 + 1):
+            for housetype in ToadHouseTypesList:
+                for id in range(ToadhouseCountPerWorld[housetype][world_num]):
+                    loc = get_location_names_with_ids([name_toadhouse(world_num, housetype,id + 1)])
+                    world.get_region(f"World{world_num}").add_locations(loc, NSMBWLocation)
 
 
     for i in range(1, world.options.include_inventory_powerups + 1):
