@@ -85,8 +85,11 @@ Rules for:
         FencePunch  = "Fence Punch" #debatable if this should be its own item
 
 how to fix er : so not everything is sphere 0
+  - rando enterences betwen levels in the same world
+
 enemy shuffle : ??? Like the non ap randomizer ?
 - fiugre out how to read and change levels 
+- issue is that sprites are not loaded if they are not suposed to be in level
 
 
 

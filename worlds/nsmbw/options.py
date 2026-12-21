@@ -69,19 +69,21 @@ class AbilitiesIncluded(ItemSet):
         ITEM.ABILITIES.ButtonUp.value,
         ITEM.ABILITIES.Jump.value,
     }
+
+    problematic = {
+        ITEM.ABILITIES.Climb.value,
+        ITEM.ABILITIES.SpinJump.value,
+    }
     __doc__ = f"""
     Which abilities: {valid_keys} are shuffled into the item pool.
     Requires Randomize Abilities to be enabled.
     Consider not enabling run on your first attempt since it slows you down significantly.
-    More abilities exists as secret options as they have smaller issues.
-    They are: Spin jump and Climb
+    More abilities exists as secret options as they have issues.
+    They are: {problematic}
     """
 
 
-    default = valid_keys - {
-        ITEM.ABILITIES.Climb.value,
-        #ITEM.ABILITIES.Run.value,
-    }
+    default = valid_keys - problematic
 
 
 class RandomizeLevelElements(Toggle):
@@ -91,7 +93,7 @@ class RandomizeLevelElements(Toggle):
     """
 
 class LevelElementsIncluded(ItemSet):
-    valid_keys : Set[str] = set(LEVEL_ELEMENTS) - {
+    valid_keys = set(LEVEL_ELEMENTS) - {
         ITEM.LEVELELEMENTS.Lift.value,
         ITEM.LEVELELEMENTS.Pipe.value,
         "a",

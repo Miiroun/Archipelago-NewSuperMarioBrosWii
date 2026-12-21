@@ -61,7 +61,7 @@ class ShortcutOn(NSMBWTestBase):
         self.assertFalse(self.world.get_location(name_level(3, 5)).can_reach(self.multiworld.state))
         self.assertFalse(self.world.get_location(name_level(3, 8)).can_reach(self.multiworld.state))
 
-        self.collect_by_name(name_secret_item(SecretExit(3,4)))
+        self.collect_by_name(name_secret_item(SecretExit(3,4,3,5)))
 
         self.assertTrue(self.world.get_location(name_level(3, 4)).can_reach(self.multiworld.state))
         self.assertTrue(self.world.get_location(name_level(3, 5)).can_reach(self.multiworld.state))
@@ -76,7 +76,7 @@ class ShortcutOn(NSMBWTestBase):
 
         self.assertFalse(self.world.get_location(name_level(7, 6)).can_reach(self.multiworld.state))
 
-        self.collect_by_name(name_secret_item(SecretExit(7,8)))
+        self.collect_by_name(name_secret_item(SecretExit(7,8,7,6)))
 
         self.assertTrue(self.world.get_location(name_level(7, 6)).can_reach(self.multiworld.state))
 
@@ -87,7 +87,7 @@ class ShortcutOn(NSMBWTestBase):
 
         self.assertFalse(self.world.get_location(name_level(8, 7)).can_reach(self.multiworld.state))
 
-        self.collect_by_name(name_secret_item(SecretExit(8,2)))
+        self.collect_by_name(name_secret_item(SecretExit(8,2,8,7)))
 
         self.assertTrue(self.world.get_location(name_level(8, 7)).can_reach(self.multiworld.state))
 

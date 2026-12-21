@@ -81,7 +81,7 @@ class ITEM:
         ButtonDown      = "Button Down"
         Stomp       = "Stomp"
         TripleJump  = "Tripel Jump"
-        FencePunch  = "Fence Punch" #debatable if this should be its own item
+        #FencePunch  = "Fence Punch" #debatable if this should be its own item
 
 
     class LEVELELEMENTS(StrEnum):

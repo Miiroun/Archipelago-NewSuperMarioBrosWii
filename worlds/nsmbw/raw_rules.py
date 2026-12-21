@@ -169,7 +169,7 @@ button_up = has_ability(ITEM.ABILITIES.ButtonUp)
 button_down = has_ability(ITEM.ABILITIES.ButtonDown)
 jump = has_ability(ITEM.ABILITIES.Jump)
 run = has_ability(ITEM.ABILITIES.Run)
-stomp = has_element(ITEM.ABILITIES.Stomp)
+stomp = has_ability(ITEM.ABILITIES.Stomp)
 
 ground_pound = has_ability(ITEM.ABILITIES.GroundPound) & button_down
 wall_jump = has_ability(ITEM.ABILITIES.WallJump) & jump
@@ -178,7 +178,7 @@ climb = has_ability(ITEM.ABILITIES.Climb) & button_up
 spin_jump = has_ability(ITEM.ABILITIES.SpinJump)
 swim = has_ability(ITEM.ABILITIES.Swim) & jump
 crouch = has_ability(ITEM.ABILITIES.Crouch) & button_down
-fence_punch = has_ability(ITEM.ABILITIES.FencePunch)
+#fence_punch = has_ability(ITEM.ABILITIES.FencePunch)
 triple_jump = has_ability(ITEM.ABILITIES.TripleJump) & run & jump
 
 question_switch = has_element(ITEM.LEVELELEMENTS.QuestSwitch)
@@ -324,7 +324,7 @@ LevelRules : Dict[str, Level]= { # normal compleation rules
     "4-5"  : Level(pipe & button_down & button_up & normal_move, (True_(), True_(), True_())),  # -5
     "4-GhostHouse"  : Level(pipe & button_down & button_up & normal_move & door & (p_switch | (peng_o & crouch) | (ice_peng_o & carry_block)), (True_(), True_(), True_()), True_()),  # -6 4-GhostHouse
     "4-Tower"  : Level(normal_move & tower_rules, (True_(), True_(), True_()), True_()),  # -7 4-Tower
-    "4-Castle"  : Level(pipe & button_down & button_up & normal_move & swim & castle_rule & fence_punch, (True_(), True_(), True_())),  # -8 4-Castle
+    "4-Castle"  : Level(pipe & button_down & button_up & normal_move & swim & castle_rule & climb, (True_(), True_(), True_())),  # -8 4-Castle
     "4-Airship"  : Level(pipe & button_down & button_up & normal_move & spin_jump &((carry_block & propeller_block) | propeller_o | (logic_hard & wall_jump & (super_mario | (mini_o & ground_pound)))) & door, (True_(), (carry & ground_pound) | (logic_hard & wall_jump & (ground_pound | (carry & (ice | peng_o)) | (peng_o & crouch))), True_())),  # -9 4-Airship
 # world 5
     "5-1"  : Level(normal_move & (climb | propeller_o) & pipe, (super_mario & ground_pound, swim | mini_o, ((swim | mini_o) & climb) | propeller_o | (logic_hard & climb & run & (carry | ground_pound)))),  # -1
