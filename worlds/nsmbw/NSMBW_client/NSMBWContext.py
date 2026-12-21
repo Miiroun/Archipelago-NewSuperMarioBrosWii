@@ -925,8 +925,8 @@ class NSMBWContext(SuperContext):
 
             randoed_secret_exit : SecretExit = secret_exit_randoed_func(self.slot_data["shuffled_level_order"], level_randoed, secret_exit)
 
-            exit_name_location = name_secret(randoed_secret_exit)
-            exit_name_position = name_secret(secret_exit)
+            exit_name_location = name_secret_location(randoed_secret_exit)
+            exit_name_position = name_secret_location(secret_exit)
 
 
 
@@ -1782,10 +1782,10 @@ class NSMBWContext(SuperContext):
                     secret_exit_tmp = SecretExit(*randoed_level, 0,0)
                     if secret_exit_tmp in SECRET_EXIT:
                         secret_exit = SECRET_EXIT[SECRET_EXIT.index(secret_exit_tmp)]
-                        if NSMBWworld.location_name_to_id[name_secret(secret_exit)] in self.checked_locations:
-                            if name_secret(secret_exit) in self.unlocked_secret_exits:
+                        if NSMBWworld.location_name_to_id[name_secret_location(secret_exit)] in self.checked_locations:
+                            if name_secret_item(secret_exit) in self.unlocked_secret_exits:
                                 current_bytes |= 0x20
-                        elif NSMBWworld.location_name_to_id[name_secret(secret_exit)] in self.missing_locations:
+                        elif NSMBWworld.location_name_to_id[name_secret_location(secret_exit)] in self.missing_locations:
                             pass
                             #if DEBUG_MODE():
                             #    current_bytes &= 0x17

@@ -79,16 +79,16 @@ mushroom houses in new way
 - send in client
 
 
-tripple_jump :  dAcPy_c::calcJumpCount : 80127550
-bool dAcPy_c::ccCheckAttack : 80141830
-bool dAcPy_c::ccCheckStamp : 80141ba0
-
-net punch : bool dAcPy_c::checkNetPunch(void)
-
+Rules for:
+        Stomp       = "Stomp"
+        TripleJump  = "Tripel Jump"
+        FencePunch  = "Fence Punch" #debatable if this should be its own item
 
 how to fix er : so not everything is sphere 0
 enemy shuffle : ??? Like the non ap randomizer ?
 - fiugre out how to read and change levels 
+
+
 
 ## Playtest
 - doesn't show errors when disconnecting on a failed dolphin hook
@@ -302,11 +302,7 @@ These 2 yaml restraints fixes most of fuzzing errors, especially `starcoin_requi
   - doesnt have dolphin tools : have to recompile myself?
   - need a mac VM
 
-
-
-## Breaking changes
-- Im wondering if it makes more sense to call the secret exit items "Secret Exit Path" instead of just "Secret Exit"
-
+  
 
 
 ## ER

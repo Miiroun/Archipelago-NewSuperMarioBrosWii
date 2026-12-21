@@ -114,8 +114,8 @@ for secret_exit in SECRET_EXIT:
     world_num = secret_exit.world
     level_num = secret_exit.level
 
-    LOCATION_NAME_TO_ID.update({name_secret(secret_exit): 8_000_000 + 100 * world_num + level_num})
-LOCATION_NAME_GROUPS.update({"Secret exits" : set(name_secret(secret_exit) for secret_exit in SECRET_EXIT)})
+    LOCATION_NAME_TO_ID.update({name_secret_location(secret_exit): 8_000_000 + 100 * world_num + level_num})
+LOCATION_NAME_GROUPS.update({"Secret exits" : set(name_secret_location(secret_exit) for secret_exit in SECRET_EXIT)})
 
 #hint movies
 for i in range(1,HINTMOVIE_COUNT +1):
@@ -210,7 +210,7 @@ def create_regular_locations(world: NSMBWworld) -> None:
         for secret_exit in SECRET_EXIT:
             world_num = secret_exit.world
             level_num = secret_exit.level
-            level_location = get_location_names_with_ids([name_secret(secret_exit)])
+            level_location = get_location_names_with_ids([name_secret_location(secret_exit)])
             world.get_region(name_base(world_num,level_num)).add_locations(level_location, NSMBWLocation)
 
     #add locations for hintmovies

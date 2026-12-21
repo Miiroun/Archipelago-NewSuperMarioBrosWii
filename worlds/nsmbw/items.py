@@ -125,10 +125,10 @@ for i, this_powerup_unlock in enumerate(POWERUP_UNLOCK):
 ITEM_NAME_GROUPS.update({ITEM.Groups.Powerups.value : set(POWERUP_UNLOCK)})
 
 for i, secret_exit in enumerate(SECRET_EXIT):
-    ITEM_NAME_TO_ID.update({name_secret(secret_exit): 700 + i + 1})
-    DEFAULT_ITEM_CLASSIFICATIONS.update({name_secret(secret_exit): ItemClassification.progression})
+    ITEM_NAME_TO_ID.update({name_secret_item(secret_exit): 700 + i + 1})
+    DEFAULT_ITEM_CLASSIFICATIONS.update({name_secret_item(secret_exit): ItemClassification.progression})
 
-ITEM_NAME_GROUPS.update({"Secret exits" : set(name_secret(secret_exit) for secret_exit in SECRET_EXIT)})
+ITEM_NAME_GROUPS.update({"Secret exits" : set(name_secret_item(secret_exit) for secret_exit in SECRET_EXIT)})
 
 for i, key in enumerate(PROGRESSIVE.keys()):
     ITEM_NAME_TO_ID.update({key : 900 + i + 1})
@@ -260,11 +260,11 @@ def create_all_items(world: NSMBWworld) -> None:
 
     if world.options.shortcuts_sanity.value == ShortcutSanity.option_on:
         for secret_exit in SECRET_EXIT:
-            itempool.append(world.create_item(name_secret(secret_exit)))
+            itempool.append(world.create_item(name_secret_item(secret_exit)))
 
     elif world.options.shortcuts_sanity.value == ShortcutSanity.option_off:
         for secret_exit in SECRET_EXIT:
-            excluded_items |= {name_secret(secret_exit)}
+            excluded_items |= {name_secret_item(secret_exit)}
     else:
         raise NotImplementedError
 

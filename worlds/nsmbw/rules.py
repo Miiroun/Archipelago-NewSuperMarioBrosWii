@@ -78,7 +78,7 @@ def set_level_entrance_rules(world: "NSMBWworld") -> None:
     for secret_exit in SECRET_EXIT:
         randoed_secret_exit: SecretExit = secret_exit_randoed_func(world.shuffled_level_order, level_randoed, secret_exit)
 
-        _rule = rules.Has(name_secret(secret_exit))
+        _rule = rules.Has(name_secret_item(secret_exit))
         if ((secret_exit.world, secret_exit.level) == (3,4)) and (randoed_secret_exit.world, randoed_secret_exit.level) == (3,4):
             pass
         else:
@@ -95,7 +95,7 @@ def set_level_entrance_rules(world: "NSMBWworld") -> None:
         _rule &= LevelRules[name_base(randoed_secret_exit.world, randoed_secret_exit.level)].secret_exit
         if (secret_exit.world_to, secret_exit.level_to) == (0,0):
             continue
-        world.set_rule(world.get_entrance(name_secret(secret_exit)),_rule)
+        world.set_rule(world.get_entrance(name_secret_location(secret_exit)),_rule)
 
 
 
@@ -199,7 +199,7 @@ def set_all_location_rules(world: "NSMBWworld") -> None:
         for secret_exit in SECRET_EXIT:
 
             level = (secret_exit.world, secret_exit.level)
-            loc = world.get_location(name_secret(secret_exit))
+            loc = world.get_location(name_secret_location(secret_exit))
             _rule = LevelRules[name_base(*level)].secret_exit
             assert _rule is not None, "secret exit rule should not be none"
             world.set_rule(loc, _rule)

@@ -33,7 +33,7 @@ class TestLevelShufflePlando(NSMBWTestBase):
         self.assertTrue( level_randoed(self.world.shuffled_level_order, 1,1) == (1,1))
 
     def test_level_shuffle_secret_exit1_3(self) -> None:
-        self.collect_by_name(name_secret(SecretExit(3,4,3,5)))
+        self.collect_by_name(name_secret_item(SecretExit(3,4,3,5)))
 
         #print(self.world.get_location(name_secret(SecretExit(3,4,5,2,True))).access_rule.explain_str())
         #self.assertTrue( self.world.get_location(name_secret(SecretExit(3,4,5,2,True))).can_reach(self.multiworld.state))

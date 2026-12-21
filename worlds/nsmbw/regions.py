@@ -109,5 +109,5 @@ def connect_regions(world: NSMBWworld) -> None:
         to_level = level_randoed(world.shuffled_level_order, secret_exit.world_to, secret_exit.level_to)
         if to_level == (0,0):
             continue
-        world.get_region(name_base(*from_level) + " start").connect(world.get_region(name_base(*to_level) + " start"),name_secret(secret_exit))
+        world.get_region(name_base(*from_level) + " start").connect(world.get_region(name_base(*to_level) + " start"),name_secret_location(secret_exit))
 

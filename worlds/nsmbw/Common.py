@@ -273,9 +273,18 @@ def name_level(world_num : int, level_num : int) -> str:
 def name_starcoin(world_num : int, level_num : int, scnum : int) -> str:
     return f"{name_base(world_num,level_num)} Star Coin {scnum}"
 
-def name_secret(secret_exit : SecretExit) -> str:
+def name_secret_location(secret_exit : SecretExit) -> str:
     assert secret_exit in SECRET_EXIT
     return f"{name_base(secret_exit.world,secret_exit.level)} Secret exit"
+
+def name_secret_item(secret_exit : SecretExit) -> str:
+    assert secret_exit in SECRET_EXIT
+    if (secret_exit.world_to,secret_exit.level_to) != (0,0):
+        return f"Path {name_base(secret_exit.world,secret_exit.level)} to {name_base(secret_exit.world_to,secret_exit.level_to)}"
+    else:
+        return f"Path {name_base(secret_exit.world,secret_exit.level)} to toad house"
+
+
 
 def name_world_clear(world_num : int) ->  str:
     assert 1 <= world_num <= 7 or world_num == 9, f"world_num {world_num} is not valid"

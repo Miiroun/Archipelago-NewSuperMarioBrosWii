@@ -459,7 +459,7 @@ class MemoryAddresses(object):
             #self.create_patch("P1", 0x800a0ea0, instru_blr), # kinda works, doesnt kill but mario is also safe (invinvible enemy trap?)
             #self.create_patch("P1", 0x800a29c0, instru_li_r0 + val_0001),
             #self.create_patch("P1", 0x800a29c4, instru_blr),
-            self.create_patch("P1", 0x800964a0, instru_li_r3 + val_0000),
+            self.create_patch("P1", 0x800964a0, instru_li_r3 + val_0000, instru_stwu + val_ffd0, name="stomp"), #works!!!!!!!!!!
             self.create_patch("P1", 0x800964a4, instru_blr),
 
         ]
