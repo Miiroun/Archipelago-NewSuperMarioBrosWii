@@ -937,7 +937,7 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
     if (world.options.level_completion.value + world.options.starcoin_sanity.value <= 0) and (len(world.multiworld.player_ids) == 1):
         raise OptionError(f"(NSMBW generation error) Turn on at least one of level_completion or starcoin_sanity when generation alone")
 
-    for key_name in PROGRESSIVE.keys():
+    for key_name in world.options.randomize_progressives.value.keys():
         if world.options.randomize_progressives.value[key_name] > PROGRESSIVE[key_name]:
             world.options.randomize_progressives.value[key_name] = PROGRESSIVE[key_name]
             print(f"(NSMBW warning) For randomize_progressives you had {key_name} too high, lowered to allowed maximum {PROGRESSIVE[key_name]}")

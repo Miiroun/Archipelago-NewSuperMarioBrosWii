@@ -31,6 +31,7 @@ val_0014   : bytes = b'\x00\x14'
 val_0017   : bytes = b'\x00\x17'
 val_0018   : bytes = b'\x00\x18'
 val_0019   : bytes = b'\x00\x19'
+val_0020   : bytes = b'\x00\x20'
 val_001c   : bytes = b'\x00\x1c'
 
 val_ffc0   : bytes = b'\xff\xc0'

@@ -422,6 +422,62 @@ class MemoryAddresses(object):
             self.create_patch("P1", 0x80a28424, instru_noop, instru_beq + val_001c, name="patch_star_level")
         ]
 
+        self.patch_stomp = [ # fumi = stomp
+            #self.create_patch("P1", 0x80141830, instru_stwu + val_ffe0, name="patch_stomp"),
+            #self.create_patch("P1", 0x800964a0, instru_stwu + val_ffd0, name="patch_stomp"),
+            #self.create_patch("P1", 0x80141a34, instru_li_r3 + val_0001)
+            #self.create_patch("P1", 0x80096500, instru_noop),
+            #self.create_patch("P1", 0x80096508, instru_noop),
+            #self.create_patch("P1", 0x800a2abc, instru_noop),
+            #self.create_patch("P1", 0x80095d14, instru_noop),
+            #self.create_patch("P1", 0x80095f24, instru_li_r3 + val_0001), # makes mario invincible
+            #self.create_patch("P1", 0x80095a3c, instru_b + val_00 + val_001c),
+            #self.create_patch("P1", 0x80056c08, instru_li_r3 + val_0001), # mini mario style jump
+            #self.create_patch("P1", 0x80097244, instru_li_r3 + val_0000),
+            #self.create_patch("P1", 0x80096fa4, instru_li_r3 + val_0000), # items and enemies are froozen and in quicksand
+            #self.create_patch("P1", 0x80031aec, instru_noop),
+            #self.create_patch("P1", 0x80097f20, ),
+            #self.create_patch("P1", 0x80095c48, instru_noop),
+            #self.create_patch("P1", 0x800317c8, instru_noop),
+            #self.create_patch("P1", 0x800317d0, instru_noop),
+            #self.create_patch("P1", 0x80057b40, instru_li_r3 + val_0001),
+            #self.create_patch("P1", 0x801462a, instru_li_r3 + val_0001),
+
+            #self.create_patch("P1", 0x801466b4, instru_li_r3 + val_0001),
+            #self.create_patch("P1", 0x801466b8, instru_blr),
+            #self.create_patch("P1", 0x8014629c, instru_noop),
+            #self.create_patch("P1", 0x801462a0, instru_li_r3 + val_0001),
+            #self.create_patch("P1", 0x8014627c, instru_li_r3 + val_0001),
+            #self.create_patch("P1", 0x80057b40, instru_li_r3 + val_0001),
+
+            #self.create_patch("P1", 0x80126650, instru_li_r3 + val_0000),
+            #self.create_patch("P1", 0x80126654, instru_blr),
+            #self.create_patch("P1", 0x80126650, instru_li_r3 + val_0000),
+            #self.create_patch("P1", 0x80031ab4, instru_blr),
+            #self.create_patch("P1", 0x80095520, instru_blr),
+            #self.create_patch("P1", 0x800a1470, instru_blr),
+            #self.create_patch("P1", 0x800a0ea0, instru_blr), # kinda works, doesnt kill but mario is also safe (invinvible enemy trap?)
+            #self.create_patch("P1", 0x800a29c0, instru_li_r0 + val_0001),
+            #self.create_patch("P1", 0x800a29c4, instru_blr),
+            self.create_patch("P1", 0x800964a0, instru_li_r3 + val_0000),
+            self.create_patch("P1", 0x800964a4, instru_blr),
+
+        ]
+
+        #
+
+        self.patch_triple_jump = [
+            #self.create_patch("P1", 0x80127580, instru_noop, b'\x2c\x00' + val_0002, name="patch_triple"), #cmpwi
+            #self.create_patch("P1", 0x80127584, instru_noop, b'\x40\x81' + val_000c, name="patch_triple"), # ble
+            self.create_patch("P1", 0x80127570, instru_b +val_00 + val_0020, instru_bne + val_0020, name="patch_triple"),
+
+        ]
+
+        self.patch_net_punch = [
+            self.create_patch("P1", 0x801337c4, instru_b + val_00 + b'\x00\x44', instru_beq + b'\x00\x44', name="patch_netpunch")
+        ]
+
+
         self.adress_starting_world = self.map_between("P1", 0x80102bb8)
 
         self.patch_fast_timer = self.create_patch("P1",0x800e3ab8, 0x3403fe90,0x3403ffa4, name="fast_timer")
@@ -573,6 +629,10 @@ class MemoryAddresses(object):
             disable_world9_sc_req,
             #game_over_patch,
             patch_hint_movie_viewing,
+
+            self.patch_triple_jump,
+            self.patch_net_punch,
+            self.patch_stomp,
         ]
 
         # address 0x80162fb8 might be good to create a branch from

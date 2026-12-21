@@ -21,7 +21,6 @@
 - rework inventory powerups
 - add back cannon levels
 - running from non nsmbw source is broken
-- sync scret exits but keep in mind unlocked
 - Coin-5
 - Sometimes able to access powerups when shouldn't
   - airship
@@ -80,6 +79,16 @@ mushroom houses in new way
 - send in client
 
 
+tripple_jump :  dAcPy_c::calcJumpCount : 80127550
+bool dAcPy_c::ccCheckAttack : 80141830
+bool dAcPy_c::ccCheckStamp : 80141ba0
+
+net punch : bool dAcPy_c::checkNetPunch(void)
+
+
+how to fix er : so not everything is sphere 0
+enemy shuffle : ??? Like the non ap randomizer ?
+- fiugre out how to read and change levels 
 
 ## Playtest
 - doesn't show errors when disconnecting on a failed dolphin hook
@@ -89,6 +98,9 @@ mushroom houses in new way
 - cannons : level shuffle
 - ambushes
 - toad houses
+  self.patch_triple_jump,
+  self.patch_net_punch,
+  self.patch_stomp,
 
 
 

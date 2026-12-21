@@ -1027,9 +1027,9 @@ class NSMBWContext(SuperContext):
         if self.slot_data["toadhouse_sanity"]:
             for world_num in range(1, 7 + 1):
                 for housetype in ToadHouseTypes:
-                    for id in range(ToadhouseCountPerWorld[housetype]):
+                    for id in range(ToadhouseCountPerWorld[housetype][world_num]):
                         state = self.game_interface.get_toadhouse_state(world_num, housetype, id)
-                        print(f"state {state} world {world_num} type{housetype} id {id}")
+                        #print(f"state {state} world {world_num} type{housetype} id {id}")
                         if bytes_to_int(state) == 0:
                             continue
 
