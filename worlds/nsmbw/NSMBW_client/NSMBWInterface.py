@@ -456,6 +456,12 @@ class NSMBWInterface(object):
 
         patch_ability(ITEM.ABILITIES.SpinJump, self.memory_addresses.patch_spin_jump)
 
+        patch_ability(ITEM.ABILITIES.TripleJump, self.memory_addresses.patch_triple_jump)
+
+        patch_ability(ITEM.ABILITIES.FencePunch, self.memory_addresses.patch_net_punch)
+
+        patch_ability(ITEM.ABILITIES.Stomp, self.memory_addresses.patch_stomp)
+
 
     async def handle_level_gimick(self, unlocks : List[str]):
         if self.slot_data["randomize_level_elements"] == False:

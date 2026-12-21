@@ -460,8 +460,7 @@ class MemoryAddresses(object):
             #self.create_patch("P1", 0x800a29c0, instru_li_r0 + val_0001),
             #self.create_patch("P1", 0x800a29c4, instru_blr),
             self.create_patch("P1", 0x800964a0, instru_li_r3 + val_0000, instru_stwu + val_ffd0, name="stomp"), #works!!!!!!!!!!
-            self.create_patch("P1", 0x800964a4, instru_blr),
-
+            self.create_patch("P1", 0x800964a4, instru_blr, b'\x7c\x07\x02\xa6', name="stomp"),
         ]
 
         #
@@ -629,10 +628,6 @@ class MemoryAddresses(object):
             disable_world9_sc_req,
             #game_over_patch,
             patch_hint_movie_viewing,
-
-            self.patch_triple_jump,
-            self.patch_net_punch,
-            self.patch_stomp,
         ]
 
         # address 0x80162fb8 might be good to create a branch from
