@@ -200,7 +200,7 @@ class NSMBWContext(SuperContext):
 
                 if not is_nsmbwapworld_frozen():
                     backwards_compat : List[tuple] = [
-                        ("enemies_shuffle", [])
+                        ("enemies_shuffle", False)
                     ]
                     for name, value in backwards_compat:
                         if name not in self.slot_data.keys():

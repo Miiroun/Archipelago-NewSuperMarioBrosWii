@@ -817,7 +817,7 @@ class NSMBWInterface(object):
                 level_num = 8 + (world_num in [7, 8])
             elif level_num == 38:  # airship
                 #assert world_num in [4, 6, 8], f"world {world_num} doesnt have an airship"
-                if level_num not in [4,6,7,8]:
+                if world_num not in [4,6,7,8]:
                     return 0,0
                 level_num = 9 + (world_num in [8])
             else:

@@ -73,14 +73,14 @@ class AbilitiesIncluded(ItemSet):
     Which abilities: {valid_keys} are shuffled into the item pool.
     Requires Randomize Abilities to be enabled.
     Consider not enabling run on your first attempt since it slows you down significantly.
-    More abilities exists as secret options as they have smaller issues.
+    More abilities exists as secret options as they have issues.
     They are: Spin jump and Climb
     """
 
 
     default = valid_keys - {
         ITEM.ABILITIES.Climb.value,
-        #ITEM.ABILITIES.Run.value,
+        ITEM.ABILITIES.SpinJump.value,
     }
 
 
