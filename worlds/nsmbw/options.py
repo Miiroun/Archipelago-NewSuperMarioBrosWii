@@ -436,7 +436,7 @@ class GoalWorldRequirement(Range):
     """
 
     range_start = 0
-    range_end = 8 # world 1-7 and 9
+    range_end = 7 # world 1-7 and 9
 
     default = 2
 

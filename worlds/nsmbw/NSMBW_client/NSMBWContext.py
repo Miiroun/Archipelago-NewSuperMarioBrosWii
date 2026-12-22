@@ -199,7 +199,9 @@ class NSMBWContext(SuperContext):
                 # checks for new slot_data values to be compatible
 
                 if not is_nsmbwapworld_frozen():
-                    backwards_compat : List[tuple] = []
+                    backwards_compat : List[tuple] = [
+                        ("enemies_shuffle", [])
+                    ]
                     for name, value in backwards_compat:
                         if name not in self.slot_data.keys():
                             self.slot_data[name] = value

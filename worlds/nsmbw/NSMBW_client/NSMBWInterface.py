@@ -783,10 +783,12 @@ class NSMBWInterface(object):
         world_num = world_num_tmp + 1
         level_num = level_num_tmp + 1
 
-        # this does special hanlding for the world 3 second half
+        # this does special hanlding for the world 3 second half on map
         if (world_num, level_num) == (19,4):
             return 3,4
         elif (world_num, level_num) == (19,18):
+            return 3,5
+        elif (world_num, level_num) == (19,5):
             return 3,5
         elif (world_num, level_num) == (19,24):
             return 3,8
@@ -794,7 +796,7 @@ class NSMBWInterface(object):
         if world_num > 10:
             return 0, 0
 
-        if level_num >= 40 or level_num in [9,10,39]:
+        if level_num > 42 or level_num in [9, 10, 39, 40, 41,42]:
             return 0,0
 
         if world_num == 9:
