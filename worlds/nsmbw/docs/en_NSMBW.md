@@ -119,7 +119,6 @@ Deathlink groups and deathlink amnesty is also supported, you can set them in th
 ## Settings
 Settings can be found in host.yaml in the `nsmbw_settings` category and are playthrough agnostic.
 They mostly include auto open, load, etc, lots of file and folder paths and others.
-Among them are alternative to the keyboard library for Linux, and which slot to use for clearing cache.
 
 
 ## Prominent commands

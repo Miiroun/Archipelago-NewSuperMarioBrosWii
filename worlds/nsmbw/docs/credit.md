@@ -87,7 +87,6 @@
 
 ### Other open source software bundled with the client
 - [Archipelago](https://github.com/ArchipelagoMW/Archipelago), MIT
-- [Keyboard (Python library)](https://github.com/boppreh/keyboard), MIT
 - [wii-code-tools](https://github.com/RoadrunnerWMC/wii-code-tools/tree/master), MIT
 - [Kamek-Ninja-Template](https://github.com/NSMBW-Community/Kamek-Ninja-Template), MIT
 - [Wiithon](https://github.com/Demorck/wiithon), MIT
