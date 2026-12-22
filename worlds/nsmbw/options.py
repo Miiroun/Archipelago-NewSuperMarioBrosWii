@@ -63,11 +63,7 @@ class RandomizeAbilities(Toggle):
 
 class AbilitiesIncluded(ItemSet):
     valid_keys = set(ABILITIES) - {
-        ITEM.ABILITIES.ButtonUp.ButtonRight.value,
-        ITEM.ABILITIES.ButtonLeft.value,
-        ITEM.ABILITIES.ButtonDown.value,
-        ITEM.ABILITIES.ButtonUp.value,
-        ITEM.ABILITIES.Jump.value,
+        ""
     }
 
     problematic = {
@@ -1109,9 +1105,6 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
 
     world.options.starcoin_requirement_world_unlock.value[str(world.options.starting_world.value)] = 0
 
-
-    if len({ITEM.ABILITIES.SpinJump.value, ITEM.ABILITIES.Jump.value} - world.options.abilites_included.value) == 0:
-        world.options.abilites_included.value -= {world.random.choice([ITEM.ABILITIES.Jump, ITEM.ABILITIES.SpinJump])}
 
     from .items import extra_start_items
     if world.options.level_shuffle.value in [LevelShuffle.option_off, LevelShuffle.option_off_respect_plando]:

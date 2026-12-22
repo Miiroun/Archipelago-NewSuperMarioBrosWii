@@ -163,11 +163,11 @@ def has_enemie(name : str):
 
 
 # create rules that are true if their option filters are off or if have its item
-button_right = has_ability(ITEM.ABILITIES.ButtonRight)
-button_left = has_ability(ITEM.ABILITIES.ButtonLeft)
-button_up = has_ability(ITEM.ABILITIES.ButtonUp)
-button_down = has_ability(ITEM.ABILITIES.ButtonDown)
-jump = has_ability(ITEM.ABILITIES.Jump)
+button_right    = True_()#has_ability(ITEM.ABILITIES.ButtonRight)
+button_left     = True_()#has_ability(ITEM.ABILITIES.ButtonLeft)
+button_up       = True_()#has_ability(ITEM.ABILITIES.ButtonUp)
+button_down     = True_()#has_ability(ITEM.ABILITIES.ButtonDown)
+jump            = True_()#has_ability(ITEM.ABILITIES.Jump)
 run = has_ability(ITEM.ABILITIES.Run)
 stomp = has_ability(ITEM.ABILITIES.Stomp)
 

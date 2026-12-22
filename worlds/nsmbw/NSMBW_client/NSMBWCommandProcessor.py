@@ -101,7 +101,7 @@ class NSMBWCommandProcessor(SuperClientCommandProcessor):
                 except ValueError:
                     logger.info(f"Enter a correct level name, {key} not valid")
             else:
-                logger.info(r"Error in key for /dev")
+                logger.info(r"Error in key for /clear")
 
         def _cmd_set_pow(self, pow: str):
             """

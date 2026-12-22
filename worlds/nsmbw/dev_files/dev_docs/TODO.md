@@ -91,7 +91,14 @@ enemy shuffle : ??? Like the non ap randomizer ?
 - fiugre out how to read and change levels 
 - issue is that sprites are not loaded if they are not suposed to be in level
 
+Enter part of world that locked on reloading
+Lock left as trap
 
+run long fuzzer compare sorting itempool and not
+- ask for help in dc about specific error
+
+remove events ? 
+-> makes inven pow expencive
 
 ## Playtest
 - doesn't show errors when disconnecting on a failed dolphin hook
@@ -339,6 +346,7 @@ These 2 yaml restraints fixes most of fuzzing errors, especially `starcoin_requi
   - after loading savestate when the riivo patch have been redone
 - returning to 6-5 on the map after dying softlocks - the game is still running like normal but mario isn't on screen and controller input is disabled. closing game+client and reopening fixes it. apworld 0.4.1, game is us ver2.
 - fails global mutation on settings
+- picking up a POW block didn't work for someone with carry and spin jump
 
 
 Summery poll

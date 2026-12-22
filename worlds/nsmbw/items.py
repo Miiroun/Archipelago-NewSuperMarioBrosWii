@@ -37,9 +37,11 @@ important_enemies = {
     ITEM.ENEMIES.Spike.value,
 }
 
-important_items = {ITEM.ABILITIES.Jump, ITEM.ABILITIES.Run, ITEM.LEVELELEMENTS.Pipe,
-                   ITEM.ABILITIES.ButtonDown, ITEM.ABILITIES.ButtonUp, ITEM.POWERUP.Super_Mushroom,
-                   ITEM.ABILITIES.ButtonLeft, ITEM.ABILITIES.ButtonRight}
+important_items = {
+    ITEM.ABILITIES.Run,
+    ITEM.LEVELELEMENTS.Pipe,
+    ITEM.POWERUP.Super_Mushroom,
+}
 
 for i in range(1,9+1):
     ITEM_NAME_TO_ID.update({name_world_unlock(i) : 200 + i})
@@ -177,16 +179,16 @@ def create_item_with_correct_classification(world: NSMBWworld, name: str) -> NSM
 
     return NSMBWItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
-pip_essen = {ITEM.LEVELELEMENTS.Pipe.value, ITEM.ABILITIES.ButtonDown.value, ITEM.ABILITIES.ButtonUp.value}
+pip_essen = {ITEM.LEVELELEMENTS.Pipe.value}
 extra_start_items : Dict[int,set]= {
     1: {ITEM.LEVELELEMENTS.TiltLift.value} | pip_essen,
-    2: {ITEM.ABILITIES.Jump.value, ITEM.LEVELELEMENTS.SandPillar.value, ITEM.LEVELELEMENTS.Lift.value} | pip_essen,
+    2: {ITEM.LEVELELEMENTS.SandPillar.value, ITEM.LEVELELEMENTS.Lift.value} | pip_essen,
     3: {ITEM.LEVELELEMENTS.Pipe.value},
     4 : {ITEM.ABILITIES.Swim.value}  | pip_essen,
     5 : {ITEM.ABILITIES.Climb.value, ITEM.ABILITIES.Swim.value} | pip_essen,
     6: {ITEM.ABILITIES.Swim.value} | pip_essen,
     7: {ITEM.ABILITIES.Swim.value} | pip_essen,
-    8 : {ITEM.ABILITIES.Run.value, ITEM.ABILITIES.ButtonLeft.value, ITEM.ABILITIES.Jump.value} | pip_essen
+    8 : {ITEM.ABILITIES.Run.value} | pip_essen
 }
 
 def precollect_items(world: NSMBWworld) -> None:

@@ -56,9 +56,6 @@ class TestMovementOn(NSMBWTestBase):
         self.collect_by_name(name_world_unlock(1))
 
         self.collect_by_name(ITEM.LEVELELEMENTS.Pipe)
-        self.collect_by_name(ITEM.ABILITIES.ButtonDown)
-        self.collect_by_name(ITEM.ABILITIES.ButtonUp)
-        self.collect_by_name(ITEM.ABILITIES.ButtonLeft)
         self.collect_by_name(ITEM.LEVELELEMENTS.Door)
         self.collect_by_name(name_world_unlock(4))
 
@@ -72,11 +69,11 @@ class TestMovementOn(NSMBWTestBase):
 
         with self.subTest("Test 4-1"):
             self.assertAccessDependency([name_level(4, 1)],
-                                        [[ITEM.ABILITIES.Swim, ITEM.ABILITIES.ButtonDown, ITEM.ABILITIES.ButtonUp,
+                                        [[ITEM.ABILITIES.Swim,
                                           ITEM.LEVELELEMENTS.Pipe]], only_check_listed=True)
         with self.subTest("Test 4-2, assert level comp is correlated correctly"):
             self.assertAccessDependency([name_level(4, 2)],
-                                        [[ITEM.ABILITIES.Swim, ITEM.ABILITIES.ButtonDown, ITEM.ABILITIES.ButtonUp,
+                                        [[ITEM.ABILITIES.Swim,
                                           ITEM.LEVELELEMENTS.Pipe]], only_check_listed=True)
 
     def test_first_level_in_world_reachable(self) -> None:

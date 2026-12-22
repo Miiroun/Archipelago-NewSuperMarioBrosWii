@@ -73,12 +73,7 @@ class ITEM:
         Climb       = "Climb"
         Carry       = "Carry"
         SpinJump    = "Spin Jump"
-        Jump        = "Jump"
         Run         = "Run"
-        ButtonLeft      = "Button Left"
-        ButtonRight     = "Button Right"
-        ButtonUp        = "Button Up"
-        ButtonDown      = "Button Down"
         Stomp       = "Stomp"
         TripleJump  = "Tripel Jump"
         #FencePunch  = "Fence Punch" #debatable if this should be its own item

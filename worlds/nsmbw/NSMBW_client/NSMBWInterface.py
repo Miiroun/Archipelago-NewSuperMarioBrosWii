@@ -439,20 +439,20 @@ class NSMBWInterface(object):
         ])
 
 
-        patch_ability(ITEM.ABILITIES.Jump, self.memory_addresses.patch_jump)
+        #patch_ability(ITEM.ABILITIES.Jump, self.memory_addresses.patch_jump)
 
         patch_ability(ITEM.ABILITIES.Run, self.memory_addresses.patch_button_run)
 
 
-        if ITEM.TRAPS.MovementLockTrap != current_mod:
-            patch_ability(ITEM.ABILITIES.ButtonRight, self.memory_addresses.patch_button_right)
+        #if ITEM.TRAPS.MovementLockTrap != current_mod:
+        #    patch_ability(ITEM.ABILITIES.ButtonRight, self.memory_addresses.patch_button_right)
 
-        if ITEM.TRAPS.MovementLockTrap != current_mod:
-            patch_ability(ITEM.ABILITIES.ButtonLeft, self.memory_addresses.patch_button_left)
+        #if ITEM.TRAPS.MovementLockTrap != current_mod:
+        #    patch_ability(ITEM.ABILITIES.ButtonLeft, self.memory_addresses.patch_button_left)
 
-        patch_ability(ITEM.ABILITIES.ButtonUp, self.memory_addresses.patch_button_up)
+        #patch_ability(ITEM.ABILITIES.ButtonUp, self.memory_addresses.patch_button_up)
 
-        patch_ability(ITEM.ABILITIES.ButtonDown, self.memory_addresses.patch_button_down)
+        #patch_ability(ITEM.ABILITIES.ButtonDown, self.memory_addresses.patch_button_down)
 
         patch_ability(ITEM.ABILITIES.SpinJump, self.memory_addresses.patch_spin_jump)
 
@@ -712,7 +712,7 @@ class NSMBWInterface(object):
         if world_num > 10:
             return 0, 0
 
-        if level_num > 42 or level_num in [9,10,39,40,41]:
+        if level_num > 42 or level_num in [9,10,39,40,41,42]:
             return 0,0
 
         if world_num == 9:
