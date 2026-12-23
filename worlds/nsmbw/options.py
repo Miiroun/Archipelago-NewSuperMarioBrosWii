@@ -391,7 +391,7 @@ class World9UnlockCondition(Choice):
 
     #default = option_gaussian
     default = option_unlocked
-    visibility = Visibility.none
+
 
 class IncludeNumberInventoryItems(Range):
     """

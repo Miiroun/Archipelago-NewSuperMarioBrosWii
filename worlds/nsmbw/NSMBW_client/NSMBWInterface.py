@@ -1119,6 +1119,10 @@ class NSMBWInterface(object):
         address = self.memory_addresses.custom_bowser_unlocked
         self.dolphin_client.write_address(address, int_to_bytes(unlocked, 4))
 
+    def set_world9_unlock(self, _bytes):
+        address = self.memory_addresses.custom_world9_locked_byte
+        self.dolphin_client.write_address(address, _bytes)
+
     def update_check_sum(self):
         # didnt manage to make this one work
         return

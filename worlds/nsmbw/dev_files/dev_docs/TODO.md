@@ -100,6 +100,12 @@ run long fuzzer compare sorting itempool and not
 remove events ? 
 -> makes inven pow expencive
 
+
+split world 9 in two
+Link to generic getting started guid from setup
+Chage game id 
+
+
 ## Playtest
 - doesn't show errors when disconnecting on a failed dolphin hook
 - sometimes a levels completion get sent when leaving levels, in between worlds  -> from levlel 9/10 to world without that level number
@@ -111,6 +117,9 @@ remove events ?
   self.patch_triple_jump,
   self.patch_net_punch,
   self.patch_stomp,
+- world 9 seperated into 2
+  - update docs?
+  - verify rules
 
 
 

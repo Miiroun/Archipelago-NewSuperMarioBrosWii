@@ -526,7 +526,7 @@ LEVEL_SECOND_HALF_OF_WORLDS : List[List[int]] = [
     [4,5,6,7,9], # 7
     [7,4,5,6,9,10], # 8
     [5,6,7,8],  # 9
-    [4,5], # Co
+    [4,5], # Coin
 ]
 
 

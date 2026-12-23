@@ -293,6 +293,7 @@ class MemoryAddresses(object):
         self.custom_world_second_half_unlock = custom_base  + 4 * 11
         self.custom_level_unlock_type           = custom_base + 4 * 12
         self.custom_bowser_unlocked             = custom_base + 4 * 13
+        self.custom_world9_locked_byte          = custom_base + 4 * 14
 
 
 
@@ -625,7 +626,7 @@ class MemoryAddresses(object):
             worldMapAfterFinalBoss,
             #dontToggleSuperGuideBit,
             #fs_RemoveMultiSelect,
-            disable_world9_sc_req,
+            #disable_world9_sc_req,
             #game_over_patch,
             patch_hint_movie_viewing,
         ]

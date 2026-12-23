@@ -6,8 +6,8 @@
 // it happens at 0x808CE56C, the game checks if its world 9, then calls setSpecialWorldAnm() (0x808CED00)
 // dWmLib::isSpecialWorldCourseOpen() just calls dWmLib::isRemainderCollectionCoin(), which returns if the collected number of star coins (for that world) is greater than or equal to the max number of coins
 
-extern u8 isSpecialWorldCourseOpen(u8 courseIdx);
-extern void FUN_808ce8e0(int param_1, int param_2, f32 param_3, f32 param_4);
+//extern u8 isSpecialWorldCourseOpen(u8 courseIdx);
+//extern void FUN_808ce8e0(int param_1, int param_2, f32 param_3, f32 param_4);
 
 /*
 // how to edit to easily change with dme?
@@ -74,3 +74,34 @@ void daWmCourse_c::setSpecialWorldAnm(daWmCourse_c *param_1)
     return;
 }
 */
+
+kmBranchDefAsm(0x800fc510, 0x800fc57c)
+{
+
+    lis r12, 0x80BB;
+    ori r12, r12, 0xB038;
+
+    lwz r11, 0(r12);
+
+    li r12, 1;
+
+    //addi r3, r3, 1; // worlds are 0 indexed, i want them to be one
+    // r3 = 2**r3
+    slw r3, r12, r3;
+    and r11, r11, r3
+
+    cmpwi cr0, r11, 0;
+    beq turned_off;
+    bgt turned_on;
+    turned_off:
+        li  r3, 0x00;
+        b end;
+    turned_on:
+        li r3, 0x01;
+        b end;
+    end:
+        blr;
+}
+// returns with r3 = 0 : locked, r3 = 1 unlocked
+
+

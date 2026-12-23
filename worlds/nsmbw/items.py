@@ -231,7 +231,7 @@ def create_all_items(world: NSMBWworld) -> None:
                 for i in range(1, 9+1):
                     if i != world.options.starting_world.value: # this needs to run here to skip generating any if starting world is 9
                         itempool.append(world.create_item(name_world_unlock(i)))
-                    if (i != 9)  and (world.options.world_unlock.value == WorldUnlock.option_separate):
+                    if world.options.world_unlock.value == WorldUnlock.option_separate:
                         itempool.append(world.create_item(name_world_unlock(i)))
             case WorldUnlock.option_progressive:
                 for _ in range(9):

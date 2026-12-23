@@ -48,7 +48,7 @@ def set_level_entrance_rules(world: "NSMBWworld") -> None:
                     org_randod_world_num, org_randod_level_num = (0,0)
 
                 _rule = True_()
-                if (world.options.world_unlock.value == WorldUnlock.option_separate) and (world_num <= 8) :
+                if (world.options.world_unlock.value == WorldUnlock.option_separate) and (world_num <= 9) :
                     if con_lev_num in LEVEL_SECOND_HALF_OF_WORLDS[world_num-1]:
                         _rule &= rules.Has(name_world_unlock(world_num), count=2)
 

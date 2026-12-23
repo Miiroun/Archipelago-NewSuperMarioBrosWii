@@ -302,10 +302,8 @@ def name_inventory(i : int) -> str:
 
 def name_world_unlock(world_num : int):
     assert 1 <= world_num <= 9
-    if world_num != 9:
-        return f"Progressive World{world_num}"
-    else:
-        return f"World{world_num}"
+
+    return f"Progressive World{world_num}"
 
 
 def name_1ups(world_num : int, level_num : int) -> str:

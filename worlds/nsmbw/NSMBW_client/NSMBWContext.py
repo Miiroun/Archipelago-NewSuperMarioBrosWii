@@ -1279,6 +1279,20 @@ class NSMBWContext(SuperContext):
 
         self.game_interface.set_world_second_half_unlock(int_to_bytes(second_half, 4))
 
+        # world 9 locking / unlocking
+        world9_bytes_to_unlock  = 0
+        for i in range(8):
+            if self.starcoin_count >= self.slot_data["star_coin_req_per_world_9_level"][i]:
+                world9_bytes_to_unlock += 2 ** i
+
+        if self.slot_data["world_unlock"] == WorldUnlock.option_separate:
+            if self.unlocked_worlds[9-1]  <= 1:
+                world9_bytes_to_unlock &= 0x0f
+
+
+        self.game_interface.set_world9_unlock(int_to_bytes(world9_bytes_to_unlock,4))
+
+
         force_world_one = not self.game_interface.is_in_worldmap()
         for world_num in range(1, 9 + 1):
             if self.is_world_unlocked(world_num) or (force_world_one and world_num == 1):
