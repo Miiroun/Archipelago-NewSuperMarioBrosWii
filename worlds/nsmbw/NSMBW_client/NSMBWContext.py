@@ -187,7 +187,7 @@ class NSMBWContext(SuperContext):
 
 
         if password_requested and not self.password:
-            await super(NSMBWContext, self).server_auth(password_requested)
+            await CommonContext.server_auth(self, password_requested)
         await self.get_username()
         await self.send_connect()
 
