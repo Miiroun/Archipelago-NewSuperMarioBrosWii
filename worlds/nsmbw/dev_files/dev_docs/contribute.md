@@ -1,10 +1,7 @@
 
 # Playtesting
-* Check out the playtest list in TODO.md on the dev branch (NSMBW_miiroun_dev) to see want needs playtested
-* Here is a shortened list
-  - None US rev 2 (please report everything that doesnt function)
-  - Test if works to install on linux
 * Report issues that are found in the AP-discord thread (or GitHub)
+
 
 ## Instructions for how to contribute code
 * Fork the git-hub repo.

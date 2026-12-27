@@ -12,7 +12,7 @@
   - boss health
   - world unlocked icons
   - new level elements
-- updated docs / descriptions around goal locks
+  - updated docs / descriptions around goal locks
 - fix climb
 - corupted save
 - update docs
@@ -108,19 +108,16 @@ Check my slot data usage
 Dont validate options in ut
 
 - Make sure you can select wbfs 
-- Namedrange:Starting world
 - Make a scarry sound trap
 - What do i want to randomize with bress? ? mario, worldmap color?, backgrounds
 - Control secret exits like normal exits
   - Maybe do custom code similar to normal enterence  for secret exits
 - Cannot optimize secret exits, check all every frame
 - Game crash: see discord : 80359938
-- Add to docs generic Archipelago setup
 - Create a thread disscussing 0.5.0
 - Fix item tracker display : smaller rows / colums?
 - Figure out ut map enterences ?
   - Figure out how enterences work for displaying
-- Strongly recomend flatpak in docs
 
 
 ## Playtest

@@ -17,34 +17,30 @@
 ## Setup
 1) Download and install archipelago (needs at least v0.6.8) and Dolphin.
 2) Download the ap-world file from [NSMBW World](https://github.com/Miiroun/Archipelago-NewSuperMarioBrosWii/releases/latest), doubleclick it, and it's installed (or manually move it to custom_worlds), restart the ap-launcher.
-3) Then create a player yaml file from the option creator in the launcher.
+3) Then create a player yaml file from the option creator in the launcher or using the generate template options button.
    -  Default yaml is recommended for new players. It has 441 locations (as of 0.2.0).
    - If you want to play with a lower location count disable star coins (231 locations).
    - See [en_NSMBW.md](../docs/en_NSMBW.md#options) for all options, etc.
-4) Generate the multiworld
-5) Note that The nsmbw apclient is bundled with launcher.
+4) Generate the multiworld. See [archipelago.gg](https://archipelago.gg/tutorial/Archipelago/setup_en#generating-a-multiplayer-game).
 
 
 ## How to play
 1) Open the archipelago launcher (restart if it was open before) and find the NSMBW Client, open it.
+  - If it is not installed, make sure that your archipelago installation is up to date.
 2) You will be promoted for the location of your dolphin install if they are not located automatically. 
    - You can change their values later on in `host.yaml`. BE CAREFUL use `/` or `\\` NOT `\` as path separators.
-   - Linux only: If you are NOT using the Flatpak dolphin installation, you'll have to install `dolphin-emu-tool` separate from dolphin.
+   - Linux only: Use the Flatpak dolphin installation if possible. If not then you'll have to install `dolphin-emu-tool` separate from dolphin.
 3) Enter your connection details and press `CONNECT` in the client.
-   - Do NOT have dolphin open before this step.
 4) The game will now open automatically.
-   - If it does not, you can right-click your game in dolphin → `start with riivolution patch`. Enable just the patch for this multiworld and start the game.
-   - Do NOT start dolphin without the riivolution patch.
+   - Do NOT start dolphin manually.
 5) Select `SAVEFILE 2` to play on.
-6) Play the game: Beat levels and collect star coins. Prepare to beat bowser once and for all.
-7) See the quirks section in [en_NSMBW.md](../docs/en_NSMBW.md) for quirks with the implementation.
-8) Save in game to save progress. You can also use savestates but be carful loading them
+6) Play the game: Beat levels and collect star coins. Prepare to beat bowser and goal your game.
+7) You save the game by saving in game. 
    - To close the client run `/exit` to make sure everything is saved correctly.
 
 
 ## Tracker 
 - You can optionally use the built-in universal tracker extension to track available locations.
-- Simply download [universal tracker](https://github.com/FarisTheAncient/Archipelago/releases?q=Tracker) and put it into your custom worlds folder (or double click it).
+- Simply download [universal tracker](https://github.com/FarisTheAncient/Archipelago/releases?q=Tracker) and  double click it (or put it into your custom worlds folder).
 - UT is integrated into the NSMBW client.
 - The apworld includes an internal map and item tracker-pack; for it to work make sure you have UT 0.3.8 or newer.
-

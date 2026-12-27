@@ -339,10 +339,12 @@ class LogicOutsidePowerups(Toggle):
     display_name = "Logic Outside Power-ups"
     default = True
 
-class StartingWorld(Choice):
+class StartingWorld(NamedRange):
     """
     Select the world you want to start with, or keep it at random.
     """
+    range_start = 1
+    range_end = 8
     display_name = "Starting World"
     option_world1 = 1
     option_world2 = 2
