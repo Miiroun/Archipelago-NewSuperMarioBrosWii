@@ -32,17 +32,17 @@ class ConnectionState(Enum):
 
 
 GAME_VERSIONS = {
-    (b"SMNP01", 1) : "P1",
-    (b"SMNE01", 1) : "E1",
-    (b"SMNJ01", 1) : "J1",
-    (b"SMNP01", 2) : "P2",
-    (b"SMNE01", 2) : "E2", # us rev 2
-    (b"SMNJ01", 2) : "J2",
-    (b"SMNP01", 3) : "P3",
-    (b"SMNJ01", 3) : "J3",
-    (b"SMNK01", 1) : "K",
-    (b"SMNW01", 1) : "W",
-    (b"SMNC01", 1) : "C",
+    (b"SMNPAP", 1) : "P1",
+    (b"SMNEAP", 1) : "E1",
+    (b"SMNJAP", 1) : "J1",
+    (b"SMNPAP", 2) : "P2",
+    (b"SMNEAP", 2) : "E2", # us rev 2
+    (b"SMNJAP", 2) : "J2",
+    (b"SMNPAP", 3) : "P3",
+    (b"SMNJAP", 3) : "J3",
+    (b"SMNKAP", 1) : "K",
+    (b"SMNWAP", 1) : "W",
+    (b"SMNCAP", 1) : "C",
 
 }
 

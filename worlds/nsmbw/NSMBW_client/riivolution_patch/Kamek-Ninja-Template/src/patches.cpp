@@ -3,6 +3,9 @@
 #include "d_save_mng.hpp"
 #include "d_info.hpp"
 
+//#ET.SubElement(_patch, "memory", {"offset" : "0x80000004", "value" :"4150002"}) # writes ap as game id
+kmWrite16(0x80000004, 0x4150); // why need to invert it?
+// vill ha 4150
 
 // Writes that riivolution is active to mem, to verify in client
 // doesnt work beause memory get moved around at launch

@@ -587,6 +587,11 @@ class Patcher:
         # external save
         ET.SubElement(_patch, "savegame", {"external" : f"/AP_nsmbw_saves/{self.name}", "clone" : "false"})
 
+        # disc
+        #ET.SubElement(_patch, "folder", {"external" : fr"disc/", "files":fr"/disc/", "create":"true"})
+        ET.SubElement(_patch, "memory", {"offset" : "0x80000004", "value" :"4150"}) # writes ap as game id
+
+
         # graphics
         ET.SubElement(_patch, "folder", {"external" : fr"Stage/", "disc":fr"/Stage/", "create":"true"})
         ET.SubElement(_patch, "folder", {"external" : fr"Stage/Texture/", "disc":fr"/Stage/Texture/", "create":"true"})
@@ -659,10 +664,17 @@ class Patcher:
     def get_region(self, raise_error = False) -> bool:
         try:
             with open(self.temp_dir / 'disc' / 'header.bin', "rb") as f:
-                self.region = f.read(6).decode('ascii')
+                self.region = f.read(4).decode('ascii') + "AP"
+                #f.read(2)
 
                 if self.region in RegionNames.keys():
+                    #f_copy_path = self.output_path / 'disc' / 'header.bin'
+                    #f_copy_path.parent.mkdir(parents=True, exist_ok=True)
+                    #with f_copy_path.open("wb") as f_copy:
+                    #    f_copy.write(self.region.encode('ascii') + f.read())
+
                     return True
+
 
                 logger.info(f"Incorrect game region {self.region}, are you sure you selected the game file for nsmbw?\n"
                             f"Repromting game file, restart the client for the fix to apply")
@@ -682,7 +694,7 @@ class Patcher:
         logger.info(f"Begin patching name: {self.name}")
         logger.info(f"output file path: {self.output_path}")
 
-        output_exists = math.isclose(size_of_folder(self.output_path),106156, rel_tol=0.1) and self.output_path.exists()
+        output_exists = math.isclose(size_of_folder(self.output_path),106156, rel_tol=0.01) and self.output_path.exists()
         logger.info("tests if old rando exist")
         if output_exists + self.shortcut_path.exists() + self.xml_path.exists()== 3:
             logger.info(f"Old rando files found, uses them instead")

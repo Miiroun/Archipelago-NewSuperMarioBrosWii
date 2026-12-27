@@ -7,8 +7,8 @@ import operator
 import Utils
 
 RegionNames = {
-    "SMNE01" : "US",
-    "SMNP01" : "EU",
+    "SMNEAP" : "US",
+    "SMNPAP" : "EU",
 }
 
 

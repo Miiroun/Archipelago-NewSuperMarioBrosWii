@@ -17,7 +17,7 @@ def gen_diff_files():
     _patcher.extract_bsdiff()
     _patcher.get_region()
 
-    assert _patcher.region == "SMNE01", f"invalid region {_patcher.region}"
+    assert _patcher.region == "SMNEAP", f"invalid region {_patcher.region}"
 
 
     _from = _patcher.apnsmbw_file.parent / "nsmbw" / "dev_files" / "riivolution_patch_data_origin"

@@ -276,14 +276,15 @@ class NSMBWContext(SuperContext):
         super().on_package(cmd, args)
 
     async def disconnect(self, allow_autoreconnect: bool = False):
-        try:
-            await self.handle_save()
-            self.game_interface.dolphin_client.disconnect()
-            self.patcher = None
-            self.connection_state = ConnectionState.DISCONNECTED
-        except Exception as e:
-            logger.info(traceback.format_exc())
-            self.log_color(f"Error when disconnecting: {e}")
+        if not (self.username is None):
+            try:
+                await self.handle_save()
+                self.game_interface.dolphin_client.disconnect()
+                self.patcher = None
+                self.connection_state = ConnectionState.DISCONNECTED
+            except Exception as e:
+                logger.info(traceback.format_exc())
+                self.log_color(f"Error when disconnecting: {e}")
 
         await super().disconnect(allow_autoreconnect)
 

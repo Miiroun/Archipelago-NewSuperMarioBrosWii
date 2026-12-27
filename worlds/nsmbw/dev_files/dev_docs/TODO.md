@@ -103,7 +103,6 @@ remove events ?
 
 split world 9 in two
 Link to generic getting started guid from setup
-Chage game id : SMEAP
 
 Check my slot data usage
 Dont validate options in ut
@@ -114,7 +113,6 @@ Dont validate options in ut
 - What do i want to randomize with bress? ? mario, worldmap color?, backgrounds
 - Control secret exits like normal exits
   - Maybe do custom code similar to normal enterence  for secret exits
-- File size detection more sencitive
 - Cannot optimize secret exits, check all every frame
 - Game crash: see discord
 - Add to docs generic Archipelago setup
