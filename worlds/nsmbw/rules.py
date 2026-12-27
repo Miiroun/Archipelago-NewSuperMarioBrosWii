@@ -7,7 +7,7 @@ from rule_builder.options import OptionFilter
 from .options import *
 from .Common import *
 from .locations import shuffle_level_order, pos_to_level_name, level_name_to_pos
-from .raw_rules import *
+from .data import *
 
 
 from typing import TYPE_CHECKING

@@ -25,7 +25,7 @@ from configparser import ConfigParser, NoOptionError
 import Utils
 from NetUtils import ClientStatus, NetworkItem, JSONMessagePart
 from settings import get_settings
-from ..raw_rules import LevelRules, get_block_id, Block
+from ..data import LevelRules, get_block_id, Block
 from ..settings import NSMBWSettings
 
 tracker_loaded = False
@@ -918,7 +918,8 @@ class NSMBWContext(SuperContext):
         #    return checked_locations
 
         #randoed_level = self.game_interface.get_modified_world_level_num_on_map()
-        level_status = self.game_interface.get_level_stats(*level)[0]
+        if level != (0,0):
+            level_status = self.game_interface.get_level_stats(*level)[0]
 
         for secret_exit in SECRET_EXIT:
             # this optimization causes too many issues rn

@@ -346,14 +346,16 @@ class StartingWorld(NamedRange):
     range_start = 1
     range_end = 8
     display_name = "Starting World"
-    option_world1 = 1
-    option_world2 = 2
-    option_world3 = 3
-    option_world4 = 4
-    option_world5 = 5
-    option_world6 = 6
-    option_world7 = 7
-    option_world8 = 8
+    special_range_names = {
+        "world1" : 1,
+        "world2" : 2,
+        "world3" : 3,
+        "world4" : 4,
+        "world5" : 5,
+        "world6" : 6,
+        "world7" : 7,
+        "world8" : 8,
+    }
     default = "random"
 
 class StarcoinRequirementWorldUnlock(OptionCounter):
@@ -1103,7 +1105,7 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
         raise OptionError(f"(NSMBW generation Error) Dublicate values in level_shuffle_plando")
 
     if world.options.world_unlock.value == WorldUnlock.option_progressive:
-        world.options.starting_world.value = StartingWorld.option_world1
+        world.options.starting_world.value = 1
 
     world.options.starcoin_requirement_world_unlock.value[str(world.options.starting_world.value)] = 0
 

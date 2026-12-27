@@ -8,7 +8,7 @@ import time
 import traceback
 
 import Utils
-from ..raw_rules import LevelRules
+from ..data import LevelRules
 from ..settings import NSMBWSettings
 
 if TYPE_CHECKING:

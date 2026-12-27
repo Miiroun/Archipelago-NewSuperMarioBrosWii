@@ -8,7 +8,7 @@ from Options import OptionError
 from . import items
 from .Common import *
 from .options import AlternativeGoal, BlockSanity, LevelShuffleBossLock, LevelShuffle
-from .raw_rules import LevelRules, get_block_id
+from .data import LevelRules, get_block_id
 
 if TYPE_CHECKING:
     from .world import NSMBWworld

@@ -10,6 +10,7 @@ import subprocess
 from random import Random
 
 import Utils
+from ..data import PIPE_LIST
 from ..options import RandomizeEnemies, EnemieShuffle
 
 from ..Common import *
@@ -686,12 +687,38 @@ class NSMBWInterface(object):
         #print(f"replacement_address {replacement_address}")
         self.set_profile(_from, replacement_address)
 
+    def randomize_levels(self) -> bool:
+        address = self.memory_addresses.custom_enterence_pointer
+        address_start_of_enterence_list = bytes_to_int(self.dolphin_client.read_address(address, 4))
+        if address_start_of_enterence_list == 0:
+            return False
+
+        #ENT(_WLD, _LVL, _AREA, _ENT)
+        # world, level, area, enterence
+
+        pipe_list_rando  = list(range(len(PIPE_LIST)))
+        tmp_rand = Random(self.ctx.seed_name_hash)
+        tmp_rand.shuffle(pipe_list_rando)
+
+
+        for i, pipe in enumerate(PIPE_LIST):#range(674):
+
+            #self.dolphin_client.write_address(address_start_of_enterence_list + 2*i, int_to_bytes(pipe, 4))
+            self.dolphin_client.write_address(address_start_of_enterence_list + 2 * i, int_to_bytes(pipe_list_rando[i], 2))
+
+
+        address = self.memory_addresses.custom_enterence_processes
+        self.dolphin_client.write_address(address, b'\xff\xff\xff\xff')
+        return True
 
     async def patch_runtime_on_load(self):
         if not self.patch_runtime:
+            success = True
             self.apply_patch(self.memory_addresses.patches)
             self.set_level_unlock_type(self.slot_data["level_unlock"])
-            self.patch_runtime = True
+            success &= self.randomize_levels()
+            #self.patch_runtime = True
+            self.patch_runtime  = success
 
     @staticmethod
     #@validate_level

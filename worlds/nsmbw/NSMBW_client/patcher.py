@@ -611,7 +611,7 @@ class Patcher:
 
         #pipe randomizer
         if self.slot_data["entrance_randomizer"] == EntranceRandomizer.option_on:
-            ET.SubElement(_patch, "memory", {"offset": "0x80004028", "value": "00000003"})
+            ET.SubElement(_patch, "memory", {"offset": "0x80004028", "value": "00000005"})
         else:
             ET.SubElement(_patch, "memory", {"offset": "0x80004028", "value": "00000004"})
 

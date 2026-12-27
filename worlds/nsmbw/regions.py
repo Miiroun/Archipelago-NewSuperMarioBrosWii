@@ -5,7 +5,7 @@ from BaseClasses import Entrance, Region
 from rule_builder import rules
 from .Common import *
 from .options import World9UnlockCondition, WorldUnlock, LevelUnlock
-from .raw_rules import get_level_connections
+from .data import get_level_connections
 
 if TYPE_CHECKING:
     from .world import NSMBWworld

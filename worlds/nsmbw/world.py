@@ -7,7 +7,7 @@ from rule_builder.cached_world import CachedRuleBuilderWorld
 from rule_builder.rules import Rule
 from worlds.AutoWorld import World
 
-from . import items, locations, regions, rules, web_world, raw_rules
+from . import items, locations, regions, rules, web_world, data
 from . import options as nsmbw_option
 from . import settings as nsbmw_settings
 
@@ -248,8 +248,8 @@ class NSMBWworld(World):
             # this makes sure the first 2 levels are beatable
             randod_level1 = level_randoed(world.shuffled_level_order, world.options.starting_world.value, 1)
             randod_level2 = level_randoed(world.shuffled_level_order, world.options.starting_world.value, 2)
-            _rule1 = raw_rules.LevelRules[name_base(*randod_level1)].clear.resolve(world)
-            _rule2 = raw_rules.LevelRules[name_base(*randod_level2)].clear.resolve(world)
+            _rule1 = data.LevelRules[name_base(*randod_level1)].clear.resolve(world)
+            _rule2 = data.LevelRules[name_base(*randod_level2)].clear.resolve(world)
 
 
             beatable = _rule1(world.multiworld.state) and _rule2(world.multiworld.state) and status
@@ -260,8 +260,8 @@ class NSMBWworld(World):
             status = locations.shuffle_req(world, world.shuffled_level_order, log=True)
             randod_level1 = level_randoed(world.shuffled_level_order, world.options.starting_world.value, 1)
             randod_level2 = level_randoed(world.shuffled_level_order, world.options.starting_world.value, 2)
-            _rule1 = raw_rules.LevelRules[name_base(*randod_level1)].clear.resolve(world)
-            _rule2 = raw_rules.LevelRules[name_base(*randod_level2)].clear.resolve(world)
+            _rule1 = data.LevelRules[name_base(*randod_level1)].clear.resolve(world)
+            _rule2 = data.LevelRules[name_base(*randod_level2)].clear.resolve(world)
 
             print(
             f"""
@@ -341,17 +341,17 @@ class NSMBWworld(World):
         rule : Rule| None = None
         try:
             level= level_bijection(target_name)
-            rule = raw_rules.LevelRules[name_base(*level)].clear
+            rule = data.LevelRules[name_base(*level)].clear
         except ValueError:
             pass
         try:
             level = base_bijection(target_name)
-            rule = raw_rules.LevelRules[name_base(*level)].clear
+            rule = data.LevelRules[name_base(*level)].clear
         except ValueError:
             pass
         try:
             world_num,level_num, sc_num = sc_bijection(target_name)
-            rule = raw_rules.LevelRules[name_base(world_num, level_num)].starcoins[sc_num-1]
+            rule = data.LevelRules[name_base(world_num, level_num)].starcoins[sc_num-1]
         except ValueError:
             pass
 
@@ -423,8 +423,8 @@ class NSMBWworld(World):
             {"name":"Unlocks", "items":ITEM.Groups.Unlocks.value},
         ],
         "map_page_item_layouts_left": [
-            {"name":"Powerups", "items":ITEM.Groups.Powerups.value},
-            {"name":"Unlocks", "items":ITEM.Groups.Unlocks.value},
+            {"name":"Powerups", "items":ITEM.Groups.Powerups.value, "cols" : 4},
+            {"name":"Unlocks", "items":ITEM.Groups.Unlocks.value, "cols" : 4},
         ],
     }
 

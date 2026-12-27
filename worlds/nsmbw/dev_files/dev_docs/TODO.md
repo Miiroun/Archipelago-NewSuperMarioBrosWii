@@ -118,6 +118,7 @@ Dont validate options in ut
 - Fix item tracker display : smaller rows / colums?
 - Figure out ut map enterences ?
   - Figure out how enterences work for displaying
+- lock left trap
 
 
 ## Playtest
