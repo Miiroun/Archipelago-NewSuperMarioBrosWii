@@ -914,14 +914,17 @@ class NSMBWContext(SuperContext):
         # secret exits
 
         level = self.game_interface.get_world_level_num_on_map()
-        if level == (0,0):
-            return checked_locations
+        #if level == (0,0):
+        #    return checked_locations
 
         #randoed_level = self.game_interface.get_modified_world_level_num_on_map()
         level_status = self.game_interface.get_level_stats(*level)[0]
 
         for secret_exit in SECRET_EXIT:
-            if (secret_exit.world, secret_exit.level) != level:
+            # this optimization causes too many issues rn
+            #if (secret_exit.world, secret_exit.level) != level:
+            #    continue
+            if level == (0,0):
                 continue
 
             randoed_secret_exit : SecretExit = secret_exit_randoed_func(self.slot_data["shuffled_level_order"], level_randoed, secret_exit)

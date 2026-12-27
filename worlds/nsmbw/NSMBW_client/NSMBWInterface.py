@@ -729,7 +729,8 @@ class NSMBWInterface(object):
             if 0 <= level_num <= 7:
                 pass
             elif level_num == 21:  # ghost house
-                assert 3 <= world_num <= 7, f"world {world_num} doesnt have ghosthouse"
+                if not ( 3 <= world_num <= 7): # f"world {world_num} doesnt have ghosthouse"
+                    return 0,0
                 level_num = 6 + (world_num in [7])
             elif level_num == 22:  # tower
                 level_num = 7 + (world_num in [7, 8])

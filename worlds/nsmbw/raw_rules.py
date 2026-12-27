@@ -352,7 +352,7 @@ LevelRules : Dict[str, Level]= { # normal compleation rules
     "7-4"  : Level(pipe & button_down & button_up & normal_move, (True_(), True_(), bullet_bill | propeller_o)),  # -4
     "7-5"  : Level(pipe & button_down & button_up & normal_move & spin_jump & lift, (True_(), propeller | p_switch, True_())),  # -5
     "7-6"  : Level(pipe & button_down & button_up & normal_move, (True_(), True_(), True_()), True_()),  # -6
-    "7-GhostHouse"  : Level(pipe & button_down & button_up & normal_move & door & question_switch, (broozer,  True_(), (climb | propeller_o | (mini_o & (carry | (wall_jump & logic_hard))))), (climb | propeller_o | (mini_o & (carry | (wall_jump & logic_hard))))),  #  7-GhostHousehosthouse
+    "7-GhostHouse"  : Level(pipe & button_down & button_up & normal_move & door, (broozer,  True_(), (climb | propeller_o | (mini_o & (carry | (wall_jump & logic_hard))))& question_switch), (climb | propeller_o | (mini_o & (carry | (wall_jump & logic_hard))))),  #  7-GhostHousehosthouse
     "7-Tower"  : Level(pipe & button_down & button_up & normal_move & tower_rules & tiltlift, (True_(), True_(), True_()), True_()),  # -8 7-Tower
     "7-Castle"  : Level(pipe & button_down & button_up & normal_move & castle_rule & (run | (super_mario & logic_hard)), (super_mario, spin_jump | logic_hard, wall_jump | propeller_o)),  # 7-Castle
 # world 8
