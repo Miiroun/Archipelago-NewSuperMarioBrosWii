@@ -697,9 +697,15 @@ class NSMBWInterface(object):
         # world, level, area, enterence
 
         pipe_list_rando  = list(range(len(PIPE_LIST)))
+        pipe_list_rando_raw = pipe_list_rando
         tmp_rand = Random(self.ctx.seed_name_hash)
-        tmp_rand.shuffle(pipe_list_rando)
-
+        tmp_rand.shuffle(pipe_list_rando_raw)
+        pipe_list_rando = [-1] * len(pipe_list_rando)
+        for _ in range(len(pipe_list_rando) // 2):
+            val1 = pipe_list_rando_raw.pop()
+            val2 = pipe_list_rando_raw.pop()
+            pipe_list_rando[val1] = val2
+            pipe_list_rando[val2] = val1
 
         for i, pipe in enumerate(PIPE_LIST):#range(674):
 
