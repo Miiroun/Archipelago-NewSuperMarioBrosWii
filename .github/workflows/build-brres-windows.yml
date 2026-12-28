@@ -1,8 +1,11 @@
 
-name: Build BRRES Python extension (Windows)
+name: Build Windows wheels
 
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - "v*"
 
 jobs:
   build:
@@ -12,28 +15,43 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v5
 
-      - name: Set up Python
+      - name: Set up Python 3.13
         uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+          architecture: x64
 
-      - name: Set up Rust
+      - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Set up MSVC
+      - name: Set up MSVC environment
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
 
-      - name: Install Maturin
-        run: python -m pip install "maturin>=1.16,<2.0"
+      - name: Install LLVM 22
+        uses: KyleMayes/install-llvm-action@v2
+        with:
+          version: "22.1"
+          arch: x64
+          env: true
 
-      - name: Build extension
+      - name: Verify compiler versions
+        shell: pwsh
+        run: |
+          clang-cl --version
+          rustc --version
+          python --version
+
+      - name: Build Windows wheel
         working-directory: worlds/nsmbw/NSMBW_client/lib/brres/brres_rust_to_python
-        run: maturin build --release --interpreter python --out dist
+        run: |
+          python -m pip install "maturin>=1.16,<2.0"
+          maturin build --release --interpreter python --out dist
 
-      - name: Upload compiled extension
+      - name: Upload Windows wheel
         uses: actions/upload-artifact@v6
         with:
-          name: brres-windows-python313
+          name: windows-wheel-python-3.13
           path: worlds/nsmbw/NSMBW_client/lib/brres/brres_rust_to_python/dist/*.whl
+          if-no-files-found: error
