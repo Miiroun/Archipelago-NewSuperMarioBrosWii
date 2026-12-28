@@ -171,7 +171,7 @@ kmBranchDefCpp(0x800D03B8, 0, void, dNext_c* next)
     next->changeScene();
 }
 
-/*
+
 // Powerup persistance patches
 kmCallDefCpp(0x80144D0C, u32, void)
 {
@@ -192,7 +192,7 @@ kmBranchDefAsm(0x809251D8, 0)
     b RestorePlayerInfo
     // clang-format on
 }
-*/
+
 
 // Worldmap node select patches
 

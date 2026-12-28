@@ -24,8 +24,6 @@
 - Coin-5
 - Sometimes able to access powerups when shouldn't
   - airship
-- 3-5 broken
-- Ability stomping enemies
 - Revamp mushroom houses and enemies
 - Check if ground pound block is diffrent, version dependent?
 - complete rust code
@@ -119,6 +117,15 @@ Dont validate options in ut
 - Figure out ut map enterences ?
   - Figure out how enterences work for displaying
 - lock left trap
+- Figure out way to proper logic with GER
+- run debugger after large fuzzer run  : ask for help
+- dount block
+- green white bounce blocks
+- So does rotating pink mushroom include rotating green mushroom?
+- fence punching = progressive climb
+- Corkscrew ? might not be fun
+- fix ice floe ? at least try
+- work on background shuffle
 
 
 ## Playtest
