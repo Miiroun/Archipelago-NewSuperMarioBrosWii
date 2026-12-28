@@ -10,4 +10,4 @@ crate-type = ["cdylib"]
 
 [dependencies]
 brres = "0.1.7"
-pyo3 = "0.29.0"
+pyo3 = "0.30.0"
