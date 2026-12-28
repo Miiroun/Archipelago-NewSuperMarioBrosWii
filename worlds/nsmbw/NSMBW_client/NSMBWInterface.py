@@ -457,7 +457,7 @@ class NSMBWInterface(object):
 
         patch_ability(ITEM.ABILITIES.SpinJump, self.memory_addresses.patch_spin_jump)
 
-        patch_ability(ITEM.ABILITIES.TripleJump, self.memory_addresses.patch_triple_jump)
+        patch_ability(ITEM.ABILITIES.TripelJump, self.memory_addresses.patch_triple_jump)
 
         patch_ability(ITEM.ABILITIES.Climb, self.memory_addresses.patch_net_punch)
 

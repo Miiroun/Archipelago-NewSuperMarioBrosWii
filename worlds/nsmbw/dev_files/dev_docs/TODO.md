@@ -126,6 +126,32 @@ Dont validate options in ut
 - Corkscrew ? might not be fun
 - fix ice floe ? at least try
 - work on background shuffle
+- fix 8-airship
+- yoshi issue with pipe rando
+
+
+Goes without saying that better tracking would be great
+
+
+Red coin rings and Roulette Blocks should be pretty simple
+
+Randomized colors for the starcoins could be cool, or maybe they could have colors that are tied to what world they are in or something like that, idk random idea
+Lastly a few level random element ideas ig:
+Wobble Rock (8-1)
+Giant Floating Log (5-3)
+Floating Barrel (4-2)
+Rotating Metal Castle Gear (1-Castle)
+Yoshi Fruit (1-3) (4-5) (6-4)
+Giant Wiggler (5-2)
+Parabeetle (7-6)   *Parabeetle and Giant Wiggler are technically enemies but they act more like level elements 
+Jumbo Ray (5-5)
+Wiggling Mushroom Platform (8-1)
+Stretching Mushroom Platform (4-5)
+Stretching Line Block (9-2)
+Player-Block (7-4)
+
+
+create specific regions for each toad house
 
 
 ## Playtest

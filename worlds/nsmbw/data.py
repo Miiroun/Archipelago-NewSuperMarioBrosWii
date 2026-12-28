@@ -33,7 +33,7 @@ def specific_hintmovie_requierments() -> List:
         [5, (1,1), rule_completed_everything],  # 02 #find every normal goal in world1-9
         [3, (1,2), HasSC(5)],  # 03
         [3, (1,3), rule_completed_everything],  # 04 #find every normal goal in world1-9
-        [5, (1,3), Has(name_base(1,8))],  # 05
+        [5, (1,3), CanReachRegion(name_base(1,8))],  # 05
         [5, (1,8), HasSC(10)],  # 06
         [5, (1,5), HasSC(30)],  # 07
         [0, (2,1), HasSC(15)],  # 08
@@ -42,7 +42,7 @@ def specific_hintmovie_requierments() -> List:
         [3, (2,2), HasSC(150)],  # 11
         [5, (2,3), rule_completed_everything]  ,# 12
         [5, (2,4), HasSC(20)] , # 13 #find every normal adn secret goal in world1-9
-        [5, (2,5), Has(name_base(2,8))],  # 14
+        [5, (2,5), CanReachRegion(name_base(2,8))],  # 14
         [5, (2,5), HasSC(215)],  # 15
         [10, (2,6), HasSC(25)],  # 16
         [0, (3,1), HasSC(65)] , # 17
@@ -50,7 +50,7 @@ def specific_hintmovie_requierments() -> List:
         [5, (3,2), HasSC(165)] , # 19
         [5, (3,2), HasSC(190)]  ,# 20
         [0, (3,3), HasSC(140)] , # 21
-        [3, (3,3), Has(name_base(3,8))],  # 22
+        [3, (3,3), CanReachRegion(name_base(3,8))],  # 22
         [5, (3,3), HasSC(195)] , # 23
         [5, (3,6), HasSC(140)],  # 24
         [5, (3,5), HasSC(130)] , # 25
@@ -58,7 +58,7 @@ def specific_hintmovie_requierments() -> List:
         [5, (4,2), HasSC(175)] , # 27
         [3, (4,2), rule_completed_everything],  # 28 # everything
         [0, (4,3), HasSC(125)],  # 29
-        [5, (4,3), Has(name_base(4,8))],  # 30
+        [5, (4,3), CanReachRegion(name_base(4,8))],  # 30
         [10, (4,7), HasSC(70)],  # 31
         [0, (4,4), HasSC(50)],  # 32
         [5, (4,6), HasSC(69)],  # 33
@@ -66,22 +66,22 @@ def specific_hintmovie_requierments() -> List:
         [5, (5,1), HasSC(105)],  # 35
         [3, (5,3), HasSC(55)],  # 36
         [0, (5,6), HasSC(75)],  # 37
-        [5, (5,6), Has(name_base(8,8))],  # 38
-        [3, (5,8), Has(name_base(5,8))],  # 39
+        [5, (5,6), CanReachRegion(name_base(8,8))],  # 38
+        [3, (5,8), CanReachRegion(name_base(5,8))],  # 39
         [3, (6,1), HasSC(80)],  # 40
         [0, (6,2), HasSC(135)],  # 41
         [0, (6,3), HasSC(85)] , # 42
         [5, (6,3), HasSC(205)],  # 43
         [5, (6,5), HasSC(90)] , # 44
         [10, (6,6), HasSC(100)] , # 45
-        [5, (6,8), Has(name_base(9,6))],  # 46
-        [5, (7,1), Has(name_base(9,7))],  # 47
+        [5, (6,8), CanReachRegion(name_base(9,6))],  # 46
+        [5, (7,1), CanReachRegion(name_base(9,7))],  # 47
         [0, (7,3), HasSC(170)],  # 48
         [0, (7,8), HasSC(160)],  # 49
         [3, (7,7), HasSC(120)],  # 50
         [3, (7,4), HasSC(231)],  # 51
         [0, (7,9), HasSC(115)],  # 52
-        [3, (8,2), Has(name_base(8,8))],  # 53 #beat world 8 castle
+        [3, (8,2), CanReachRegion(name_base(8,8))],  # 53 #beat world 8 castle
         [5, (8,3), HasSC(180)],  # 54
         [0, (8,8), HasSC(110)],  # 55
         [5, (8,10), HasSC(155)],  # 56
@@ -136,7 +136,7 @@ class GlitchedRule(Rule["NSMBWworld"], game = game_name):
 class AccessRedSwitch(Rule["NSMBWworld"], game = game_name):
     @override
     def _instantiate(self, world: "NSMBWworld") -> Rule.Resolved:
-        return Has(name_base(*level_randoed(world.shuffled_level_order, 3,5))).resolve(world)
+        return CanReachRegion(name_base(*level_randoed(world.shuffled_level_order, 3,5))).resolve(world)
 # we might need to create a resolved rule, if this is instanced too late
 
 
@@ -179,7 +179,7 @@ spin_jump = has_ability(ITEM.ABILITIES.SpinJump)
 swim = has_ability(ITEM.ABILITIES.Swim) & jump
 crouch = has_ability(ITEM.ABILITIES.Crouch) & button_down
 #fence_punch = has_ability(ITEM.ABILITIES.FencePunch)
-triple_jump = has_ability(ITEM.ABILITIES.TripleJump) & run & jump
+triple_jump = has_ability(ITEM.ABILITIES.TripelJump) & run & jump
 
 question_switch = has_element(ITEM.LEVELELEMENTS.QuestSwitch)
 p_switch = has_element(ITEM.LEVELELEMENTS.PSwitch)

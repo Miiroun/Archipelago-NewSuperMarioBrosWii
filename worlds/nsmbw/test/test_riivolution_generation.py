@@ -37,7 +37,7 @@ class TestLevelShufflePlando(NSMBWTestBase):
 
         #print(self.world.get_location(name_secret(SecretExit(3,4,5,2,True))).access_rule.explain_str())
         #self.assertTrue( self.world.get_location(name_secret(SecretExit(3,4,5,2,True))).can_reach(self.multiworld.state))
-        self.assertFalse( self.world.get_location(name_base(3,4)).can_reach(self.multiworld.state))
+        self.assertFalse( self.world.get_region(name_base(3,4)).can_reach(self.multiworld.state))
         #enterence_name_list = self.world.get_entrances()
 
 

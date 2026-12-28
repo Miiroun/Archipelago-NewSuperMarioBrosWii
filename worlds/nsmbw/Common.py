@@ -75,7 +75,7 @@ class ITEM:
         SpinJump    = "Spin Jump"
         Run         = "Run"
         Stomp       = "Stomp"
-        TripleJump  = "Tripel Jump"
+        TripelJump  = "Tripel Jump"
         #FencePunch  = "Fence Punch" #debatable if this should be its own item
 
 
@@ -170,10 +170,6 @@ class ITEM:
 
     class UNIQUE(StrEnum):
         GoombaExtinction = "Goomba Extinction"
-
-    class FAKE(StrEnum):
-        InventoryPow        = "InventoryPowAccessible"
-        InventoryPowNoToad  = "InventoryPowAccessibleNoToad"
 
     class Groups(StrEnum):
         Powerups    = "Powerups"

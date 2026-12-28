@@ -280,11 +280,6 @@ def create_regular_locations(world: NSMBWworld) -> None:
         world.get_region("Inventory").add_locations(inventory_loc, NSMBWLocation)
 
 def create_events(world: NSMBWworld) -> None:
-    for level in LEVELS:
-        if (level_randoed_bijection(world.shuffled_level_order, *level))[0] in [10]:
-            continue
-        world.get_region(name_base(*level)).add_event(name_base(*level),name_base(*level), location_type=NSMBWLocation, item_type=items.NSMBWItem, show_in_spoiler=False)
-
 
     #events could be usefully for merging split paths
     match world.options.alternative_goal.value:

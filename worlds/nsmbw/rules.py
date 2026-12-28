@@ -82,7 +82,7 @@ def set_level_entrance_rules(world: "NSMBWworld") -> None:
         if ((secret_exit.world, secret_exit.level) == (3,4)) and (randoed_secret_exit.world, randoed_secret_exit.level) == (3,4):
             pass
         else:
-            _rule &= Has(name_base(randoed_secret_exit.world, randoed_secret_exit.level))#LevelRules[name_base(secret_exit.world, secret_exit.level)].clear
+            _rule &= CanReachRegion(name_base(randoed_secret_exit.world, randoed_secret_exit.level))#LevelRules[name_base(secret_exit.world, secret_exit.level)].clear
 
 
         if (world.options.world_unlock.value == WorldUnlock.option_separate) and (secret_exit.world <= 8):
@@ -152,7 +152,7 @@ def set_all_location_rules(world: "NSMBWworld") -> None:
                 case _:
                     raise ValueError(f"option {world.options.hint_movie_shop_price_logic} is not acounted for")
 
-            req_level = rules.Has(name_base(*level_randoed(world.shuffled_level_order,hm_req[hm_num-1][1][0],hm_req[hm_num-1][1][1])))
+            req_level = rules.CanReachRegion(name_base(*level_randoed(world.shuffled_level_order,hm_req[hm_num-1][1][0],hm_req[hm_num-1][1][1])))
             hard_logic : Rule = rules.Has(ITEM.StarCoin, count=math.ceil(hm_req[hm_num-1][0] / world.options.starcoin_shop_multiplier.value) ) & hm_req[hm_num-1][2] & req_level
             hm_rule : Rule = (soft_logic | GlitchedRule()) & hard_logic
 
@@ -166,11 +166,31 @@ def set_all_location_rules(world: "NSMBWworld") -> None:
         req_num = math.ceil((i/ world.options.include_inventory_powerups.value) * 88) # 70 originaly, lowered to promote all reachable
         req_num = min(req_num, 55)
         req_num = max(req_num, 1)
-        invent_rule_general = Has(ITEM.FAKE.InventoryPow.value, count=req_num) & door & climb
-        invent_rule_no_toad =  Has(ITEM.FAKE.InventoryPowNoToad.value, count=req_num)
 
-        glitch = GlitchedRule() & (Has(ITEM.FAKE.InventoryPowNoToad.value) | Has(ITEM.FAKE.InventoryPow.value) )
-        world.set_rule(invent_pow, invent_rule_no_toad | invent_rule_general | glitch)
+        toad_list = []
+        world_toad = [2, 1, 6, 4, 1, 7, 1, 0]
+        world_star = [3, 5, 0, 5, 5, 6, 6, 0]
+        world_enemy = [4, 5, 2, 1, 6, 3, 7, 0]  # 8-3 should be for enemy, however they sometimes require climb
+        # collect override might not be best : maybe an event for each source : with an multiple, then we can do collect on event items
+
+        for world_num in range(1,8+1):
+            for _ in range(4):
+                if world_toad[world_num-1] == 0:
+                    continue
+                toad_list.append(CanReachRegion(name_base(*(level_randoed(world.shuffled_level_order, world_num, world_toad[world_num-1])))) & door & climb)
+            for _ in range(1):
+                if world_star[world_num-1] == 0:
+                    continue
+                toad_list.append(CanReachRegion(name_base(*(level_randoed(world.shuffled_level_order, world_num, world_star[world_num-1])))))
+            for _ in range(6):
+                if world_enemy[world_num-1] == 0:
+                    continue
+                toad_list.append(CanReachRegion(name_base(*(level_randoed(world.shuffled_level_order, world_num, world_enemy[world_num-1])))))
+
+
+        invent_rule_general = AtLeast(req_num, *toad_list)
+        glitch = GlitchedRule() & AtLeast(1, *toad_list)
+        world.set_rule(invent_pow, invent_rule_general | glitch)
 
     for level in LEVELS:
         if (level_randoed_bijection(world.shuffled_level_order, *level))[0] in [10]:
@@ -205,15 +225,15 @@ def set_all_location_rules(world: "NSMBWworld") -> None:
             world.set_rule(loc, _rule)
 
     loc = world.get_location(name_world_clear(9))
-    level_list = list([name_base(*level_randoed(world.shuffled_level_order, 9,level_num)) for level_num in range(1,8+1)])
-    world.set_rule(loc, HasFromListUnique(*level_list, count=8))
+    level_list = list([CanReachRegion(name_base(*level_randoed(world.shuffled_level_order, 9,level_num))) for level_num in range(1,8+1)])
+    world.set_rule(loc, AtLeast(8, *level_list))
 
 
 def set_completion_condition(world: "NSMBWworld") -> None:
     victory_loc = world.get_location("Victory")
     match world.options.alternative_goal.value:
         case AlternativeGoal.option_bowser:
-            reach_bowser_rule = rules.Has(name_base(8, 9))
+            reach_bowser_rule = CanReachRegion(name_base(8, 9))
             world.set_rule(victory_loc, reach_bowser_rule)
         case AlternativeGoal.option_starcoins:
             sc_rule = rules.Has(ITEM.StarCoin, world.options.goal_starcoin_unlock.value)
@@ -226,7 +246,7 @@ def set_completion_condition(world: "NSMBWworld") -> None:
                 hm_rule &= CanReachLocation(name_hintmovie(hm_num))
             world.set_rule(victory_loc, hm_rule)
         case AlternativeGoal.option_levels:
-            _rule = rules.HasFromList(*list((name_base(*level)) for level in LEVELS), count=world.options.goal_level_unlock.value)
+            _rule = rules.AtLeast( world.options.goal_level_unlock.value, *list(CanReachRegion(name_base(*level)) for level in LEVELS))
             world.set_rule(victory_loc, _rule)
         case _:
             raise NotImplementedError
