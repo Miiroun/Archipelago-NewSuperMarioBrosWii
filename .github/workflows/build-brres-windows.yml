@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
 
     steps:
       - name: Check out repository
@@ -28,6 +28,10 @@ jobs:
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
+        
+        env:
+          CC: cl.exe
+          CXX: cl.exe
 
       - name: Install LLVM 22
         uses: KyleMayes/install-llvm-action@v2
