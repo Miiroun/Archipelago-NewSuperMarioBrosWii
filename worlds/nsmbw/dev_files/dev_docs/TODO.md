@@ -128,6 +128,12 @@ Dont validate options in ut
 - work on background shuffle
 - fix 8-airship
 - yoshi issue with pipe rando
+- discord error: 800e24dc
+- discord error: 80168464
+  - us rev2, on loading save
+  - guess has to do with forcing world1 but not updating node position
+    - could either be fixed by not forcing un unlocked world (except on new save file) or updating node position
+    - test by saving on ghost house with world1 unlocked
 
 
 Goes without saying that better tracking would be great
