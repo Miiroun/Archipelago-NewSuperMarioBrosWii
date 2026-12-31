@@ -111,7 +111,7 @@ However, generative AI have been used for the following in this project:
 1) As a linter (line completer)
 2) To help with decompiling source code (unsuccessfully) (~ 10 lines of code, heavily modified by human afterward)
 3) Small PR have been made by IndyGibb using Caude, they have been thoroughly reviewed by humans ( ~ 50 lines of code, later modified by human)
-
+4) Tried to have it help me compile a Rust library on Windows, but it didn't succeed. 
 
 ## Specific AI-usage
 Gemini & ChatGPT 
