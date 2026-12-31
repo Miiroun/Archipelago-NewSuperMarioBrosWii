@@ -620,7 +620,8 @@ class LevelShuffleRemove(OptionList):
     valid_keys = LEVEL_NAMES
 
 class LevelShufflePlando(OptionDict):
-    """
+    from .locations import dont_shuffle
+    __doc__ = f"""
     Allows you to plando level shuffle
     syntax:
         1-1 : 1-2
@@ -630,6 +631,7 @@ class LevelShufflePlando(OptionDict):
     E.g. 3-4 cannot replace 3-5 due to inability to reach button,
     Levels with secret exits must replace each-other,
     see a full lists of limitations in the docs.
+    Some of those levels are {[name_base(*level) for level in dont_shuffle]}
     """
     display_name = "Level Shuffle Plando"
 

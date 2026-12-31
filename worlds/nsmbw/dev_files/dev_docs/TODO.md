@@ -156,8 +156,11 @@ Stretching Mushroom Platform (4-5)
 Stretching Line Block (9-2)
 Player-Block (7-4)
 
+remove hardcode from 6-Castle
 
 create specific regions for each toad house
+
+level shuffle plando is broken
 
 
 ## Playtest

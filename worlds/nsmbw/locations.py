@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from copy import deepcopy
+from copy import deepcopy, copy
 
 from BaseClasses import  Location, LocationProgressType
 from Options import OptionError
@@ -368,9 +368,20 @@ def shuffle_req(world, shuffled_level_order, log : bool = False, try_= True) -> 
 
     ]
     if (not all(_list)) and log:
-        print(_list)
-        print([(secret_exit ) for secret_exit in all_secret_exits])
-        print([(level_randoed(          shuffled_level_order, secret_exit[0], secret_exit[1], try_=True)   ) for secret_exit in all_secret_exits])
+        print("Deubg logs why plando failed")
+        print(f"All valudations{_list}")
+        print(f"All secret exits: {[(secret_exit ) for secret_exit in all_secret_exits]}")
+        print(f"Where all secret exits are {[(level_randoed(          shuffled_level_order, secret_exit[0], secret_exit[1], try_=True)   ) for secret_exit in all_secret_exits]}")
+        if  _list[0] + _list[1] + _list[2] + _list[3] < 4:
+            print("Bad 3-4 or 3-5 placement")
+        if not _list[4]:
+            print(f"Invalid level {name_base(*level_randoed(world.shuffled_level_order, 7, 9, try_=try_), assert_=False) } placed a 7-Castle")
+        if _list[5] + _list[6] < 2:
+            print(f"Issue with secret exit placements")
+        if _list[7] + _list[8] < 2:
+            print("Issue with plandoing invalid level")
+            print(f"These levels shouldnt be plandoed: {[name_base(*level) for level in dont_shuffle if (level_randoed_bijection(shuffled_level_order, level[0], level[1], try_=try_) not in [level, (0, 0)]) ]}")
+            #print(f"Issue with levels {[name_base(*level) for level in dont_shuffle if (level_randoed(shuffled_level_order, level[0], level[1], try_=try_) not in [level, (0, 0)]) ]}")
 
     return all(_list)
 
@@ -382,7 +393,7 @@ def shuffle_level_order(world: NSMBWworld) -> bool:
 
     world.shuffled_level_order = list(range(sum(LEVELS_PER_WORLD)))
 
-    if world.options.level_shuffle.value in [LevelShuffle.option_on] :
+    if world.options.level_shuffle.value in [LevelShuffle.option_on, LevelShuffle.option_off_respect_plando] :
         not_shuffled_levels    = deepcopy(world.shuffled_level_order)
         not_shuffled_locations = deepcopy(world.shuffled_level_order)
 
@@ -423,20 +434,29 @@ def shuffle_level_order(world: NSMBWworld) -> bool:
 
         world.shuffled_level_order = [-1, ] * int(sum(LEVELS_PER_WORLD))
 
+        if world.options.level_shuffle.value in [LevelShuffle.option_off_respect_plando]:
+            temp_plando = dict((name_base(*level), name_base(*level)) for level in LEVELS)
+            for _key, _value in copy(temp_plando).items():
+                if _value in world.options.level_shuffle_plando.value.values():
+                    temp_plando.pop(_key)
+            temp_plando.update(world.options.level_shuffle_plando.value)
+            world.options.level_shuffle_plando.value = temp_plando
+
         # this is plando
-        for _from_str in sorted(list(world.options.level_shuffle_plando.value.keys())):
+        for _from_str in world.options.level_shuffle_plando.value.keys():
             _to_str = world.options.level_shuffle_plando.value[_from_str]
             _to     = level_name_to_pos(*base_bijection(_to_str))
             _from   = level_name_to_pos(*base_bijection(_from_str))
             world.shuffled_level_order[_from] = _to
 
-            assert _from in not_shuffled_levels, f"_from: {_from}"
+            assert _from in not_shuffled_levels, f"_from: {_from} {LEVELS[_from]}"
             not_shuffled_levels.remove(_from)
 
-            assert _to in not_shuffled_locations, f"_to: {_to}"
+            assert _to in not_shuffled_locations, f"_to: {_to} {LEVELS[_to]}"
             not_shuffled_locations.remove(_to)
 
         if not shuffle_req(world, world.shuffled_level_order):
+            shuffle_req(world, world.shuffled_level_order, log=True)
             raise Exception("nsmbw plano invalid")
 
         # this does option specific additions
@@ -465,9 +485,8 @@ def shuffle_level_order(world: NSMBWworld) -> bool:
             world.shuffled_level_order[_from] = _to
             # already been removed
 
-        if world.options.level_shuffle.value == LevelShuffle.option_on:
-            world.random.shuffle(not_shuffled_locations)
-            world.random.shuffle(not_shuffled_levels)
+        world.random.shuffle(not_shuffled_locations)
+        world.random.shuffle(not_shuffled_levels)
 
 
         for _from, _to in zip(not_shuffled_levels, not_shuffled_locations):
@@ -479,18 +498,14 @@ def shuffle_level_order(world: NSMBWworld) -> bool:
             assert _to in not_shuffled_locations, f"_to: {_to}"
             #not_shuffled_locations.remove(_to)
 
-    elif world.options.level_shuffle.value in [LevelShuffle.option_off_respect_plando] :
-        for _from_str in sorted(list(world.options.level_shuffle_plando.value.keys())):
-            _to_str = world.options.level_shuffle_plando.value[_from_str]
-            _to = level_name_to_pos(*base_bijection(_to_str))
-            _from = level_name_to_pos(*base_bijection(_from_str))
-            world.shuffled_level_order[_from] = _to
-    else:
+    elif world.options.level_shuffle.value in [LevelShuffle.option_off] :
         pass
+    else:
+        raise NotImplementedError(f"level shuffle option: {world.options.level_shuffle.value}")
 
     assert len(world.shuffled_level_order) == sum(LEVELS_PER_WORLD)
     assert -1 not in world.shuffled_level_order
-    assert len(world.shuffled_level_order) == len(set(world.shuffled_level_order)), f"Shuffleorder counter {Counter(world.shuffled_level_order).most_common(5)} must have unique elements"
+    assert len(world.shuffled_level_order) == len(set(world.shuffled_level_order)), f"Shuffleorder counter {Counter(world.shuffled_level_order)} must have unique elements"
     assert pos_to_level_name(level_name_to_pos(2,8)) == (2,8), "test rando still works"
     assert Counter(world.shuffled_level_order)[0] == 1, "no duplicates"
     return shuffle_req(world, world.shuffled_level_order)

@@ -20,7 +20,7 @@ class TestLevelShufflePlando(NSMBWTestBase):
         "randomize_movement": True,
         "randomize_powerups": RandomizePowerups.option_off,
         "starting_world" : 1,
-        "level_shuffle" : True,
+        "level_shuffle" : LevelShuffle.option_on,
         "music_shuffle" : True,
         "level_shuffle_plando" : {
             "1-1" : "1-1",
@@ -41,12 +41,27 @@ class TestLevelShufflePlando(NSMBWTestBase):
         #enterence_name_list = self.world.get_entrances()
 
 
+class TestLevelShufflePlandoOffRespectPlando(NSMBWTestBase):
+    options = {
+        "randomize_movement": True,
+        "randomize_powerups": RandomizePowerups.option_off,
+        "starting_world" : 1,
+        "level_shuffle" : LevelShuffle.option_off_respect_plando,
+        "music_shuffle" : True,
+        "level_shuffle_plando" : {
+            "1-1" : "1-1",
+            "1-2" : "Coin-1",
+            "1-3" : "3-4"
+        },
+    }
+
+
 class TestLevelShuffleOff(NSMBWTestBase):
     options = {
         "randomize_movement": True,
         "randomize_powerups": RandomizePowerups.option_on,
         "starting_world" : 1,
-        "level_shuffle" : False,
+        "level_shuffle" : LevelShuffle.option_off,
         "music_shuffle" : True,
     }
 

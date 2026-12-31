@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from BaseClasses import CollectionState, ItemClassification, MultiWorld, Item, Location, Region
 from NetUtils import JSONMessagePart
 from rule_builder.cached_world import CachedRuleBuilderWorld
-from rule_builder.rules import Rule
+from rule_builder.rules import Rule, AtLeast
 from worlds.AutoWorld import World
 
 from . import items, locations, regions, rules, web_world, data
@@ -178,35 +178,33 @@ class NSMBWworld(World):
         is_ut = getattr(world.multiworld, "generation_is_fake", False)
         if is_ut:
             return
-
+        randoed_levels : List[Tuple[int, int]]
+        _rules : list
+        first_x_levels = 2
         for _ in range(1_000):
             status = shuffle_level_order(world)
 
-            # this makes sure the first 2 levels are beatable
-            randod_level1 = level_randoed(world.shuffled_level_order, world.options.starting_world.value, 1)
-            randod_level2 = level_randoed(world.shuffled_level_order, world.options.starting_world.value, 2)
-            _rule1 = data.LevelRules[name_base(*randod_level1)].clear.resolve(world)
-            _rule2 = data.LevelRules[name_base(*randod_level2)].clear.resolve(world)
+            # this makes sure the first 3 levels are beatable
+            randoed_levels = [level_randoed(world.shuffled_level_order, world.options.starting_world.value, i) for i in range(1,first_x_levels+1) ]
+            _rules = [data.LevelRules[name_base(*randoed_level)].clear for randoed_level in randoed_levels]
 
+            _rule = AtLeast(first_x_levels, *_rules).resolve(world)
 
-            beatable = _rule1(world.multiworld.state) and _rule2(world.multiworld.state) and status
+            try:
+                beatable = _rule(world.multiworld.state) and status
+            except KeyError:
+                beatable = False
+
             if beatable:
                 break
 
         else:
             status = locations.shuffle_req(world, world.shuffled_level_order, log=True)
-            randod_level1 = level_randoed(world.shuffled_level_order, world.options.starting_world.value, 1)
-            randod_level2 = level_randoed(world.shuffled_level_order, world.options.starting_world.value, 2)
-            _rule1 = data.LevelRules[name_base(*randod_level1)].clear.resolve(world)
-            _rule2 = data.LevelRules[name_base(*randod_level2)].clear.resolve(world)
 
-            print(
-            f"""
-            status = {status}
-            level1 = {_rule1(world.multiworld.state)} : {randod_level1} : {_rule1.explain_str()}
-            level2 = {_rule2(world.multiworld.state)} : {randod_level2} : {_rule2.explain_str()}
-            """)
-            raise Exception(f"Failed to find a reachable first location in 10_000 tries. Please try again. Or lower requirements for levels by starting with more unlocks.")
+            print(f"status = {status}")
+            for i in range(len(randoed_levels)):
+                print(f"level {i+1} = {_rules[i](world.multiworld.state)} : {randoed_levels[i]} : {_rules[i].explain_str()}")
+            raise Exception(f"(NSMBW Error)Failed to find a reachable first location in 10_000 tries. Please try again. Or lower requirements for levels by starting with more unlocks.")
 
         assert locations.shuffle_req(world, world.shuffled_level_order, True, False), "something gone wrong in level shuffle assertion"
 
