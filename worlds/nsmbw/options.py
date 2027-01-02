@@ -61,7 +61,7 @@ class RandomizeAbilities(Toggle):
     They will need to be unlocked to be used.
     """
 
-class AbilitiesIncluded(ItemSet):
+class AbilitiesIncluded(OptionSet):
     valid_keys = set(ABILITIES) - {
         ""
     }
@@ -88,7 +88,7 @@ class RandomizeLevelElements(Toggle):
     Uses the list from LevelElementsIncluded
     """
 
-class LevelElementsIncluded(ItemSet):
+class LevelElementsIncluded(OptionSet):
     valid_keys = set(LEVEL_ELEMENTS) - {
         ITEM.LEVELELEMENTS.Lift.value,
         ITEM.LEVELELEMENTS.Pipe.value,
@@ -137,7 +137,7 @@ class RandomizeEnemies(Choice):
     visibility = Visibility.none
 
 
-class EnemiesIncluded(ItemSet):
+class EnemiesIncluded(OptionSet):
     valid_keys = set(ENEMIES)
     __doc__ = f"""
     Enemies: {valid_keys} are shuffled into the item pool.
