@@ -161,7 +161,11 @@ remove hardcode from 6-Castle
 create specific regions for each toad house
 
 level shuffle plando is broken
+maybe implement GER?
 
+handle dissconnecting from ap more gracefully when not connected to dolphin
+
+review PR
 
 ## Playtest
 - doesn't show errors when disconnecting on a failed dolphin hook

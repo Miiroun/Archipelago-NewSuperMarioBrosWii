@@ -9,7 +9,7 @@ from Utils import *
 import Utils
 
 
-game_name = "NSMBW"
+game_name = "New Super Mario Bros Wii"
 nsmbw_settings = "nsmbw_settings"
 
 LEVELS_PER_WORLD = [8, 8, 8, 9, 8, 9, 9, 10, 8, 5, 6] #1-8, 9, coin, cannons
