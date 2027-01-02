@@ -1265,3 +1265,42 @@ PIPE_LIST  = [
     *GRP(ENT(2, 20, 2, 1)),
 ]
 
+# ger rules
+all_ger_levels = {}
+
+class Connection(NamedTuple):
+    to : int
+    rule : Rule = True_()
+    returnable : bool = False
+    id : int = -1
+
+class Area(NamedTuple):
+    number : int
+    con : List[Connection] = []
+
+class GerLevel(NamedTuple):
+    starcoins : List[int]
+    starcoins: List[int]
+    areas: List[Area]
+    exit: int
+    secret_exit: int = -1
+    red_coin_ring : int = 5
+
+
+
+def add_level(name : str, starcoins : List[int], areas: list, exit : int, secret_exit : int = -1, red_coin_ring  :int =5 ):
+    all_ger_levels.update({name : GerLevel(starcoins, areas, exit, secret_exit=secret_exit, red_coin_ring=red_coin_ring)})
+
+add_level("1-1", starcoins = [1,3,5], exit=4, secret_exit=5, red_coin_ring=5, areas = [
+  Area(1, con=[
+      Connection(2, True_(), id=-1),
+      Connection(3, door, returnable=True, id=76), # the first underground section
+      Connection(4),
+  ]),
+  Area(2),# after the first walljump
+])
+
+add_level("1-2", [1,2,3], exit=3, areas= [
+    Area(1, con=[])
+])
+

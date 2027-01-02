@@ -2,6 +2,7 @@ import copy
 import hashlib
 import math
 import shutil
+import tempfile
 from collections import defaultdict
 from copy import deepcopy
 
@@ -314,7 +315,12 @@ class NSMBWContext(SuperContext):
             def __init__(self, *args, **kwargs):
                 super().__init__(*args, **kwargs)
                 if is_nsmbwapworld_frozen():
-                    _path = Path(Utils.get_settings()[nsmbw_settings].temporary_directory) / "nsmbw_icon.png"
+                    _path : Path
+                    try:
+                        _path = Path(Utils.get_settings()[nsmbw_settings].temporary_directory) / "nsmbw_icon.png"
+                    except Exception as e:
+                        logger.info(f"Exception {e} while loading settings")
+                        _path = Path(tempfile.gettempdir()) / "nsmbw" / "nsmbw_icon.png"
                     if not _path.exists():
                         _path.parent.mkdir(parents=True, exist_ok=True)
                         with zipfile.ZipFile(Path(__file__).parent.parent.parent, "r") as zf:
@@ -329,6 +335,7 @@ class NSMBWContext(SuperContext):
                     self.icon = str(_path / "nsmbw_icon.png")
                 else:
                     self.icon = str(Path(Utils.user_path()) / "worlds" / "nsmbw" / "NSMBW_client" / "img" / "nsmbw_icon.png")
+                assert Path(self.icon).exists(), f"icon path {self.icon} does not exist"
 
         return NSMBWManager
 
@@ -1217,7 +1224,7 @@ class NSMBWContext(SuperContext):
                 logger.info(f"You have not unlocked {POWERUP_UNLOCK[current_pow_index]}.")
                 if self.prev_powerup[player_num] == b'\x00': # need to handle this case separately to not crash the next
                     self.game_interface.set_powerupstate(b'\x00', player_num)
-                elif self.unlocked_powerups[previous_pow_index] != 0: #check if previous powerup is unlocked
+                elif self.unlocked_powerups[previous_pow_index] > 0: #check if previous powerup is unlocked
                     self.game_interface.set_powerupstate(self.prev_powerup[player_num], player_num)  # set mario to previous state, if unlocked
                 else:
                     # this checks so not super mario, which would result in power-up not going away if took damage without it unlocked

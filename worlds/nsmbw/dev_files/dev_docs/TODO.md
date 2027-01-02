@@ -167,6 +167,17 @@ handle dissconnecting from ap more gracefully when not connected to dolphin
 
 review PR
 
+what to set level plando req too? 2/2 2/3 3/3(slow but successfull) ??
+
+- Having powerup and taking damage
+- Try diagnosing freezing on pausescreen: Try with just riivolution
+- Hintmovie logic still doesnt take into acount randoed levels : no issue
+
+why doesnt compile??!!
+- why compile soooo large??? brres
+- why doesnt test get run ?? How to set spaces??
+
+
 ## Playtest
 - doesn't show errors when disconnecting on a failed dolphin hook
 - sometimes a levels completion get sent when leaving levels, in between worlds  -> from levlel 9/10 to world without that level number

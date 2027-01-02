@@ -418,7 +418,9 @@ class InventoryItemHintsPercentageChance(Range):
     range_start =  0
     range_end = 100
 
-    default = 20
+    #default = 20
+    default = 0
+    visibility = Visibility.none
 
 class WorldCompPriority(Toggle):
     """
@@ -947,32 +949,7 @@ def adjust_options(world : "NSMBWworld"): # cannot type check because circular i
             print(f"(NSMBW warning) For randomize_progressives you had {key_name} too high, lowered to allowed maximum {PROGRESSIVE[key_name]}")
 
 
-    # This section tests if to many location options are turned off and tries to compensate for it.
-    req_start_loc = -10
-    req_start_loc_max = 10
-    if (world.options.hint_movie_sanity.value == False):
-        #print(f"(NSMBW generation warning) Turning off hint_movie_sanity can cause fill errors with a low amount of num_starting_locations.")
-        req_start_loc += 5
-    if (world.options.level_completion.value == False):
-            #print(f"(NSMBW generation warning) Turning off level_completion can cause fill errors with a low amount of num_starting_locations.")
-            req_start_loc += 30
-            req_start_loc_max += 15
-    if (world.options.starcoin_sanity.value == False):
-        #print(f"(NSMBW generation warning) Turning off randomize coin can cause fill errors with a low amount of num_starting_locations.")
-        req_start_loc += 15
-    if (world.options.shortcuts_sanity.value == ShortcutSanity.option_off):
-        #print(f"(NSMBW generation warning) Turning off shortcuts_sanity can cause fill errors with a low amount of num_starting_locations.")
-        req_start_loc += 5
-    if 0 <= req_start_loc:
-        print(f"(NSMBW generation warning) Low amount of locations detected in nsmbw, this can cause fill errors if generate alone")
-        #print(f"(NSMBW generation warning) Generation determined that you have to low num_starting_locations, requires at least {req_start_loc} for a stable generation.")
-        #world.options.include_starting_locations.value = min(req_start_loc, req_start_loc_max)
-
-    if world.options.include_inventory_powerups.value >= 200:
-        print(f"(NSMBW generation warning) You have include_inventory_powerups set to {world.options.include_inventory_powerups.value} which is >= 200"
-              f"consider lowering this to get a more enjoyable experience.")
-
-    # this tries to prevent num loc > num items
+    # this tries to prevent number locations > numer items
     if (loc := (0+
            world.options.level_completion.value * 77 +
             world.options.hint_movie_sanity.value * 65 + world.options.include_inventory_powerups.value #world comp, madatory  + 17

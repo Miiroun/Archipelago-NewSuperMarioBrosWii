@@ -181,14 +181,15 @@ class NSMBWworld(World):
         randoed_levels : List[Tuple[int, int]]
         _rules : list
         first_x_levels = 2
-        for _ in range(1_000):
+        tries = 3_000
+        for _ in range(tries):
             status = shuffle_level_order(world)
 
             # this makes sure the first 3 levels are beatable
             randoed_levels = [level_randoed(world.shuffled_level_order, world.options.starting_world.value, i) for i in range(1,first_x_levels+1) ]
-            _rules = [data.LevelRules[name_base(*randoed_level)].clear for randoed_level in randoed_levels]
+            _rules = list([data.LevelRules[name_base(*randoed_level)].clear for randoed_level in randoed_levels])
 
-            _rule = AtLeast(first_x_levels, *_rules).resolve(world)
+            _rule = AtLeast(2, *_rules).resolve(world)
 
             try:
                 beatable = _rule(world.multiworld.state) and status
@@ -203,8 +204,8 @@ class NSMBWworld(World):
 
             print(f"status = {status}")
             for i in range(len(randoed_levels)):
-                print(f"level {i+1} = {_rules[i](world.multiworld.state)} : {randoed_levels[i]} : {_rules[i].explain_str()}")
-            raise Exception(f"(NSMBW Error)Failed to find a reachable first location in 10_000 tries. Please try again. Or lower requirements for levels by starting with more unlocks.")
+                print(f"level {i+1} = {_rules[i].resolve(world)(world.multiworld.state)} : {randoed_levels[i]} : {_rules[i].resolve(world).explain_str()}")
+            raise Exception(f"(NSMBW Error)Failed to find a reachable first location in {tries} tries. Please try again. Or lower requirements for levels by starting with more unlocks.")
 
         assert locations.shuffle_req(world, world.shuffled_level_order, True, False), "something gone wrong in level shuffle assertion"
 

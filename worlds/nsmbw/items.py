@@ -179,16 +179,16 @@ def create_item_with_correct_classification(world: NSMBWworld, name: str) -> NSM
 
     return NSMBWItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
-pip_essen = {ITEM.LEVELELEMENTS.Pipe.value}
+pip_essen = {}
 extra_start_items : Dict[int,set]= {
-    1: {ITEM.LEVELELEMENTS.TiltLift.value} | pip_essen,
-    2: {ITEM.LEVELELEMENTS.SandPillar.value, ITEM.LEVELELEMENTS.Lift.value} | pip_essen,
-    3: {ITEM.LEVELELEMENTS.Pipe.value},
-    4 : {ITEM.ABILITIES.Swim.value}  | pip_essen,
-    5 : {ITEM.ABILITIES.Climb.value, ITEM.ABILITIES.Swim.value} | pip_essen,
-    6: {ITEM.ABILITIES.Swim.value} | pip_essen,
-    7: {ITEM.ABILITIES.Swim.value} | pip_essen,
-    8 : {ITEM.ABILITIES.Run.value} | pip_essen
+    1: {ITEM.LEVELELEMENTS.TiltLift.value, ITEM.LEVELELEMENTS.Pipe.value},
+    2: {ITEM.LEVELELEMENTS.SandPillar.value, ITEM.LEVELELEMENTS.Lift.value, ITEM.LEVELELEMENTS.Pipe.value},
+    3: {ITEM.LEVELELEMENTS.Pipe.value, ITEM.LEVELELEMENTS.Pipe.value},
+    4 : {ITEM.ABILITIES.Swim.value, ITEM.LEVELELEMENTS.Pipe.value},
+    5 : {ITEM.ABILITIES.Climb.value, ITEM.ABILITIES.Swim.value, ITEM.LEVELELEMENTS.Pipe.value},
+    6: {ITEM.ABILITIES.Swim.value, ITEM.LEVELELEMENTS.Pipe.value, ITEM.ABILITIES.Climb},
+    7: {ITEM.ABILITIES.Swim.value, ITEM.LEVELELEMENTS.Pipe.value},
+    8 : {ITEM.ABILITIES.Run.value, ITEM.LEVELELEMENTS.Pipe.value},
 }
 
 def precollect_items(world: NSMBWworld) -> None:

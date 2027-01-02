@@ -1,6 +1,6 @@
 null:
   progression_balancing: 50 #
-NSMBW: #
+New Super Mario Bros Wii: #
   level_shuffle_plando: {}
   level_shuffle_remove : []
   #percentage_filler_forced_local : 0

@@ -10,10 +10,8 @@ import json
 
 map_name = os.listdir("fuzz_output/error")[0]
 
-#map_name = "nsmbw"
-#map_name = "multi"
 
-game_name_cap = "NSMBW"
+game_name_cap = "New Super Mario Bros Wii"
 
 meta_file = "fuzz_output/report.json"
 option_yaml = lambda num, error: f"fuzz_output/{error}/{map_name}/{num}/{num}-0.yaml"

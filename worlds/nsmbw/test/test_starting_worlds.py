@@ -4,12 +4,11 @@ from .bases import *
 class WorldBase(NSMBWTestBase):
     options = {
         "randomize_abilites": True,
-        "abilites_included": AbilitiesIncluded.default,
+        "abilites_included": AbilitiesIncluded.valid_keys,
         "randomize_level_elements": True,
-        "level_elements_included": LevelElementsIncluded.default,
+        "level_elements_included": LevelElementsIncluded.valid_keys,
         "randomize_enemies": RandomizeEnemies.option_add,
-        "enemies_included": EnemiesIncluded.default,
-        "starting_world": 1
+        "enemies_included": EnemiesIncluded.valid_keys,
     }
 
 
